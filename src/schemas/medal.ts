@@ -21,10 +21,8 @@ const owner = z.object({
 const medal_id = z.uuid();
 const token_code = z.string().nonempty();
 
-export const MedalFormEditSchema = z.object({ medal_id, pet, owner, token_code });
-export type MedalFormEditInput = z.infer<typeof MedalFormEditSchema>;
-export type MedalFormEditProps = FormProps<MedalFormEditInput>;
+export const MedalSchema = z.object({ medal_id, pet, owner });
+export type MedalInput = z.infer<typeof MedalSchema>;
 
-export const MedalFormCreateSchema = z.object({ medal_id, pet, owner });
-export type MedalFormCreateInput = z.infer<typeof MedalFormCreateSchema>;
-export type MedalFormCreateProps = FormProps<MedalFormCreateInput>;
+export const MedalEditSchema = MedalSchema.extend({ token_code });
+export type MedalEditInput = z.infer<typeof MedalEditSchema>;
