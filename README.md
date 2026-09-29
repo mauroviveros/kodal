@@ -13,7 +13,7 @@ Siempre vuelven a casa. Medallas con QR para que quien encuentre a una mascota p
 ```bash
 pnpm install
 cp .env.example .env
-pnpm dlx supabase start
+pnpm supabase start
 pnpm dev
 ```
 
