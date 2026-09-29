@@ -16,9 +16,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "check": "astro check",
     "astro": "astro",
-    "db:types": "supabase gen types typescript --local > src/types/database.ts",
-    "check": "astro check"
+    "db:types": "supabase gen types typescript --local > src/types/database.ts.tmp && mv src/types/database.ts.tmp src/types/database.ts",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db"
   },
   "dependencies": {
     "@astrojs/react": "^7.0.0",
@@ -49,6 +51,7 @@
     "@astrojs/check": "^0.9.5",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
+    "supabase": "^2.118.0",
     "typescript": "^5.9.3"
   }
 }
