@@ -1,17 +1,12 @@
 ---
+import Layout from "@/layouts/Layout.astro";
 
+export const prerender = true;
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <main class="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-4 p-6 text-center">
+    <h1 class="text-5xl font-extrabold tracking-tight text-balance">Kodal</h1>
+    <p class="text-lg text-muted-foreground text-balance">Siempre vuelven a casa.</p>
+  </main>
+</Layout>
