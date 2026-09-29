@@ -13,6 +13,7 @@ Astro (SSR, islas de React) · Tailwind v4 · shadcn (Base UI, preset Maia) · S
 - Colores y radios siempre vía tokens de `src/styles/global.css` (`bg-primary`, `text-muted-foreground`); no hardcodear hex en componentes.
 - Estados con los tokens semánticos: `success`, `info`, `warning`, `danger`.
 - Iconos: `lucide-react`.
+- Fuentes con la Fonts API de Astro (`fonts` en `astro.config.mjs`, componente `<Font />` en el layout). Inter, autoalojada desde Fontsource. No importar paquetes `@fontsource-*` ni enlaces a Google Fonts.
 - Las rutas dinámicas (`m/[alias]`) usan `export const prerender = false`.
 - La `SUPABASE_SERVICE_ROLE_KEY` es solo del servidor.
 - Antes de dar algo por terminado: `pnpm check` y `pnpm build`.
