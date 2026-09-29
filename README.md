@@ -1,43 +1,48 @@
-# Astro Starter Kit: Minimal
+# Kodal
 
-```sh
-pnpm create astro@latest -- --template minimal
+Siempre vuelven a casa. Medallas con QR para que quien encuentre a una mascota pueda ver su perfil y contactar a la familia en segundos, sin app.
+
+## Requisitos
+
+- Node.js 22.12 o superior
+- pnpm
+- Docker (para Supabase en local)
+
+## Puesta en marcha
+
+```bash
+pnpm install
+cp .env.example .env
+pnpm dlx supabase start
+pnpm dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+La app corre en `http://localhost:4321`.
 
-## 🚀 Project Structure
+## Variables de entorno
 
-Inside of your Astro project, you'll see the following folders and files:
+| Variable | Uso |
+| :-- | :-- |
+| `PUBLIC_SUPABASE_URL` | URL del proyecto Supabase |
+| `PUBLIC_SUPABASE_ANON_KEY` | Clave pública del cliente |
+| `SUPABASE_SERVICE_ROLE_KEY` | Clave de servidor. Nunca exponerla al cliente |
+| `RESEND_API_KEY` | Envío de correos (enlaces de edición) |
+| `TURNSTILE_SECRET_KEY` / `PUBLIC_TURNSTILE_SITE_KEY` | Anti-abuso en formularios |
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+## Comandos
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+| Comando | Acción |
+| :-- | :-- |
+| `pnpm dev` | Servidor de desarrollo |
+| `pnpm build` | Build de producción |
+| `pnpm preview` | Previsualizar el build |
+| `pnpm check` | Chequeo de tipos de Astro y TypeScript |
+| `pnpm db:types` | Regenerar `src/types/database.ts` desde la base local |
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Documentación
 
-Any static assets, like images, can be placed in the `public/` directory.
+- [Stack tecnológico](docs/stack.md)
 
-## 🧞 Commands
+## Licencia
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+MIT
