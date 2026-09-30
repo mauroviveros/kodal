@@ -160,4 +160,8 @@
   button {
     @apply cursor-pointer;
   }
+  /* No page scroll behind an open modal dialog. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
 }

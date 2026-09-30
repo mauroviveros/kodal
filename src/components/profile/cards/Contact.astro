@@ -1,0 +1,56 @@
+---
+import { Mail, MapPin, Phone } from "lucide-react";
+import { RELATION_LABELS } from "@/constants/pets";
+import { initials, toTelHref } from "@/utils/formatters";
+import type { PublishedProfile } from "@/schemas/profile";
+
+interface Props {
+  contact: NonNullable<PublishedProfile["contact"]>;
+}
+
+const { contact } = Astro.props;
+
+const rows: { Icon: typeof Phone; text: string; href?: string }[] = [];
+if (contact.phone) rows.push({ Icon: Phone, text: contact.phone, href: toTelHref(contact.phone) });
+if (contact.email) rows.push({ Icon: Mail, text: contact.email, href: `mailto:${contact.email}` });
+if (contact.zone) rows.push({ Icon: MapPin, text: contact.zone });
+---
+
+<section
+  class="flex flex-col gap-4 rounded-3xl border bg-card p-5 shadow-sm animate-in fade-in slide-in-from-bottom-2 duration-500"
+  style="animation-delay: 140ms"
+>
+  <h2 class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">Su familia</h2>
+
+  <div class="flex items-center gap-3.5">
+    <span class="flex size-13 shrink-0 items-center justify-center rounded-full bg-secondary text-lg font-extrabold text-secondary-foreground">
+      {initials(contact.full_name)}
+    </span>
+    <div class="leading-snug">
+      <p class="text-base font-extrabold text-foreground">{contact.full_name}</p>
+      <p class="text-sm text-muted-foreground">{RELATION_LABELS[contact.relation]}</p>
+    </div>
+  </div>
+
+  {
+    rows.length > 0 && (
+      <>
+        <hr />
+        <ul class="flex flex-col gap-3 text-[15px]">
+          {rows.map(({ Icon, text, href }) => (
+            <li class="flex items-center gap-3">
+              <Icon className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+              {href ? (
+                <a href={href} class="min-w-0 truncate underline-offset-4 hover:underline">
+                  {text}
+                </a>
+              ) : (
+                <span class="min-w-0">{text}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+</section>

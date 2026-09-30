@@ -1,0 +1,125 @@
+---
+// Attention dialog for lost pets. Native <dialog>: focus trap, Escape, inert page and
+// backdrop come from the browser, so the profile still ships no framework JS.
+// Without JavaScript it never opens and the ribbon in HeroCard carries the message.
+import { AlertTriangle, MessageCircle, PawPrint, Phone } from "lucide-react";
+import { AVATAR_GRADIENTS } from "@/constants/pets";
+import { petGrammar, toTelHref, toWhatsAppHref } from "@/utils/formatters";
+import { avatarUrl } from "@/supabase/storage";
+import type { PublishedProfile } from "@/schemas/profile";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+interface Props {
+  slug: string;
+  pet: PublishedProfile["pet"];
+  contact: PublishedProfile["contact"];
+}
+
+const { slug, pet, contact } = Astro.props;
+const grammar = petGrammar(pet.gender);
+const photo = avatarUrl(pet.avatar_path);
+const firstName = contact?.full_name.split(" ")[0];
+const whatsapp = contact?.phone
+  ? toWhatsAppHref(contact.phone, `Hola, encontré a ${pet.name}. Escaneé su medalla Kodal. ¿Podemos hablar?`)
+  : null;
+---
+
+<dialog
+  id="lost-dialog"
+  data-slug={slug}
+  aria-labelledby="lost-dialog-title"
+  aria-describedby="lost-dialog-text"
+  class="m-auto w-[calc(100%-2rem)] max-w-sm overflow-hidden rounded-3xl border-0 bg-card p-0 text-card-foreground shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm open:animate-in open:fade-in-0 open:zoom-in-95 open:duration-300"
+>
+  <div class="relative flex flex-col items-center gap-4 overflow-hidden bg-destructive px-5 pt-8 pb-6">
+    <div class="relative size-26">
+      <span class="absolute inset-0 rounded-full border-2 border-white motion-safe:animate-ping" aria-hidden="true"></span>
+      <span
+        class="absolute inset-0 rounded-full border-2 border-white motion-safe:animate-ping"
+        style="animation-delay: 1.5s"
+        aria-hidden="true"
+      >
+      </span>
+      <figure
+        class:list={[
+          "relative size-26 overflow-hidden rounded-full ring-4 ring-white",
+          !photo && ["flex items-center justify-center bg-linear-to-br text-white/95", AVATAR_GRADIENTS[pet.species]],
+        ]}
+      >
+        {
+          photo ? (
+            <img src={photo} alt="" class="size-full object-cover" width="104" height="104" />
+          ) : (
+            <PawPrint className="size-12" aria-hidden="true" />
+          )
+        }
+      </figure>
+    </div>
+    <span class="inline-flex h-7 items-center gap-1.5 rounded-full bg-white px-3 text-xs font-extrabold tracking-wider text-destructive uppercase">
+      <AlertTriangle className="size-3.5" aria-hidden="true" />
+      Mascota perdida
+    </span>
+  </div>
+
+  <div class="flex flex-col gap-3 px-5 pt-5 pb-5 text-center">
+    <h2 id="lost-dialog-title" class="text-2xl font-extrabold tracking-tight text-balance">
+      {pet.name} está {grammar.lost}
+    </h2>
+    <p id="lost-dialog-text" class="text-muted-foreground text-pretty">
+      Su familia {grammar.lo} está buscando. Si {grammar.lo} viste o {grammar.lo} encontraste, avisales ahora: cada minuto cuenta.
+    </p>
+
+    {
+      contact?.phone && (
+        <a href={toTelHref(contact.phone)} class={cn(buttonVariants({ variant: "destructive", size: "lg" }), "mt-1 h-12 w-full bg-destructive text-base font-semibold text-white hover:bg-destructive/90")}>
+          <Phone aria-hidden="true" />
+          Llamar a {firstName}
+        </a>
+      )
+    }
+    {
+      whatsapp && (
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer" class={cn(buttonVariants({ variant: "outline" }), "h-11 w-full font-semibold")}>
+          <MessageCircle aria-hidden="true" />
+          Escribir por WhatsApp
+        </a>
+      )
+    }
+    <form method="dialog">
+      <button type="submit" class={cn(buttonVariants({ variant: "ghost" }), "h-10 w-full text-muted-foreground")}>
+        Ver el perfil completo
+      </button>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("#lost-dialog");
+
+  if (dialog) {
+    const key = `kodal:lost-dialog:${dialog.dataset.slug}`;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(key) === "1";
+    } catch {
+      // Storage can be blocked (private mode): show the dialog every time.
+    }
+
+    if (!seen) dialog.showModal();
+
+    // Once per visit: remember it was dismissed.
+    dialog.addEventListener("close", () => {
+      try {
+        sessionStorage.setItem(key, "1");
+      } catch {
+        // Ignore.
+      }
+    });
+
+    // Close when tapping the backdrop.
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>

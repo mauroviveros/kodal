@@ -1,0 +1,87 @@
+---
+// What the visitor sees when a medal has no pet profile to show: not found,
+// not available yet, waiting to be activated or disabled.
+import { Ban, Hourglass, QrCode, SearchX } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import type { PublicProfile } from "@/schemas/profile";
+
+type UnpublishedProfile = Extract<PublicProfile, { state: "not_found" | "unavailable" | "unclaimed" | "disabled" }>;
+
+interface Props {
+  profile: UnpublishedProfile;
+}
+
+const { profile } = Astro.props;
+const slug = "slug" in profile ? profile.slug : "";
+
+const CONTENT: Record<
+  UnpublishedProfile["state"],
+  {
+    Icon: typeof SearchX;
+    badge?: string;
+    title: string;
+    text: string;
+    action: { href: string; label: string; primary?: boolean };
+    note?: string;
+  }
+> = {
+  not_found: {
+    Icon: SearchX,
+    title: "No encontramos esta medalla",
+    text: "El enlace puede estar mal escrito. Revisá el código QR e intentá de nuevo.",
+    action: { href: "/", label: "Ir al inicio" },
+  },
+  unavailable: {
+    Icon: Hourglass,
+    badge: "Medalla nueva",
+    title: "Esta medalla todavía no está disponible",
+    text: "Todavía no se puede activar. Si acabás de recibirla, probá de nuevo en unos días o escribinos a soporte.",
+    action: { href: "/soporte", label: "Hablar con soporte" },
+  },
+  unclaimed: {
+    Icon: QrCode,
+    badge: "Medalla nueva",
+    title: "Esta medalla todavía no tiene mascota",
+    text: "Si es tuya, activala en unos minutos: verificás tu correo y cargás los datos de tu mascota. Sin cuenta ni contraseña.",
+    action: { href: `/m/${slug}/activar`, label: "Activar mi medalla", primary: true },
+    note: "¿Encontraste esta medalla suelta? Escribinos a soporte y la devolvemos.",
+  },
+  disabled: {
+    Icon: Ban,
+    title: "Esta medalla está deshabilitada",
+    text: "Su familia la deshabilitó y ya no muestra información. Si encontraste una mascota, buscá otra forma de identificarla o escribinos a soporte.",
+    action: { href: "/soporte", label: "Hablar con soporte" },
+  },
+};
+
+const { Icon, badge, title, text, action, note } = CONTENT[profile.state];
+---
+
+<main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-5 pb-7">
+  <header class="flex items-center gap-2">
+    <a href="/" class="flex items-center gap-2" aria-label="Kodal, ir al inicio">
+      <img src="/favicon.svg" alt="" width="34" height="32" class="h-8 w-auto" />
+      <span class="text-lg font-extrabold tracking-tight text-foreground">Kodal</span>
+    </a>
+  </header>
+
+  <div class="flex flex-1 flex-col items-center justify-center gap-4 text-center animate-in fade-in zoom-in-95 duration-500">
+    <div class="flex size-40 items-center justify-center rounded-full bg-linear-to-br from-brand-yellow to-brand-orange shadow-xl ring-8 ring-card">
+      <Icon className="size-16 text-white" aria-hidden="true" />
+    </div>
+    {badge && <span class="inline-flex h-6.5 items-center rounded-full bg-secondary px-2.5 text-xs font-semibold text-secondary-foreground">{badge}</span>}
+    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">{title}</h1>
+    <p class="max-w-72 text-muted-foreground text-pretty">{text}</p>
+  </div>
+
+  <div class="flex flex-col gap-2.5">
+    <a
+      href={action.href}
+      class={cn(buttonVariants({ variant: action.primary ? "default" : "outline" }), "h-13 w-full text-base font-semibold")}
+    >
+      {action.label}
+    </a>
+    {note && <p class="pt-2 text-center text-xs text-muted-foreground">{note}</p>}
+  </div>
+</main>
