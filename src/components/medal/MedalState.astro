@@ -1,22 +1,22 @@
 ---
-// What the visitor sees when a medal has no pet profile to show: not found,
+// What the visitor sees when a medal has no pet medal to show: not found,
 // not available yet, waiting to be activated or disabled.
 import { Ban, Hourglass, QrCode, SearchX } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { PublicProfile } from "@/schemas/profile";
+import type { PublicMedal } from "@/schemas/medal";
 
-type UnpublishedProfile = Extract<PublicProfile, { state: "not_found" | "unavailable" | "unclaimed" | "disabled" }>;
+type UnpublishedMedal = Extract<PublicMedal, { state: "not_found" | "unavailable" | "unclaimed" | "disabled" }>;
 
 interface Props {
-  profile: UnpublishedProfile;
+  medal: UnpublishedMedal;
 }
 
-const { profile } = Astro.props;
-const slug = "slug" in profile ? profile.slug : "";
+const { medal } = Astro.props;
+const slug = "slug" in medal ? medal.slug : "";
 
 const CONTENT: Record<
-  UnpublishedProfile["state"],
+  UnpublishedMedal["state"],
   {
     Icon: typeof SearchX;
     badge?: string;
@@ -55,7 +55,7 @@ const CONTENT: Record<
   },
 };
 
-const { Icon, badge, title, text, action, note } = CONTENT[profile.state];
+const { Icon, badge, title, text, action, note } = CONTENT[medal.state];
 ---
 
 <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col px-5 pt-5 pb-7">

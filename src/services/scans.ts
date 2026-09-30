@@ -14,7 +14,7 @@ export interface ScanRequest {
   clientAddress?: string;
 }
 
-/** Logs scans of a published medal. Never throws: logging must not break the profile. */
+/** Logs scans of a published medal. Never throws: logging must not break the page. */
 export function createScanService({ scans, hashIp, onError = console.error }: Deps) {
   return {
     async track({ slug, userAgent, clientAddress }: ScanRequest): Promise<void> {

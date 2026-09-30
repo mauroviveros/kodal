@@ -4,18 +4,19 @@ import CodeStep from "@/components/activation/CodeStep.astro";
 import EmailStep from "@/components/activation/EmailStep.astro";
 import ProfileForm from "@/components/activation/ProfileForm.astro";
 import Steps from "@/components/activation/Steps.astro";
+import Brand from "@/layouts/components/Brand.astro";
 import Layout from "@/layouts/Layout.astro";
-import { profiles, editAccess } from "@/services";
+import { editAccess, medals } from "@/services";
 import { getSessionToken } from "@/utils/session-cookie";
 
 export const prerender = false;
 
 const { slug = "" } = Astro.params;
-const profile = await profiles.getPublicProfile(slug);
+const medal = await medals.getPublic(slug);
 
-// Only a medal waiting to be activated has anything to do here; the profile page
+// Only a medal waiting to be activated has anything to do here; the medal page
 // already explains every other state (and redirects aliases to the canonical URL).
-if (profile.state !== "unclaimed" || profile.slug !== slug) {
+if (medal.state !== "unclaimed" || medal.slug !== slug) {
   return Astro.redirect(`/m/${slug}`);
 }
 
@@ -60,13 +61,10 @@ if (activateResult?.error) {
 }
 ---
 
-<Layout title="Activar medalla · Kodal" description="Activá tu medalla Kodal en unos minutos." noindex>
+<Layout title="Activar medalla · Kodal" description="Activá tu medalla Kodal en unos minutos." robots="noindex, nofollow">
   <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 pt-5 pb-10">
     <header class="flex items-center justify-between">
-      <a href={`/m/${slug}`} class="flex items-center gap-2" aria-label="Kodal, volver a la medalla">
-        <img src="/favicon.svg" alt="" width="34" height="32" class="h-8 w-auto" />
-        <span class="text-lg font-extrabold tracking-tight text-foreground">Kodal</span>
-      </a>
+      <Brand href={`/m/${slug}`} aria-label="Kodal, volver a la medalla" />
     </header>
 
     <Steps current={step as 1 | 2 | 3} />

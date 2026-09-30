@@ -1,0 +1,85 @@
+---
+import { Contact, Emergency, Hero, Notes, Promo } from "@/components/medal/cards";
+import LostDialog from "@/components/medal/LostDialog.astro";
+import MedalState from "@/components/medal/MedalState.astro";
+import { buttonVariants } from "@/components/ui/button";
+import Layout from "@/layouts/Layout.astro";
+import Medal from "@/layouts/Medal.astro";
+import { cn } from "@/lib/utils";
+import { isPublished } from "@/schemas/medal";
+import { medals, scans } from "@/services";
+import { medalMeta } from "@/utils/seo";
+import { BadgeCheck, Pencil } from "lucide-react";
+
+export const prerender = false;
+
+const { slug = "" } = Astro.params;
+const medal = await medals.getPublic(slug);
+
+if (medal.state === "redirect") {
+  // An alias only points at the canonical /m/<slug> URL.
+  return Astro.redirect(`/m/${medal.slug}`, 302);
+}
+
+// La medalla cambia cuando una mascota es marcada como perdida, por lo que nunca se cachea.
+Astro.response.headers.set("Cache-Control", "private, no-store");
+if (medal.state === "not_found") Astro.response.status = 404;
+
+if (isPublished(medal)) {
+  await scans.track({
+    slug: medal.slug,
+    userAgent: Astro.request.headers.get("user-agent"),
+    clientAddress: Astro.clientAddress,
+  });
+}
+
+const lost = medal.state === "lost";
+const { title, description } = medalMeta(medal);
+const editHref = `/m/${slug.toLowerCase()}/editar`;
+---
+
+{
+  isPublished(medal) ? (
+    <Medal title={title} description={description}>
+      <span
+        slot="badge"
+        class="inline-flex h-6.5 items-center gap-1.5 rounded-full bg-success px-2.5 text-xs font-semibold text-success-foreground"
+      >
+        <BadgeCheck className="size-3.5" aria-hidden="true" />
+        Medalla verificada
+      </span>
+      <a slot="actions" href={editHref} class={cn(buttonVariants({ variant: "outline", size: "sm" }), "hidden lg:inline-flex")}>
+        <Pencil aria-hidden="true" />
+        ¿Es tu mascota? Editar perfil
+      </a>
+
+      <Hero slot="hero" pet={medal.pet} lost={lost} />
+
+      {medal.pet.deceased ? (
+        <Notes title={`Recordando a ${medal.pet.name}`} text="Su familia ya no usa esta medalla. Gracias por pasar." />
+      ) : (
+        medal.contact && <Emergency petName={medal.pet.name} contact={medal.contact} lost={lost} />
+      )}
+
+      {lost && medal.lost_message && <Notes title="Mensaje de su familia" text={medal.lost_message} variant="lost" />}
+
+      <div class="grid gap-4 lg:grid-cols-2 lg:gap-5">
+        {medal.contact && !medal.pet.deceased && <Contact contact={medal.contact} />}
+        {medal.pet.notes && <Notes title="Salud y cuidados" text={medal.pet.notes} />}
+      </div>
+
+      <Promo />
+
+      <a href={editHref} class={cn(buttonVariants({ variant: "outline" }), "h-11 w-full font-semibold lg:hidden")}>
+        <Pencil aria-hidden="true" />
+        ¿Es tu mascota? Editar perfil
+      </a>
+
+      {lost && !medal.pet.deceased && <LostDialog slug={medal.slug} pet={medal.pet} contact={medal.contact} />}
+    </Medal>
+  ) : (
+    <Layout title={title} description={description} robots="noindex, nofollow">
+      <MedalState medal={medal} />
+    </Layout>
+  )
+}

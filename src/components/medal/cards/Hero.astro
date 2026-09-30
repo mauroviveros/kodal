@@ -3,11 +3,11 @@ import { Mars, PawPrint, Venus, CircleHelp } from "lucide-react";
 import { AVATAR_GRADIENTS, GENDER_LABELS, SPECIES_LABELS } from "@/constants/pets";
 import { capitalize, formatAge, petGrammar } from "@/utils/formatters";
 import { avatarUrl } from "@/supabase/storage";
-import type { PublishedProfile } from "@/schemas/profile";
+import type { PublishedMedal } from "@/schemas/medal";
 import PetBackground from "../PetBackground.astro";
 
 interface Props {
-  pet: PublishedProfile["pet"];
+  pet: PublishedMedal["pet"];
   lost: boolean;
 }
 

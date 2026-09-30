@@ -31,7 +31,7 @@ const published = {
 };
 
 /** Shape returned by public.get_public_profile (see docs/database.md). */
-export const publicProfileSchema = z.discriminatedUnion("state", [
+export const publicMedalSchema = z.discriminatedUnion("state", [
   z.object({ state: z.literal("not_found") }),
   z.object({ state: z.literal("redirect"), slug: z.string() }),
   z.object({ state: z.literal("unavailable"), slug: z.string() }),
@@ -41,10 +41,10 @@ export const publicProfileSchema = z.discriminatedUnion("state", [
   z.object({ state: z.literal("lost"), ...published }),
 ]);
 
-export type PublicProfile = z.infer<typeof publicProfileSchema>;
-export type PublishedProfile = Extract<PublicProfile, { state: "active" | "lost" }>;
+export type PublicMedal = z.infer<typeof publicMedalSchema>;
+export type PublishedMedal = Extract<PublicMedal, { state: "active" | "lost" }>;
 
 /** A medal with a pet to show: active or lost. */
-export function isPublished(profile: PublicProfile): profile is PublishedProfile {
-  return profile.state === "active" || profile.state === "lost";
+export function isPublished(medal: PublicMedal): medal is PublishedMedal {
+  return medal.state === "active" || medal.state === "lost";
 }

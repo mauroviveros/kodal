@@ -15,7 +15,7 @@ import { createActivationService } from "./activation";
 import { createEditAccessService } from "./edit-access";
 import { createScanService } from "./scans";
 
-const medals = createMedalsRepository(supabase);
+export const medals = createMedalsRepository(supabase);
 const editAccessRepository = createEditAccessRepository(supabaseAdmin);
 
 const mailer = createMailer({
@@ -25,8 +25,6 @@ const mailer = createMailer({
   smtpPort: SMTP_PORT,
   resendApiKey: RESEND_API_KEY,
 });
-
-export const profiles = medals;
 
 export const scans = createScanService({
   scans: createScansRepository(supabaseAdmin),

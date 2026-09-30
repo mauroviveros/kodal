@@ -1,14 +1,14 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { publicProfileSchema, type PublicProfile } from "@/schemas/profile";
+import { publicMedalSchema, type PublicMedal } from "@/schemas/medal";
 import type { Database } from "@/types/database";
 
-/** Read access to the public medal profile (anon-safe RPC). */
+/** Read access to the public medal (anon-safe RPC). */
 export function createMedalsRepository(client: SupabaseClient<Database>) {
   return {
-    async getPublicProfile(ref: string): Promise<PublicProfile> {
+    async getPublic(ref: string): Promise<PublicMedal> {
       const { data, error } = await client.rpc("get_public_profile", { p_ref: ref });
       if (error) throw new Error(`get_public_profile failed: ${error.message}`);
-      return publicProfileSchema.parse(data);
+      return publicMedalSchema.parse(data);
     },
   };
 }

@@ -1,9 +1,9 @@
 // Ports: what the services need from the outside world. Small on purpose, so each
 // service depends only on the methods it uses and tests can fake them in a few lines.
-import type { PublicProfile } from "@/schemas/profile";
+import type { PublicMedal } from "@/schemas/medal";
 
-export interface ProfileReader {
-  getPublicProfile(ref: string): Promise<PublicProfile>;
+export interface MedalReader {
+  getPublicMedal(ref: string): Promise<PublicMedal>;
 }
 
 export interface ScanRecorder {

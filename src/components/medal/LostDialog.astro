@@ -1,19 +1,19 @@
 ---
 // Attention dialog for lost pets. Native <dialog>: focus trap, Escape, inert page and
-// backdrop come from the browser, so the profile still ships no framework JS.
+// backdrop come from the browser, so the page still ships no framework JS.
 // Without JavaScript it never opens and the ribbon in HeroCard carries the message.
 import { AlertTriangle, MessageCircle, PawPrint, Phone } from "lucide-react";
 import { AVATAR_GRADIENTS } from "@/constants/pets";
 import { petGrammar, toTelHref, toWhatsAppHref } from "@/utils/formatters";
 import { avatarUrl } from "@/supabase/storage";
-import type { PublishedProfile } from "@/schemas/profile";
+import type { PublishedMedal } from "@/schemas/medal";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 interface Props {
   slug: string;
-  pet: PublishedProfile["pet"];
-  contact: PublishedProfile["contact"];
+  pet: PublishedMedal["pet"];
+  contact: PublishedMedal["contact"];
 }
 
 const { slug, pet, contact } = Astro.props;

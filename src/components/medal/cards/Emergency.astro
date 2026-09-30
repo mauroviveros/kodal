@@ -1,11 +1,11 @@
 ---
 import { ChevronRight, Mail, MessageCircle, Phone } from "lucide-react";
 import { toTelHref, toWhatsAppHref } from "@/utils/formatters";
-import type { PublishedProfile } from "@/schemas/profile";
+import type { PublishedMedal } from "@/schemas/medal";
 
 interface Props {
   petName: string;
-  contact: NonNullable<PublishedProfile["contact"]>;
+  contact: NonNullable<PublishedMedal["contact"]>;
   lost: boolean;
 }
 

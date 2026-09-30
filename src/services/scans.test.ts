@@ -23,7 +23,7 @@ describe("scan service", () => {
     expect(recordScan).not.toHaveBeenCalled();
   });
 
-  it("swallows failures so the profile still renders", async () => {
+  it("swallows failures so the page still renders", async () => {
     const onError = vi.fn();
     const service = createScanService({
       scans: { recordScan: async () => Promise.reject(new Error("db down")) },

@@ -2,10 +2,10 @@
 import { Mail, MapPin, Phone } from "lucide-react";
 import { RELATION_LABELS } from "@/constants/pets";
 import { initials, toTelHref } from "@/utils/formatters";
-import type { PublishedProfile } from "@/schemas/profile";
+import type { PublishedMedal } from "@/schemas/medal";
 
 interface Props {
-  contact: NonNullable<PublishedProfile["contact"]>;
+  contact: NonNullable<PublishedMedal["contact"]>;
 }
 
 const { contact } = Astro.props;
