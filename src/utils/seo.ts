@@ -1,13 +1,13 @@
-import type { PublicMedal } from "@/schemas/medal";
-import { isPublished } from "@/schemas/medal";
-import { petGrammar } from "@/utils/formatters";
+import type { PublicMedal } from '@/schemas/medal';
+import { isPublished } from '@/schemas/medal';
+import { petGrammar } from '@/utils/formatters';
 
 export interface PageMeta {
   title: string;
   description?: string;
 }
 
-const DEFAULT_TITLE = "Kodal · Siempre vuelven a casa";
+const DEFAULT_TITLE = 'Kodal · Siempre vuelven a casa';
 
 /** Title and description for a medal page, from what the visitor is going to see. */
 export function medalMeta(medal: PublicMedal): PageMeta {
@@ -16,7 +16,7 @@ export function medalMeta(medal: PublicMedal): PageMeta {
   const { name, gender } = medal.pet;
   const { lost, lo } = petGrammar(gender);
 
-  if (medal.state === "lost") {
+  if (medal.state === 'lost') {
     return {
       title: `${name} está ${lost} · Kodal`,
       description: `${name} está ${lost}. Si ${lo} encontraste, contactá a su familia desde este perfil.`,

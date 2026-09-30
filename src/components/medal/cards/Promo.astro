@@ -1,7 +1,8 @@
 ---
-import { QrCode } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { QrCode } from 'lucide-react';
+
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 ---
 
 <section class="flex flex-col items-center gap-3 rounded-3xl border bg-secondary/60 px-5 py-6 text-center lg:flex-row lg:gap-5 lg:px-7 lg:py-5 lg:text-left">
@@ -11,8 +12,17 @@ import { cn } from "@/lib/utils";
   <div class="flex flex-col gap-1 lg:flex-1">
     <h2 class="text-lg font-bold">¿Te gusta esta medalla?</h2>
     <p class="max-w-72 text-sm text-muted-foreground text-pretty lg:max-w-none">
-      Protegé a tu mascota con una medalla Kodal. Fácil de usar y siempre actualizada.
+      Protegé a tu mascota con una medalla Kodal. Fácil de usar y siempre
+      actualizada.
     </p>
   </div>
-  <a href="/" class={cn(buttonVariants({ size: "lg" }), "h-12 w-full text-base font-semibold lg:w-auto lg:px-6")}>Conseguí tu medalla</a>
+  <a
+    href="/"
+    class={cn(
+      buttonVariants({ size: 'lg' }),
+      'h-12 w-full text-base font-semibold lg:w-auto lg:px-6',
+    )}
+  >
+    Conseguí tu medalla
+  </a>
 </section>

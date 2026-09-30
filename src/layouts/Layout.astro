@@ -1,26 +1,31 @@
 ---
-import "@/styles/global.css";
-import { Font } from "astro:assets";
-import Favicon from "@/layouts/components/Favicon.astro";
-import OpenGraph from "@/layouts/components/OpenGraph.astro";
-import type { HTMLAttributes } from "astro/types";
+import '@/styles/global.css';
 
-interface Props extends Pick<HTMLAttributes<"body">, "class"> {
+import type { HTMLAttributes } from 'astro/types';
+import { Font } from 'astro:assets';
+
+import Favicon from '@/layouts/components/Favicon.astro';
+import OpenGraph from '@/layouts/components/OpenGraph.astro';
+
+interface Props extends Pick<HTMLAttributes<'body'>, 'class'> {
   title?: string;
   description?: string;
   image?: string;
-  robots?: "noindex, nofollow";
+  robots?: 'noindex, nofollow';
 }
 
 const {
-  title = "Kodal · Siempre vuelven a casa",
-  description = "Medallas con QR para que tu mascota vuelva a casa. Sin app, sin batería y con tus datos siempre al día.",
-  image = "/og-image.png",
+  title = 'Kodal · Siempre vuelven a casa',
+  description = 'Medallas con QR para que tu mascota vuelva a casa. Sin app, sin batería y con tus datos siempre al día.',
+  image = '/og-image.png',
   robots,
   class: className,
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
+const canonical = new URL(
+  Astro.url.pathname,
+  Astro.site ?? Astro.url,
+).toString();
 ---
 
 <!doctype html>
@@ -31,19 +36,31 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString(
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     {robots && <meta name="robots" content={robots} />}
-    <meta name="theme-color" content="#fefbf4" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="theme-color"
+      content="#fefbf4"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#15130f"
+      media="(prefers-color-scheme: dark)"
+    />
     <link rel="canonical" href={canonical} />
 
-    <OpenGraph title={title} description={description} image={image} url={canonical} />
+    <OpenGraph
+      title={title}
+      description={description}
+      image={image}
+      url={canonical}
+    />
     <Favicon />
 
     <script is:inline>
-      if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-        document.documentElement.classList.add("dark");
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('dark');
       }
     </script>
-
     <Font cssVariable="--font-inter" preload />
     <title>{title}</title>
   </head>

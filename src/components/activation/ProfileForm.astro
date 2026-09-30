@@ -1,11 +1,13 @@
 ---
-import { actions } from "astro:actions";
-import { Check } from "lucide-react";
-import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { cn } from "@/lib/utils";
-import Field from "./Field.astro";
+import { actions } from 'astro:actions';
+import { Check } from 'lucide-react';
+
+import { buttonVariants } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { cn } from '@/lib/utils';
+
+import Field from './Field.astro';
 
 interface Props {
   /** Email verified in the previous step: it becomes the primary contact's email. */
@@ -20,142 +22,309 @@ interface Props {
 const { email, error, fieldErrors = {}, values = {} } = Astro.props;
 
 const err = (name: string) => fieldErrors[name]?.[0];
-const value = (name: string, fallback = "") => values[name] ?? fallback;
-const checked = (name: string, fallback: boolean) => (Object.keys(values).length ? values[name] === "on" : fallback);
-const control = "h-12 rounded-xl bg-card px-4 text-base";
+const value = (name: string, fallback = '') => values[name] ?? fallback;
+const checked = (name: string, fallback: boolean) =>
+  Object.keys(values).length ? values[name] === 'on' : fallback;
+const control = 'h-12 rounded-xl bg-card px-4 text-base';
 
 const species = [
-  { value: "dog", label: "Perro" },
-  { value: "cat", label: "Gato" },
-  { value: "other", label: "Otro" },
+  { value: 'dog', label: 'Perro' },
+  { value: 'cat', label: 'Gato' },
+  { value: 'other', label: 'Otro' },
 ];
 const genders = [
-  { value: "male", label: "Macho" },
-  { value: "female", label: "Hembra" },
-  { value: "unknown", label: "No sé" },
+  { value: 'male', label: 'Macho' },
+  { value: 'female', label: 'Hembra' },
+  { value: 'unknown', label: 'No sé' },
 ];
 const relations = [
-  { value: "owner", label: "Dueño/a" },
-  { value: "father", label: "Padre" },
-  { value: "mother", label: "Madre" },
-  { value: "guardian", label: "Tutor/a" },
-  { value: "veterinarian", label: "Veterinario/a" },
-  { value: "emergency", label: "Contacto de emergencia" },
+  { value: 'owner', label: 'Dueño/a' },
+  { value: 'father', label: 'Padre' },
+  { value: 'mother', label: 'Madre' },
+  { value: 'guardian', label: 'Tutor/a' },
+  { value: 'veterinarian', label: 'Veterinario/a' },
+  { value: 'emergency', label: 'Contacto de emergencia' },
 ];
 const chip =
-  "flex h-11 cursor-pointer items-center justify-center rounded-xl border border-input bg-card px-4 text-sm font-semibold transition-colors peer-checked:border-primary peer-checked:bg-secondary peer-checked:text-secondary-foreground peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50 hover:bg-muted";
+  'flex h-11 cursor-pointer items-center justify-center rounded-xl border border-input bg-card px-4 text-sm font-semibold transition-colors peer-checked:border-primary peer-checked:bg-secondary peer-checked:text-secondary-foreground peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50 hover:bg-muted';
 ---
 
-<form method="POST" action={actions.activation.activate} enctype="multipart/form-data" class="flex flex-col gap-6">
+<form
+  method="POST"
+  action={actions.activation.activate}
+  enctype="multipart/form-data"
+  class="flex flex-col gap-6"
+>
   <div class="flex flex-col gap-2">
-    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">Paso 3 de 3</p>
-    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">Contanos de tu mascota</h1>
-    <p class="text-muted-foreground text-pretty">Podés cambiar todo esto cuando quieras. Correo verificado: <strong class="text-foreground">{email}</strong></p>
+    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">
+      Paso 3 de 3
+    </p>
+    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">
+      Contanos de tu mascota
+    </h1>
+    <p class="text-muted-foreground text-pretty">
+      Podés cambiar todo esto cuando quieras. Correo verificado:{' '}
+      <strong class="text-foreground">{email}</strong>
+    </p>
   </div>
 
-  {error && <p class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground" role="alert">{error}</p>}
+  {error && (
+    <p
+      class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground"
+      role="alert"
+    >
+      {error}
+    </p>
+  )}
 
   <section class="flex flex-col gap-5 rounded-3xl border bg-card p-5 shadow-sm">
     <h2 class="text-lg font-bold">Tu mascota</h2>
 
-    <Field label="Nombre" name="name" error={err("name")}>
-      <Input id="name" name="name" required maxLength={60} placeholder="Ej.: Brownie" value={value("name")} className={control} />
+    <Field label="Nombre" name="name" error={err('name')}>
+      <Input
+        id="name"
+        name="name"
+        required
+        maxLength={60}
+        placeholder="Ej.: Brownie"
+        value={value('name')}
+        className={control}
+      />
     </Field>
 
     <fieldset class="flex flex-col gap-1.5">
       <legend class="mb-1.5 text-sm font-semibold">Especie</legend>
       <div class="grid grid-cols-3 gap-2">
-        {
-          species.map((option) => (
-            <label>
-              <input type="radio" name="species" value={option.value} required class="peer sr-only" checked={value("species", "dog") === option.value} />
-              <span class={chip}>{option.label}</span>
-            </label>
-          ))
-        }
+        {species.map((option) => (
+          <label>
+            <input
+              type="radio"
+              name="species"
+              value={option.value}
+              required
+              class="peer sr-only"
+              checked={value('species', 'dog') === option.value}
+            />
+            <span class={chip}>{option.label}</span>
+          </label>
+        ))}
       </div>
-      {err("species") && <p class="text-sm font-medium text-destructive" role="alert">{err("species")}</p>}
+      {err('species') && (
+        <p class="text-sm font-medium text-destructive" role="alert">
+          {err('species')}
+        </p>
+      )}
     </fieldset>
 
     <fieldset class="flex flex-col gap-1.5">
       <legend class="mb-1.5 text-sm font-semibold">Sexo</legend>
       <div class="grid grid-cols-3 gap-2">
-        {
-          genders.map((option) => (
-            <label>
-              <input type="radio" name="gender" value={option.value} class="peer sr-only" checked={value("gender", "unknown") === option.value} />
-              <span class={chip}>{option.label}</span>
-            </label>
-          ))
-        }
+        {genders.map((option) => (
+          <label>
+            <input
+              type="radio"
+              name="gender"
+              value={option.value}
+              class="peer sr-only"
+              checked={value('gender', 'unknown') === option.value}
+            />
+            <span class={chip}>{option.label}</span>
+          </label>
+        ))}
       </div>
-      <p class="text-xs text-muted-foreground">Define los colores del perfil.</p>
+      <p class="text-xs text-muted-foreground">
+        Define los colores del perfil.
+      </p>
     </fieldset>
 
-    <Field label="Raza" name="breed" optional error={err("breed")}>
-      <Input id="breed" name="breed" maxLength={80} placeholder="Ej.: Labrador" value={value("breed")} className={control} />
+    <Field label="Raza" name="breed" optional error={err('breed')}>
+      <Input
+        id="breed"
+        name="breed"
+        maxLength={80}
+        placeholder="Ej.: Labrador"
+        value={value('breed')}
+        className={control}
+      />
     </Field>
 
-    <Field label="Fecha de nacimiento" name="birthDate" optional error={err("birthDate")} hint="Si no la sabés, poné una aproximada.">
-      <Input id="birthDate" name="birthDate" type="date" value={value("birthDate")} className={control} />
+    <Field
+      label="Fecha de nacimiento"
+      name="birthDate"
+      optional
+      error={err('birthDate')}
+      hint="Si no la sabés, poné una aproximada."
+    >
+      <Input
+        id="birthDate"
+        name="birthDate"
+        type="date"
+        value={value('birthDate')}
+        className={control}
+      />
     </Field>
 
-    <Field label="Foto" name="avatar" optional error={err("avatar")} hint="JPG, PNG o WebP, hasta 5 MB. Una foto de frente ayuda a reconocerla.">
-      <Input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png,image/webp" className={cn(control, "h-auto py-2.5")} />
+    <Field
+      label="Foto"
+      name="avatar"
+      optional
+      error={err('avatar')}
+      hint="JPG, PNG o WebP, hasta 5 MB. Una foto de frente ayuda a reconocerla."
+    >
+      <Input
+        id="avatar"
+        name="avatar"
+        type="file"
+        accept="image/jpeg,image/png,image/webp"
+        className={cn(control, 'h-auto py-2.5')}
+      />
     </Field>
   </section>
 
   <section class="flex flex-col gap-5 rounded-3xl border bg-card p-5 shadow-sm">
     <h2 class="text-lg font-bold">Contacto de la familia</h2>
 
-    <Field label="Tu nombre y apellido" name="fullName" error={err("fullName")}>
-      <Input id="fullName" name="fullName" required maxLength={80} autoComplete="name" value={value("fullName")} className={control} />
+    <Field label="Tu nombre y apellido" name="fullName" error={err('fullName')}>
+      <Input
+        id="fullName"
+        name="fullName"
+        required
+        maxLength={80}
+        autoComplete="name"
+        value={value('fullName')}
+        className={control}
+      />
     </Field>
 
     <Field label="Relación con la mascota" name="relation">
-      <select id="relation" name="relation" class={cn("w-full appearance-none border border-input", control)}>
-        {relations.map((option) => <option value={option.value} selected={value("relation", "owner") === option.value}>{option.label}</option>)}
+      <select
+        id="relation"
+        name="relation"
+        class={cn('w-full appearance-none border border-input', control)}
+      >
+        {relations.map((option) => (
+          <option
+            value={option.value}
+            selected={value('relation', 'owner') === option.value}
+          >
+            {option.label}
+          </option>
+        ))}
       </select>
     </Field>
 
-    <Field label="Teléfono" name="phone" optional error={err("phone")} hint="Es el que va a ver quien encuentre a tu mascota.">
-      <Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+54 9 11 1234-5678" value={value("phone")} className={control} />
+    <Field
+      label="Teléfono"
+      name="phone"
+      optional
+      error={err('phone')}
+      hint="Es el que va a ver quien encuentre a tu mascota."
+    >
+      <Input
+        id="phone"
+        name="phone"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel"
+        placeholder="+54 9 11 1234-5678"
+        value={value('phone')}
+        className={control}
+      />
     </Field>
 
-    <Field label="Zona" name="zone" optional error={err("zone")} hint="Solo el barrio, de forma aproximada.">
-      <Input id="zone" name="zone" maxLength={120} placeholder="Ej.: Villa Crespo, Buenos Aires" value={value("zone")} className={control} />
+    <Field
+      label="Zona"
+      name="zone"
+      optional
+      error={err('zone')}
+      hint="Solo el barrio, de forma aproximada."
+    >
+      <Input
+        id="zone"
+        name="zone"
+        maxLength={120}
+        placeholder="Ej.: Villa Crespo, Buenos Aires"
+        value={value('zone')}
+        className={control}
+      />
     </Field>
 
     <fieldset class="flex flex-col gap-3">
-      <legend class="mb-1 text-sm font-semibold">Qué se muestra cuando escanean la medalla</legend>
+      <legend class="mb-1 text-sm font-semibold">
+        Qué se muestra cuando escanean la medalla
+      </legend>
       <label class="flex items-center gap-3 text-[15px]">
-        <input type="checkbox" name="showPhone" class="size-5 accent-primary" checked={checked("showPhone", true)} />
+        <input
+          type="checkbox"
+          name="showPhone"
+          class="size-5 accent-primary"
+          checked={checked('showPhone', true)}
+        />
         Mi teléfono
       </label>
       <label class="flex items-center gap-3 text-[15px]">
-        <input type="checkbox" name="showEmail" class="size-5 accent-primary" checked={checked("showEmail", false)} />
+        <input
+          type="checkbox"
+          name="showEmail"
+          class="size-5 accent-primary"
+          checked={checked('showEmail', false)}
+        />
         Mi correo
       </label>
       <label class="flex items-center gap-3 text-[15px]">
-        <input type="checkbox" name="showZone" class="size-5 accent-primary" checked={checked("showZone", true)} />
+        <input
+          type="checkbox"
+          name="showZone"
+          class="size-5 accent-primary"
+          checked={checked('showZone', true)}
+        />
         Mi zona
       </label>
-      {err("showEmail") && <p class="text-sm font-medium text-destructive" role="alert">{err("showEmail")}</p>}
+      {err('showEmail') && (
+        <p class="text-sm font-medium text-destructive" role="alert">
+          {err('showEmail')}
+        </p>
+      )}
     </fieldset>
   </section>
 
   <section class="flex flex-col gap-5 rounded-3xl border bg-card p-5 shadow-sm">
     <h2 class="text-lg font-bold">Salud y cuidados</h2>
-    <Field label="Notas para quien la encuentre" name="notes" optional error={err("notes")} hint="Alergias, medicación, carácter. Todo lo que ayude en una emergencia.">
-      <Textarea id="notes" name="notes" maxLength={1000} rows={4} placeholder="Ej.: Toma medicación cada 8 horas. Es tímido con desconocidos." className="min-h-28 rounded-xl bg-card px-4 text-base">{value("notes")}</Textarea>
+    <Field
+      label="Notas para quien la encuentre"
+      name="notes"
+      optional
+      error={err('notes')}
+      hint="Alergias, medicación, carácter. Todo lo que ayude en una emergencia."
+    >
+      <Textarea
+        id="notes"
+        name="notes"
+        maxLength={1000}
+        rows={4}
+        placeholder="Ej.: Toma medicación cada 8 horas. Es tímido con desconocidos."
+        className="min-h-28 rounded-xl bg-card px-4 text-base"
+      >
+        {value('notes')}
+      </Textarea>
     </Field>
   </section>
 
   <p class="text-center text-xs text-muted-foreground text-pretty">
-    Al activar aceptás los <a href="/legal" class="underline underline-offset-4">Términos y la Política de privacidad</a>.
+    Al activar aceptás los{' '}
+    <a href="/legal" class="underline underline-offset-4">
+      Términos y la Política de privacidad
+    </a>
+    .
   </p>
 
-  <button type="submit" class={cn(buttonVariants({ size: "lg" }), "h-13 w-full text-base font-semibold")}>
+  <button
+    type="submit"
+    class={cn(
+      buttonVariants({ size: 'lg' }),
+      'h-13 w-full text-base font-semibold',
+    )}
+  >
     <Check aria-hidden="true" />
     Activar medalla
   </button>

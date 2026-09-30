@@ -1,13 +1,25 @@
-import type { CodeEmail } from "@/services/edit-access";
+import type { CodeEmail } from '@/services/edit-access';
 
-const ESCAPES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const ESCAPES: Record<string, string> = {
+  '&': '&amp;',
+  '<': '&lt;',
+  '>': '&gt;',
+  '"': '&quot;',
+  "'": '&#39;',
+};
 
 export function escapeHtml(value: string): string {
   return value.replace(/[&<>"']/g, (char) => ESCAPES[char]!);
 }
 
 /** Email with the one-time code. Inline styles only, as email clients ignore stylesheets. */
-export function activationCodeEmail({ code, expiresInMinutes }: { code: string; expiresInMinutes: number }): CodeEmail {
+export function activationCodeEmail({
+  code,
+  expiresInMinutes,
+}: {
+  code: string;
+  expiresInMinutes: number;
+}): CodeEmail {
   const safeCode = escapeHtml(code);
 
   const html = `<!doctype html>
@@ -37,13 +49,13 @@ export function activationCodeEmail({ code, expiresInMinutes }: { code: string; 
 </html>`;
 
   const text = [
-    "Tu código de verificación de Kodal",
-    "",
+    'Tu código de verificación de Kodal',
+    '',
     code,
-    "",
+    '',
     `Vence en ${expiresInMinutes} minutos y se usa una sola vez.`,
-    "Si no pediste este código, ignorá este correo.",
-  ].join("\n");
+    'Si no pediste este código, ignorá este correo.',
+  ].join('\n');
 
   return { subject: `${code} es tu código de Kodal`, html, text };
 }

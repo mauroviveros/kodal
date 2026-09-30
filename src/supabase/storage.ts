@@ -1,4 +1,4 @@
-import { PUBLIC_SUPABASE_URL } from "astro:env/client";
+import { PUBLIC_SUPABASE_URL } from 'astro:env/client';
 
 /** Public URL of a file in the pet-avatars bucket. */
 export function avatarUrl(path: string | null | undefined): string | null {

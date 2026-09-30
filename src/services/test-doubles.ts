@@ -1,5 +1,10 @@
 // Fakes shared by the service tests. Deterministic and in memory.
-import type { AvatarStorage, EditAccessRepository, Mailer, MailMessage } from "./ports";
+import type {
+  AvatarStorage,
+  EditAccessRepository,
+  Mailer,
+  MailMessage,
+} from './ports';
 
 export const fakeHash = async (value: string) => `h(${value})`;
 
@@ -8,13 +13,16 @@ export function fakeMailer(fail = false): Mailer & { sent: MailMessage[] } {
   return {
     sent,
     async send(message) {
-      if (fail) throw new Error("smtp down");
+      if (fail) throw new Error('smtp down');
       sent.push(message);
     },
   };
 }
 
-export function fakeStorage(): AvatarStorage & { uploads: string[]; removed: string[] } {
+export function fakeStorage(): AvatarStorage & {
+  uploads: string[];
+  removed: string[];
+} {
   const uploads: string[] = [];
   const removed: string[] = [];
   return {
@@ -31,12 +39,19 @@ export function fakeStorage(): AvatarStorage & { uploads: string[]; removed: str
   };
 }
 
-export function fakeRepo(overrides: Partial<EditAccessRepository> = {}): EditAccessRepository {
+export function fakeRepo(
+  overrides: Partial<EditAccessRepository> = {},
+): EditAccessRepository {
   return {
-    issueToken: async () => ({ ok: true, email: "ana@example.com" }),
-    verifyCode: async () => ({ ok: true, slug: "abcdefgh" }),
-    getEditContext: async () => ({ slug: "abcdefgh", status: "manufactured", sessionExpiresAt: "2999-01-01T00:00:00Z", email: "ana@example.com" }),
-    activateMedal: async () => ({ slug: "abcdefgh", petId: "pet-1" }),
+    issueToken: async () => ({ ok: true, email: 'ana@example.com' }),
+    verifyCode: async () => ({ ok: true, slug: 'abcdefgh' }),
+    getEditContext: async () => ({
+      slug: 'abcdefgh',
+      status: 'manufactured',
+      sessionExpiresAt: '2999-01-01T00:00:00Z',
+      email: 'ana@example.com',
+    }),
+    activateMedal: async () => ({ slug: 'abcdefgh', petId: 'pet-1' }),
     ...overrides,
   };
 }

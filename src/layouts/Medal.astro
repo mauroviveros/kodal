@@ -1,6 +1,6 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import Brand from "@/layouts/components/Brand.astro";
+import Brand from '@/layouts/components/Brand.astro';
+import Layout from '@/layouts/Layout.astro';
 
 interface Props {
   title: string;
@@ -29,9 +29,7 @@ const { title, description, image } = Astro.props;
     </div>
   </header>
 
-  <main
-    class="mx-auto grid w-full max-w-md flex-1 content-start gap-4 px-4 pt-3 pb-10 lg:max-w-6xl lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-10 lg:pt-10"
-  >
+  <main class="mx-auto grid w-full max-w-md flex-1 content-start gap-4 px-4 pt-3 pb-10 lg:max-w-6xl lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-10 lg:pt-10">
     <aside class="lg:sticky lg:top-6">
       <slot name="hero" />
     </aside>

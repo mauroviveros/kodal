@@ -1,19 +1,33 @@
 // Composition root: the only place that reads the environment and decides which
 // concrete implementation each port gets. Everything else receives its dependencies.
-import { IP_HASH_SECRET, MAIL_FROM, MAIL_TRANSPORT, RESEND_API_KEY, SMTP_HOST, SMTP_PORT } from "astro:env/server";
-import { activationCodeEmail } from "@/emails/activation-code";
-import { createMailer } from "@/mail";
-import { createEditAccessRepository } from "@/repositories/edit-access";
-import { createMedalsRepository } from "@/repositories/medals";
-import { createScansRepository } from "@/repositories/scans";
-import { createAvatarStorage } from "@/storage/avatars";
-import { supabase } from "@/supabase/client";
-import { supabaseAdmin } from "@/supabase/server";
-import { hmacSha256Hex, randomCode, randomToken, sha256Hex } from "@/utils/crypto";
-import { processAvatar } from "@/utils/image";
-import { createActivationService } from "./activation";
-import { createEditAccessService } from "./edit-access";
-import { createScanService } from "./scans";
+import {
+  IP_HASH_SECRET,
+  MAIL_FROM,
+  MAIL_TRANSPORT,
+  RESEND_API_KEY,
+  SMTP_HOST,
+  SMTP_PORT,
+} from 'astro:env/server';
+
+import { activationCodeEmail } from '@/emails/activation-code';
+import { createMailer } from '@/mail';
+import { createEditAccessRepository } from '@/repositories/edit-access';
+import { createMedalsRepository } from '@/repositories/medals';
+import { createScansRepository } from '@/repositories/scans';
+import { createAvatarStorage } from '@/storage/avatars';
+import { supabase } from '@/supabase/client';
+import { supabaseAdmin } from '@/supabase/server';
+import {
+  hmacSha256Hex,
+  randomCode,
+  randomToken,
+  sha256Hex,
+} from '@/utils/crypto';
+import { processAvatar } from '@/utils/image';
+
+import { createActivationService } from './activation';
+import { createEditAccessService } from './edit-access';
+import { createScanService } from './scans';
 
 export const medals = createMedalsRepository(supabase);
 const editAccessRepository = createEditAccessRepository(supabaseAdmin);

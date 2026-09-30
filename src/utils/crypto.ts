@@ -3,13 +3,18 @@
 const encoder = new TextEncoder();
 
 function toHex(bytes: ArrayBuffer | Uint8Array): string {
-  return Array.from(new Uint8Array(bytes), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return Array.from(new Uint8Array(bytes), (byte) =>
+    byte.toString(16).padStart(2, '0'),
+  ).join('');
 }
 
 function toBase64Url(bytes: Uint8Array): string {
-  let binary = "";
+  let binary = '';
   for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+  return btoa(binary)
+    .replaceAll('+', '-')
+    .replaceAll('/', '_')
+    .replaceAll('=', '');
 }
 
 /** Unguessable value for cookies and links: 32 random bytes, base64url. */
@@ -27,14 +32,23 @@ export function randomCode(digits = 6): string {
     crypto.getRandomValues(buffer);
     value = buffer[0]!;
   } while (value >= limit);
-  return String(value % max).padStart(digits, "0");
+  return String(value % max).padStart(digits, '0');
 }
 
 export async function sha256Hex(value: string): Promise<string> {
-  return toHex(await crypto.subtle.digest("SHA-256", encoder.encode(value)));
+  return toHex(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
 }
 
-export async function hmacSha256Hex(secret: string, value: string): Promise<string> {
-  const key = await crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-  return toHex(await crypto.subtle.sign("HMAC", key, encoder.encode(value)));
+export async function hmacSha256Hex(
+  secret: string,
+  value: string,
+): Promise<string> {
+  const key = await crypto.subtle.importKey(
+    'raw',
+    encoder.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign'],
+  );
+  return toHex(await crypto.subtle.sign('HMAC', key, encoder.encode(value)));
 }

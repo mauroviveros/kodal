@@ -1,9 +1,11 @@
 ---
-import { actions } from "astro:actions";
-import { buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { cn } from "@/lib/utils";
-import Field from "./Field.astro";
+import { actions } from 'astro:actions';
+
+import { buttonVariants } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
+
+import Field from './Field.astro';
 
 interface Props {
   slug: string;
@@ -14,12 +16,21 @@ interface Props {
 const { slug, error, fieldError } = Astro.props;
 ---
 
-<form method="POST" action={actions.activation.verifyCode} class="flex flex-col gap-5">
+<form
+  method="POST"
+  action={actions.activation.verifyCode}
+  class="flex flex-col gap-5"
+>
   <div class="flex flex-col gap-2">
-    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">Paso 2 de 3</p>
-    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">Revisá tu correo</h1>
+    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">
+      Paso 2 de 3
+    </p>
+    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">
+      Revisá tu correo
+    </h1>
     <p class="text-muted-foreground text-pretty">
-      Te enviamos un código de 6 dígitos. Vence en 10 minutos. Si no lo ves, mirá la carpeta de spam.
+      Te enviamos un código de 6 dígitos. Vence en 10 minutos. Si no lo ves,
+      mirá la carpeta de spam.
     </p>
   </div>
 
@@ -37,17 +48,38 @@ const { slug, error, fieldError } = Astro.props;
       required
       autoFocus
       placeholder="000000"
-      aria-invalid={fieldError ? "true" : undefined}
-      aria-describedby={fieldError ? "code-error" : undefined}
+      aria-invalid={fieldError ? 'true' : undefined}
+      aria-describedby={fieldError ? 'code-error' : undefined}
       className="h-14 rounded-xl bg-card text-center text-2xl font-extrabold tracking-[0.4em]"
     />
   </Field>
 
-  {error && <p class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground" role="alert">{error}</p>}
+  {error && (
+    <p
+      class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground"
+      role="alert"
+    >
+      {error}
+    </p>
+  )}
 
-  <button type="submit" class={cn(buttonVariants({ size: "lg" }), "h-13 w-full text-base font-semibold")}>Verificar código</button>
+  <button
+    type="submit"
+    class={cn(
+      buttonVariants({ size: 'lg' }),
+      'h-13 w-full text-base font-semibold',
+    )}
+  >
+    Verificar código
+  </button>
 
-  <a href={`/m/${slug}/activar`} class={cn(buttonVariants({ variant: "ghost" }), "h-11 w-full text-muted-foreground")}>
+  <a
+    href={`/m/${slug}/activar`}
+    class={cn(
+      buttonVariants({ variant: 'ghost' }),
+      'h-11 w-full text-muted-foreground',
+    )}
+  >
     Usar otro correo o pedir un código nuevo
   </a>
 </form>

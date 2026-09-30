@@ -1,5 +1,6 @@
-import { isLikelyBot } from "@/utils/bots";
-import type { ScanRecorder } from "./ports";
+import { isLikelyBot } from '@/utils/bots';
+
+import type { ScanRecorder } from './ports';
 
 interface Deps {
   scans: ScanRecorder;
@@ -15,9 +16,17 @@ export interface ScanRequest {
 }
 
 /** Logs scans of a published medal. Never throws: logging must not break the page. */
-export function createScanService({ scans, hashIp, onError = console.error }: Deps) {
+export function createScanService({
+  scans,
+  hashIp,
+  onError = console.error,
+}: Deps) {
   return {
-    async track({ slug, userAgent, clientAddress }: ScanRequest): Promise<void> {
+    async track({
+      slug,
+      userAgent,
+      clientAddress,
+    }: ScanRequest): Promise<void> {
       if (!userAgent || isLikelyBot(userAgent)) return;
       try {
         const ipHash = clientAddress ? await hashIp(clientAddress) : undefined;

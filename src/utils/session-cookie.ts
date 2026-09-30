@@ -1,13 +1,13 @@
-import type { AstroCookies } from "astro";
+import type { AstroCookies } from 'astro';
 
-export const SESSION_COOKIE = "kodal_session";
+export const SESSION_COOKIE = 'kodal_session';
 /** Matches the session lifetime set by the database (15 minutes). */
 export const SESSION_MAX_AGE_SECONDS = 15 * 60;
 
 const options = {
-  path: "/m",
+  path: '/m',
   httpOnly: true,
-  sameSite: "lax",
+  sameSite: 'lax',
   secure: import.meta.env.PROD,
   maxAge: SESSION_MAX_AGE_SECONDS,
 } as const;
