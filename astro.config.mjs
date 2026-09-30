@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
@@ -25,6 +25,20 @@ export default defineConfig({
       fallbacks: ['system-ui', 'sans-serif']
     }
   ],
+
+  env: {
+    schema: {
+      PUBLIC_SUPABASE_URL: envField.string({ context: 'client', access: 'public' }),
+      PUBLIC_SUPABASE_ANON_KEY: envField.string({ context: 'client', access: 'public' }),
+      SUPABASE_SERVICE_ROLE_KEY: envField.string({ context: 'server', access: 'secret' }),
+      IP_HASH_SECRET: envField.string({ context: 'server', access: 'secret' }),
+      MAIL_TRANSPORT: envField.enum({ context: 'server', access: 'secret', values: ['smtp', 'resend'], default: 'smtp' }),
+      MAIL_FROM: envField.string({ context: 'server', access: 'secret', default: 'Kodal <no-reply@kodal.pet>' }),
+      SMTP_HOST: envField.string({ context: 'server', access: 'secret', default: '127.0.0.1' }),
+      SMTP_PORT: envField.number({ context: 'server', access: 'secret', default: 54325 }),
+      RESEND_API_KEY: envField.string({ context: 'server', access: 'secret', optional: true })
+    }
+  },
 
   adapter: vercel()
 });
