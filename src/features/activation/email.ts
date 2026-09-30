@@ -1,4 +1,4 @@
-import type { CodeEmail } from '@/services/edit-access';
+import type { CodeEmail } from './access';
 
 const ESCAPES: Record<string, string> = {
   '&': '&amp;',

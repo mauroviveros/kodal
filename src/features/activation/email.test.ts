@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { activationCodeEmail, escapeHtml } from './activation-code';
+import { activationCodeEmail, escapeHtml } from './email';
 
 describe('activationCodeEmail', () => {
   const email = activationCodeEmail({ code: '481302', expiresInMinutes: 10 });

@@ -1,8 +1,8 @@
 ---
 import { ChevronRight, Mail, MessageCircle, Phone } from 'lucide-react';
 
-import type { PublishedMedal } from '@/schemas/medal';
-import { toTelHref, toWhatsAppHref } from '@/utils/formatters';
+import type { PublishedMedal } from '@/features/medal';
+import { toTelHref, toWhatsAppHref } from '@/lib/format';
 
 interface Props {
   petName: string;

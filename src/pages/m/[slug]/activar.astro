@@ -5,15 +5,15 @@ import CodeStep from '@/components/activation/CodeStep.astro';
 import EmailStep from '@/components/activation/EmailStep.astro';
 import ProfileForm from '@/components/activation/ProfileForm.astro';
 import Steps from '@/components/activation/Steps.astro';
+import { editAccess, getSessionToken } from '@/features/activation';
+import { getPublicMedal } from '@/features/medal';
 import Brand from '@/layouts/components/Brand.astro';
 import Layout from '@/layouts/Layout.astro';
-import { editAccess, medals } from '@/services';
-import { getSessionToken } from '@/utils/session-cookie';
 
 export const prerender = false;
 
 const { slug = '' } = Astro.params;
-const medal = await medals.getPublic(slug);
+const medal = await getPublicMedal(slug);
 
 // Only a medal waiting to be activated has anything to do here; the medal page
 // already explains every other state (and redirects aliases to the canonical URL).

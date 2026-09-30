@@ -1,6 +1,6 @@
 # Base de datos — Kodal v2
 
-Postgres en Supabase. Esquema en `supabase/migrations/`, datos de desarrollo en `supabase/seed.sql`, pruebas en `supabase/tests/database/`. Los tipos de TypeScript se generan en `src/types/database.ts` (`pnpm db:types`, no se editan a mano).
+Postgres en Supabase. Esquema en `supabase/migrations/`, datos de desarrollo en `supabase/seed.sql`, pruebas en `supabase/tests/database/`. Los tipos de TypeScript se generan en `src/lib/database.types.ts` (`pnpm db:types`, no se editan a mano).
 
 ## Comandos
 
@@ -9,7 +9,7 @@ Postgres en Supabase. Esquema en `supabase/migrations/`, datos de desarrollo en 
 | `pnpm supabase start` | Levanta Supabase local (requiere Docker)                                        |
 | `pnpm db:reset`       | Reaplica migraciones y seed                                                     |
 | `pnpm db:test`        | Corre las pruebas pgTAP (RLS, perfil público, circuito de activación y edición) |
-| `pnpm db:types`       | Regenera `src/types/database.ts`                                                |
+| `pnpm db:types`       | Regenera `src/lib/database.types.ts`                                            |
 
 ## Identificadores de una medalla
 

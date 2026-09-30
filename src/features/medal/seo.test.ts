@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PublicMedal } from '@/schemas/medal';
-
+import type { PublicMedal } from './schema';
 import { medalMeta } from './seo';
 
 const pet = (name: string, gender: 'male' | 'female' | 'unknown') => ({

@@ -7,7 +7,7 @@ import {
   petGrammar,
   toTelHref,
   toWhatsAppHref,
-} from './formatters';
+} from './format';
 
 describe('formatAge', () => {
   const now = new Date('2026-09-29T12:00:00');

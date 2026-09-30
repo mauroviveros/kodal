@@ -1,6 +1,6 @@
-import type { PublicMedal } from '@/schemas/medal';
-import { isPublished } from '@/schemas/medal';
-import { petGrammar } from '@/utils/formatters';
+import { petGrammar } from '@/lib/format';
+
+import { isPublished, type PublicMedal } from './schema';
 
 export interface PageMeta {
   title: string;

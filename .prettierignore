@@ -3,6 +3,6 @@ dist
 .vercel
 .agents
 pnpm-lock.yaml
-src/types/database.ts
+src/lib/database.types.ts
 supabase/migrations
 src/components/ui

@@ -1,4 +1,4 @@
-import type { DomainErrorCode } from '@/services/errors';
+import type { DomainErrorCode } from './errors';
 
 /** User-facing copy for every domain error, in one place. */
 export const ERROR_MESSAGES: Record<DomainErrorCode, string> = {

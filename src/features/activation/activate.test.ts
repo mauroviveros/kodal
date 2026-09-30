@@ -1,9 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { type ActivationInput, activationSchema } from '@/schemas/activation';
-import { InvalidImageError } from '@/utils/image';
+import { InvalidImageError } from '@/lib/image';
 
-import { createActivationService } from './activation';
+import { createActivationService } from './activate';
+import { type ActivationInput, activationSchema } from './schema';
 import { fakeHash, fakeRepo, fakeStorage } from './test-doubles';
 
 const baseInput = (extra: Record<string, unknown> = {}): ActivationInput =>

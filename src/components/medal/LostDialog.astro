@@ -5,11 +5,11 @@
 import { AlertTriangle, MessageCircle, PawPrint, Phone } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
-import { AVATAR_GRADIENTS } from '@/constants/pets';
+import type { PublishedMedal } from '@/features/medal';
+import { AVATAR_GRADIENTS } from '@/features/medal/pets';
+import { petGrammar, toTelHref, toWhatsAppHref } from '@/lib/format';
+import { avatarUrl } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
-import type { PublishedMedal } from '@/schemas/medal';
-import { avatarUrl } from '@/supabase/storage';
-import { petGrammar, toTelHref, toWhatsAppHref } from '@/utils/formatters';
 
 interface Props {
   slug: string;

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { createEditAccessService } from './edit-access';
+import { createEditAccessService } from './access';
 import { DomainError } from './errors';
 import { fakeHash, fakeMailer, fakeRepo } from './test-doubles';
 

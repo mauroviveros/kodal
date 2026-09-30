@@ -1,4 +1,4 @@
-import type { Database } from '@/types/database';
+import type { Database } from '@/lib/database.types';
 
 type Enums = Database['public']['Enums'];
 

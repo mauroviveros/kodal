@@ -6,7 +6,7 @@ import {
   toContactPayload,
   toPetPayload,
   verifyCodeSchema,
-} from './activation';
+} from './schema';
 
 const valid = {
   name: 'Brownie',

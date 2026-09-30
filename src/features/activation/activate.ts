@@ -1,12 +1,43 @@
-import {
-  type ActivationInput,
-  toContactPayload,
-  toPetPayload,
-} from '@/schemas/activation';
-import { InvalidImageError } from '@/utils/image';
+import type { SupabaseClient } from '@supabase/supabase-js';
 
+import type { Database } from '@/lib/database.types';
+import { InvalidImageError } from '@/lib/image';
+
+import type { EditAccessRepository } from './access';
 import { DomainError } from './errors';
-import type { AvatarStorage, EditAccessRepository } from './ports';
+import { type ActivationInput, toContactPayload, toPetPayload } from './schema';
+
+const BUCKET = 'pet-avatars';
+
+export interface AvatarStorage {
+  /** Stores a processed avatar and returns its path inside the bucket. */
+  upload(slug: string, bytes: Uint8Array): Promise<string>;
+  remove(path: string): Promise<void>;
+}
+
+/** Avatars in the public pet-avatars bucket. Uploads need a service role client. */
+export function createAvatarStorage(
+  client: SupabaseClient<Database>,
+): AvatarStorage {
+  return {
+    async upload(slug, bytes) {
+      // The pet does not exist yet when the photo is uploaded, so the medal slug scopes the path.
+      const path = `${slug}/${crypto.randomUUID()}.webp`;
+      const { error } = await client.storage.from(BUCKET).upload(path, bytes, {
+        contentType: 'image/webp',
+        cacheControl: '31536000',
+        upsert: false,
+      });
+      if (error) throw new Error(`Avatar upload failed: ${error.message}`);
+      return path;
+    },
+
+    async remove(path) {
+      const { error } = await client.storage.from(BUCKET).remove([path]);
+      if (error) throw new Error(`Avatar removal failed: ${error.message}`);
+    },
+  };
+}
 
 interface Deps {
   repo: Pick<EditAccessRepository, 'getEditContext' | 'activateMedal'>;

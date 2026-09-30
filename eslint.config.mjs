@@ -12,7 +12,7 @@ export default [
       '.vercel/',
       '.agents/',
       'node_modules/',
-      'src/types/database.ts',
+      'src/lib/database.types.ts',
       'src/components/ui/',
     ],
   },

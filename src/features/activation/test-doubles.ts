@@ -1,10 +1,8 @@
 // Fakes shared by the service tests. Deterministic and in memory.
-import type {
-  AvatarStorage,
-  EditAccessRepository,
-  Mailer,
-  MailMessage,
-} from './ports';
+import type { Mailer, MailMessage } from '@/lib/mail';
+
+import type { EditAccessRepository } from './access';
+import type { AvatarStorage } from './activate';
 
 export const fakeHash = async (value: string) => `h(${value})`;
 

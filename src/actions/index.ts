@@ -1,14 +1,18 @@
 import { ActionError, defineAction } from 'astro:actions';
 
-import { ERROR_MESSAGES } from '@/constants/messages';
 import {
+  activation,
   activationSchema,
+  DomainError,
+  type DomainErrorCode,
+  editAccess,
+  ERROR_MESSAGES,
+  getSessionToken,
   requestCodeSchema,
+  setSessionCookie,
   verifyCodeSchema,
-} from '@/schemas/activation';
-import { activation, editAccess, hashIp } from '@/services';
-import { DomainError, type DomainErrorCode } from '@/services/errors';
-import { getSessionToken, setSessionCookie } from '@/utils/session-cookie';
+} from '@/features/activation';
+import { hashIp } from '@/lib/ip-hash';
 
 /** Domain errors become action errors with the Spanish copy; anything else is a 500. */
 async function run<T>(task: () => Promise<T>): Promise<T> {

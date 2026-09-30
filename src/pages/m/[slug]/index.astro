@@ -11,17 +11,16 @@ import {
 import LostDialog from '@/components/medal/LostDialog.astro';
 import MedalState from '@/components/medal/MedalState.astro';
 import { buttonVariants } from '@/components/ui/button';
+import { getPublicMedal, isPublished, trackScan } from '@/features/medal';
+import { medalMeta } from '@/features/medal/seo';
 import Layout from '@/layouts/Layout.astro';
 import Medal from '@/layouts/Medal.astro';
 import { cn } from '@/lib/utils';
-import { isPublished } from '@/schemas/medal';
-import { medals, scans } from '@/services';
-import { medalMeta } from '@/utils/seo';
 
 export const prerender = false;
 
 const { slug = '' } = Astro.params;
-const medal = await medals.getPublic(slug);
+const medal = await getPublicMedal(slug);
 
 if (medal.state === 'redirect') {
   // An alias only points at the canonical /m/<slug> URL.
@@ -33,7 +32,7 @@ Astro.response.headers.set('Cache-Control', 'private, no-store');
 if (medal.state === 'not_found') Astro.response.status = 404;
 
 if (isPublished(medal)) {
-  await scans.track({
+  await trackScan({
     slug: medal.slug,
     userAgent: Astro.request.headers.get('user-agent'),
     clientAddress: Astro.clientAddress,
