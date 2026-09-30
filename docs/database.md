@@ -4,21 +4,21 @@ Postgres en Supabase. Esquema en `supabase/migrations/`, datos de desarrollo en 
 
 ## Comandos
 
-| Comando | Acción |
-| :-- | :-- |
-| `pnpm supabase start` | Levanta Supabase local (requiere Docker) |
-| `pnpm db:reset` | Reaplica migraciones y seed |
-| `pnpm db:test` | Corre las pruebas pgTAP (RLS, perfil público, circuito de activación y edición) |
-| `pnpm db:types` | Regenera `src/types/database.ts` |
+| Comando               | Acción                                                                          |
+| :-------------------- | :------------------------------------------------------------------------------ |
+| `pnpm supabase start` | Levanta Supabase local (requiere Docker)                                        |
+| `pnpm db:reset`       | Reaplica migraciones y seed                                                     |
+| `pnpm db:test`        | Corre las pruebas pgTAP (RLS, perfil público, circuito de activación y edición) |
+| `pnpm db:types`       | Regenera `src/types/database.ts`                                                |
 
 ## Identificadores de una medalla
 
-| Campo | Qué es |
-| :-- | :-- |
-| `id` | UUID interno. Nunca es público |
-| `slug` | 8 caracteres, autogenerado, impredecible e inmutable. Es lo que va grabado en el QR (`/m/<slug>`) |
+| Campo   | Qué es                                                                                                                           |
+| :------ | :------------------------------------------------------------------------------------------------------------------------------- |
+| `id`    | UUID interno. Nunca es público                                                                                                   |
+| `slug`  | 8 caracteres, autogenerado, impredecible e inmutable. Es lo que va grabado en el QR (`/m/<slug>`)                                |
 | `alias` | Opcional. Lo define solo el admin y **solo redirige** a `/m/<slug>`. No puede ser una palabra reservada ni coincidir con un slug |
-| `code` | Código legible del lote (`KD-2609-0031`). Uso interno y del admin |
+| `code`  | Código legible del lote (`KD-2609-0031`). Uso interno y del admin                                                                |
 
 ## Modelo
 
@@ -42,20 +42,20 @@ Estados de la medalla: `created` → `manufactured` → `active` ⇄ `lost`, y `
 
 ## Funciones (RPC)
 
-| Función | Quién | Qué hace |
-| :-- | :-- | :-- |
-| `get_public_profile(ref)` | anon | Slug o alias. Estados: `not_found`, `redirect`, `unavailable`, `unclaimed`, `disabled`, `active`, `lost`. Respeta los toggles de visibilidad |
-| `record_scan(slug, ip_hash, ua, location)` | service | Registra un escaneo de una medalla `active` o `lost` |
+| Función                                                   | Quién   | Qué hace                                                                                                                                                                               |
+| :-------------------------------------------------------- | :------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_public_profile(ref)`                                 | anon    | Slug o alias. Estados: `not_found`, `redirect`, `unavailable`, `unclaimed`, `disabled`, `active`, `lost`. Respeta los toggles de visibilidad                                           |
+| `record_scan(slug, ip_hash, ua, location)`                | service | Registra un escaneo de una medalla `active` o `lost`                                                                                                                                   |
 | `issue_edit_token(slug, kind, hash, email, ttl, ip_hash)` | service | Emite enlace o código. Activación (`manufactured`): usa el correo tipeado. Edición (`active`/`lost`): usa el del contacto principal e ignora el tipeado. Máximo 5 por hora por medalla |
-| `consume_edit_link(token_hash, session_hash, ttl)` | service | Consume el enlace (un solo uso) y abre la sesión |
-| `verify_edit_code(slug, code_hash, session_hash, ttl)` | service | Valida el código (máximo 5 intentos) y abre la sesión |
-| `get_edit_context(session_hash)` | service | Datos para el formulario de edición |
-| `activate_medal(session_hash, pet, contact)` | service | Crea mascota y contacto y activa. El correo es siempre el verificado en la sesión |
-| `update_profile(session_hash, pet, contact)` | service | Actualiza solo las claves presentes. El correo no se cambia acá |
-| `set_lost_mode(session_hash, lost, message)` | service | Alterna `active` ⇄ `lost` |
-| `create_batch(code, quantity, notes)` | admin | Crea el lote y sus medallas |
-| `admin_set_medal_status(id, status, reason)` | admin | Cambia el estado con motivo en el historial |
-| `reset_medal(id, reason)` | admin | Reclamo: desvincula mascota y contactos, revoca accesos y vuelve a `manufactured` |
+| `consume_edit_link(token_hash, session_hash, ttl)`        | service | Consume el enlace (un solo uso) y abre la sesión                                                                                                                                       |
+| `verify_edit_code(slug, code_hash, session_hash, ttl)`    | service | Valida el código (máximo 5 intentos) y abre la sesión                                                                                                                                  |
+| `get_edit_context(session_hash)`                          | service | Datos para el formulario de edición                                                                                                                                                    |
+| `activate_medal(session_hash, pet, contact)`              | service | Crea mascota y contacto y activa. El correo es siempre el verificado en la sesión                                                                                                      |
+| `update_profile(session_hash, pet, contact)`              | service | Actualiza solo las claves presentes. El correo no se cambia acá                                                                                                                        |
+| `set_lost_mode(session_hash, lost, message)`              | service | Alterna `active` ⇄ `lost`                                                                                                                                                              |
+| `create_batch(code, quantity, notes)`                     | admin   | Crea el lote y sus medallas                                                                                                                                                            |
+| `admin_set_medal_status(id, status, reason)`              | admin   | Cambia el estado con motivo en el historial                                                                                                                                            |
+| `reset_medal(id, reason)`                                 | admin   | Reclamo: desvincula mascota y contactos, revoca accesos y vuelve a `manufactured`                                                                                                      |
 
 Tokens, códigos y sesiones llegan **ya hasheados** (SHA-256 desde el servidor). El servidor nunca guarda el valor en claro. Para los códigos, hashear `slug:código` evita coincidencias entre medallas.
 

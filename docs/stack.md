@@ -4,13 +4,13 @@ Decisiones de stack para esta etapa. Se revisa cuando se sume el área de cuenta
 
 ## Stack elegido
 
-| Capa | Elección |
-|---|---|
-| Frontend | Astro con islas de React, Tailwind v4 y shadcn |
-| Backend | Supabase completo (Postgres, Auth, Storage, RLS) |
-| Hosting | Vercel, o Cloudflare si se quiere ahorrar *(pendiente de decidir)* |
-| ORM | Drizzle (opcional) o `supabase-js` con tipos generados *(pendiente de decidir)* |
-| Correo | Resend |
+| Capa     | Elección                                                                        |
+| -------- | ------------------------------------------------------------------------------- |
+| Frontend | Astro con islas de React, Tailwind v4 y shadcn                                  |
+| Backend  | Supabase completo (Postgres, Auth, Storage, RLS)                                |
+| Hosting  | Vercel, o Cloudflare si se quiere ahorrar _(pendiente de decidir)_              |
+| ORM      | Drizzle (opcional) o `supabase-js` con tipos generados _(pendiente de decidir)_ |
+| Correo   | Resend                                                                          |
 
 ## Decisiones abiertas
 
