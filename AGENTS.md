@@ -23,6 +23,15 @@ Astro (SSR, islas de React) · Tailwind v4 · shadcn (Base UI, preset Maia) · S
 - La `SUPABASE_SERVICE_ROLE_KEY` es solo del servidor.
 - Antes de dar algo por terminado: `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test` y `pnpm build`.
 
+## Forma de trabajo
+
+- Construir por bloques pequeños: una función, un componente, una action o una migración a la vez. Nunca la app completa ni una fase entera de una sola vez.
+- Un bloque es la unidad más chica que se puede verificar sola, y termina con `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test` y `pnpm build` en verde.
+- Ante un pedido grande ("la fase 1", "la página de edición"), primero proponer la lista de bloques en orden de dependencia, sin escribir código.
+- Al terminar cada bloque, mostrar qué cambió y esperar el OK antes de seguir con el próximo.
+- Los cambios mecánicos (renombres, mover carpetas, actualizar imports) también van por partes: por ejemplo, una carpeta o una feature a la vez, cada una en verde.
+- Los commits no cambian: solo cuando el usuario los pide.
+
 ## Commits
 
 Conventional Commits con gitmoji en shortcode y en inglés: `feat(scope): :sparkles: add thing`. A nombre del usuario.
