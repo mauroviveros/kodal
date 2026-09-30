@@ -70,7 +70,7 @@ Mejora futura: PIN físico dentro de la caja para probar posesión.
 
 ## Storage
 
-Bucket `pet-avatars`: lectura pública, sin escritura desde el cliente (sube el servidor con service role), 5 MB como máximo, `jpeg`, `png` o `webp`. Ruta `{pet_id}/{uuid}.webp`.
+Bucket `pet-avatars`: lectura pública, sin escritura desde el cliente (sube el servidor con service role), 5 MB como máximo, `jpeg`, `png` o `webp`. Ruta `{slug de la medalla}/{uuid}.webp`: la mascota todavía no existe cuando se sube la foto, así que la carpeta es el slug. El servidor recorta a 512×512, convierte a WebP y elimina el EXIF (incluido el GPS) antes de subirla.
 
 ## Pendiente
 
