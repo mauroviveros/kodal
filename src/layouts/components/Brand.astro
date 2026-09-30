@@ -1,0 +1,37 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import { cva, type VariantProps } from "class-variance-authority";
+
+const brand = cva("inline-flex items-center gap-0.5", {
+  variants: {
+    size: {
+      md: "[&_img]:h-8 [&_.word]:text-lg [&_.tagline]:text-[0.6rem] lg:[&_img]:h-10 lg:[&_.word]:text-2xl lg:[&_.tagline]:text-xs",
+      lg: "[&_img]:h-10 [&_.word]:text-2xl [&_.tagline]:text-xs",
+    },
+  },
+  defaultVariants: { size: "md" },
+});
+
+interface Props extends HTMLAttributes<"a">, VariantProps<typeof brand> {
+  tagline?: boolean;
+}
+
+const { size, tagline = false, href = "/", class: className, ...props } = Astro.props;
+---
+
+<a
+  href={href}
+  class:list={[brand({ size }), className]}
+  aria-label="Kodal, ir al inicio"
+  {...props}
+>
+  <img src="/favicon.svg" alt="" width="34" height="32" class="w-auto" />
+  <span class="flex flex-col leading-none">
+    <span class="word font-extrabold tracking-tight text-foreground">Kodal</span>
+    {
+      tagline && (
+        <span class="tagline font-bold tracking-tight text-primary">Siempre vuelven a casa</span>
+      )
+    }
+  </span>
+</a>

@@ -1,23 +1,26 @@
 ---
-import { Font } from "astro:assets";
 import "@/styles/global.css";
+import { Font } from "astro:assets";
+import Favicon from "@/layouts/components/Favicon.astro";
+import OpenGraph from "@/layouts/components/OpenGraph.astro";
+import type { HTMLAttributes } from "astro/types";
 
-interface Props {
+interface Props extends Pick<HTMLAttributes<"body">, "class"> {
   title?: string;
   description?: string;
-  /** Keep the page out of search engines (pet profiles hold personal data). */
-  noindex?: boolean;
-  ogImage?: string;
+  image?: string;
+  robots?: "noindex, nofollow";
 }
 
 const {
   title = "Kodal · Siempre vuelven a casa",
   description = "Medallas con QR para que tu mascota vuelva a casa. Sin app, sin batería y con tus datos siempre al día.",
-  noindex = false,
-  ogImage = "/og-image.png",
+  image = "/og-image.png",
+  robots,
+  class: className,
 } = Astro.props;
 
-const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
+const canonical = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 ---
 
 <!doctype html>
@@ -27,24 +30,13 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {robots && <meta name="robots" content={robots} />}
     <meta name="theme-color" content="#fefbf4" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#15130f" media="(prefers-color-scheme: dark)" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
 
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kodal" />
-    <meta property="og:locale" content="es_AR" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={ogImageUrl} />
-    <meta name="twitter:card" content="summary_large_image" />
-
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
+    <OpenGraph title={title} description={description} image={image} url={canonical} />
+    <Favicon />
 
     <script is:inline>
       if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -55,7 +47,7 @@ const ogImageUrl = new URL(ogImage, Astro.site ?? Astro.url).toString();
     <Font cssVariable="--font-inter" preload />
     <title>{title}</title>
   </head>
-  <body>
+  <body class={className}>
     <slot />
   </body>
 </html>
