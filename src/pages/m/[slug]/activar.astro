@@ -1,14 +1,20 @@
 ---
-import { type ActionError, actions, isInputError } from 'astro:actions';
+import { actions } from 'astro:actions';
 
 import CodeStep from '@/components/activation/CodeStep.astro';
 import EmailStep from '@/components/activation/EmailStep.astro';
 import ProfileForm from '@/components/activation/ProfileForm.astro';
 import Steps from '@/components/activation/Steps.astro';
-import { editAccess, getSessionToken } from '@/features/activation';
+import {
+  editAccess,
+  getSessionToken,
+  readSubmittedValues,
+  resolveStep,
+} from '@/features/activation';
 import { getPublicMedal } from '@/features/medal';
 import Brand from '@/layouts/components/Brand.astro';
 import Layout from '@/layouts/Layout.astro';
+import { describeActionError } from '@/lib/action-errors';
 
 export const prerender = false;
 
@@ -37,41 +43,23 @@ if (activateResult && !activateResult.error)
 
 const token = getSessionToken(Astro.cookies);
 const context = token ? await editAccess.getContext(token) : null;
-const verified = context?.slug === slug && context.status === 'manufactured';
 // A rejected code is answered on the same URL the form posted to (?_action=...), so the
 // result of the action counts as much as the query string.
-const wantsCode =
-  Astro.url.searchParams.get('paso') === 'codigo' || Boolean(verifyResult);
-const step = verified ? 3 : wantsCode ? 2 : 1;
+const step = resolveStep({
+  slug,
+  context,
+  codeRequested:
+    Astro.url.searchParams.get('paso') === 'codigo' || Boolean(verifyResult),
+});
 
-/** Message and per-field errors of the action that just failed. */
-function describe(error?: ActionError) {
-  const fields: Record<string, string[] | undefined> = {};
-  if (!error) return { message: undefined, fields };
-  if (isInputError(error))
-    return { message: undefined, fields: error.fields as typeof fields };
-  return { message: error.message, fields };
-}
-
-const emailError = describe(requestResult?.error);
-const codeError = describe(verifyResult?.error);
-const formError = describe(activateResult?.error);
+const emailError = describeActionError(requestResult?.error);
+const codeError = describeActionError(verifyResult?.error);
+const formError = describeActionError(activateResult?.error);
 
 // Keep what was typed when the activation form is rejected (the file input cannot be restored).
-let submitted: Record<string, string> = {};
-if (activateResult?.error) {
-  const data = await Astro.request
-    .clone()
-    .formData()
-    .catch(() => undefined);
-  if (data) {
-    submitted = Object.fromEntries(
-      [...data.entries()].filter(
-        (entry): entry is [string, string] => typeof entry[1] === 'string',
-      ),
-    );
-  }
-}
+const submitted = activateResult?.error
+  ? await readSubmittedValues(Astro.request)
+  : {};
 ---
 
 <Layout
@@ -80,11 +68,11 @@ if (activateResult?.error) {
   robots="noindex, nofollow"
 >
   <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 pt-5 pb-10">
-    <header class="flex items-center justify-between">
+    <header>
       <Brand href={`/m/${slug}`} aria-label="Kodal, volver a la medalla" />
     </header>
 
-    <Steps current={step as 1 | 2 | 3} />
+    <Steps current={step} />
 
     {step === 1 && (
       <EmailStep

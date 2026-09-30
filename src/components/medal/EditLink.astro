@@ -1,0 +1,31 @@
+---
+// "¿Es tu mascota?" entry point. The medal page renders it twice: in the header on
+// desktop and at the end of the content on mobile.
+import { Pencil } from 'lucide-react';
+
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
+
+interface Props {
+  href: string;
+  placement: 'header' | 'footer';
+}
+
+const { href, placement } = Astro.props;
+
+const classes = {
+  header: cn(
+    buttonVariants({ variant: 'outline', size: 'sm' }),
+    'hidden lg:inline-flex',
+  ),
+  footer: cn(
+    buttonVariants({ variant: 'outline' }),
+    'h-11 w-full font-semibold lg:hidden',
+  ),
+};
+---
+
+<a href={href} class={classes[placement]}>
+  <Pencil aria-hidden="true" />
+  ¿Es tu mascota? Editar perfil
+</a>

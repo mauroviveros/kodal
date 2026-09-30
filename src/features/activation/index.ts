@@ -18,6 +18,7 @@ import { createActivationService, createAvatarStorage } from './activate';
 import { activationCodeEmail } from './email';
 
 export { DomainError, type DomainErrorCode } from './errors';
+export { readSubmittedValues, resolveStep } from './form';
 export { ERROR_MESSAGES } from './messages';
 export {
   activationSchema,
