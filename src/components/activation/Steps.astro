@@ -1,0 +1,37 @@
+---
+// Three-step progress: correo, código, datos.
+interface Props {
+  current: 1 | 2 | 3;
+}
+
+const { current } = Astro.props;
+const steps = ["Correo", "Código", "Datos"];
+---
+
+<ol class="flex items-center gap-2" aria-label="Progreso de la activación">
+  {
+    steps.map((label, index) => {
+      const number = index + 1;
+      const done = number < current;
+      const active = number === current;
+      return (
+        <>
+          <li class="flex items-center gap-2" aria-current={active ? "step" : undefined}>
+            <span
+              class:list={[
+                "flex size-7 items-center justify-center rounded-full text-xs font-extrabold",
+                active && "bg-primary text-primary-foreground",
+                done && "bg-success text-success-foreground",
+                !active && !done && "bg-muted text-muted-foreground",
+              ]}
+            >
+              {done ? "✓" : number}
+            </span>
+            <span class:list={["text-sm font-semibold", active ? "text-foreground" : "text-muted-foreground"]}>{label}</span>
+          </li>
+          {number < steps.length && <span class="h-px flex-1 bg-border" aria-hidden="true" />}
+        </>
+      );
+    })
+  }
+</ol>

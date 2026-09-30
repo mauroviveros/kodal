@@ -1,0 +1,51 @@
+---
+import { actions } from "astro:actions";
+import { Send } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+import Field from "./Field.astro";
+
+interface Props {
+  slug: string;
+  error?: string;
+  fieldError?: string;
+}
+
+const { slug, error, fieldError } = Astro.props;
+---
+
+<form method="POST" action={actions.activation.requestCode} class="flex flex-col gap-5">
+  <div class="flex flex-col gap-2">
+    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">Paso 1 de 3</p>
+    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">Verificá tu correo</h1>
+    <p class="text-muted-foreground text-pretty">
+      Te enviamos un código de 6 dígitos. Ese correo va a ser tu llave para editar el perfil más adelante: sin cuenta ni contraseña.
+    </p>
+  </div>
+
+  <input type="hidden" name="slug" value={slug} />
+
+  <Field label="Tu correo" name="email" error={fieldError} hint="Usá uno que revises seguido.">
+    <Input
+      id="email"
+      name="email"
+      type="email"
+      inputMode="email"
+      autoComplete="email"
+      required
+      autoFocus
+      placeholder="tu@correo.com"
+      aria-invalid={fieldError ? "true" : undefined}
+      aria-describedby={fieldError ? "email-error" : undefined}
+      className="h-12 rounded-xl bg-card px-4 text-base"
+    />
+  </Field>
+
+  {error && <p class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground" role="alert">{error}</p>}
+
+  <button type="submit" class={cn(buttonVariants({ size: "lg" }), "h-13 w-full text-base font-semibold")}>
+    <Send aria-hidden="true" />
+    Enviarme el código
+  </button>
+</form>

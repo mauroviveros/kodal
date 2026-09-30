@@ -1,0 +1,82 @@
+---
+import { actions, isInputError, type ActionError } from "astro:actions";
+import CodeStep from "@/components/activation/CodeStep.astro";
+import EmailStep from "@/components/activation/EmailStep.astro";
+import ProfileForm from "@/components/activation/ProfileForm.astro";
+import Steps from "@/components/activation/Steps.astro";
+import Layout from "@/layouts/Layout.astro";
+import { profiles, editAccess } from "@/services";
+import { getSessionToken } from "@/utils/session-cookie";
+
+export const prerender = false;
+
+const { slug = "" } = Astro.params;
+const profile = await profiles.getPublicProfile(slug);
+
+// Only a medal waiting to be activated has anything to do here; the profile page
+// already explains every other state (and redirects aliases to the canonical URL).
+if (profile.state !== "unclaimed" || profile.slug !== slug) {
+  return Astro.redirect(`/m/${slug}`);
+}
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const requestResult = Astro.getActionResult(actions.activation.requestCode);
+const verifyResult = Astro.getActionResult(actions.activation.verifyCode);
+const activateResult = Astro.getActionResult(actions.activation.activate);
+
+// Post/Redirect/Get: a refresh must not resubmit the form.
+if (requestResult && !requestResult.error) return Astro.redirect(`/m/${slug}/activar?paso=codigo`, 303);
+if (verifyResult && !verifyResult.error) return Astro.redirect(`/m/${slug}/activar`, 303);
+if (activateResult && !activateResult.error) return Astro.redirect(`/m/${slug}`, 303);
+
+const token = getSessionToken(Astro.cookies);
+const context = token ? await editAccess.getContext(token) : null;
+const verified = context?.slug === slug && context.status === "manufactured";
+// A rejected code is answered on the same URL the form posted to (?_action=...), so the
+// result of the action counts as much as the query string.
+const wantsCode = Astro.url.searchParams.get("paso") === "codigo" || Boolean(verifyResult);
+const step = verified ? 3 : wantsCode ? 2 : 1;
+
+/** Message and per-field errors of the action that just failed. */
+function describe(error?: ActionError) {
+  const fields: Record<string, string[] | undefined> = {};
+  if (!error) return { message: undefined, fields };
+  if (isInputError(error)) return { message: undefined, fields: error.fields as typeof fields };
+  return { message: error.message, fields };
+}
+
+const emailError = describe(requestResult?.error);
+const codeError = describe(verifyResult?.error);
+const formError = describe(activateResult?.error);
+
+// Keep what was typed when the activation form is rejected (the file input cannot be restored).
+let submitted: Record<string, string> = {};
+if (activateResult?.error) {
+  const data = await Astro.request.clone().formData().catch(() => undefined);
+  if (data) {
+    submitted = Object.fromEntries([...data.entries()].filter((entry): entry is [string, string] => typeof entry[1] === "string"));
+  }
+}
+---
+
+<Layout title="Activar medalla · Kodal" description="Activá tu medalla Kodal en unos minutos." noindex>
+  <main class="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 pt-5 pb-10">
+    <header class="flex items-center justify-between">
+      <a href={`/m/${slug}`} class="flex items-center gap-2" aria-label="Kodal, volver a la medalla">
+        <img src="/favicon.svg" alt="" width="34" height="32" class="h-8 w-auto" />
+        <span class="text-lg font-extrabold tracking-tight text-foreground">Kodal</span>
+      </a>
+    </header>
+
+    <Steps current={step as 1 | 2 | 3} />
+
+    {step === 1 && <EmailStep slug={slug} error={emailError.message ?? formError.message} fieldError={emailError.fields.email?.[0]} />}
+    {step === 2 && <CodeStep slug={slug} error={codeError.message} fieldError={codeError.fields.code?.[0]} />}
+    {
+      step === 3 && context && (
+        <ProfileForm email={context.email} error={formError.message} fieldErrors={formError.fields} values={submitted} />
+      )
+    }
+  </main>
+</Layout>
