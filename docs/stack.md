@@ -8,14 +8,17 @@ Decisiones de stack para esta etapa. Se revisa cuando se sume el área de cuenta
 | -------- | ------------------------------------------------------------------------------- |
 | Frontend | Astro con islas de React, Tailwind v4 y shadcn                                  |
 | Backend  | Supabase completo (Postgres, Auth, Storage, RLS)                                |
-| Hosting  | Vercel, o Cloudflare si se quiere ahorrar _(pendiente de decidir)_              |
+| Hosting  | Vercel Pro                                                                      |
 | ORM      | Drizzle (opcional) o `supabase-js` con tipos generados _(pendiente de decidir)_ |
 | Correo   | Resend                                                                          |
 
 ## Decisiones abiertas
 
-- **Hosting:** Vercel es lo más directo y ya se conoce de v1, pero el plan Hobby no permite uso comercial (hay que pasar a Pro). Cloudflare tiene tier gratis apto para comercio, pero requiere más ajuste con workerd y con la generación de imágenes OG.
 - **ORM:** `supabase-js` con `supabase gen types` alcanza para el MVP. Drizzle suma migraciones versionadas en git y reduce el lock-in con Supabase.
+
+## Decisiones tomadas
+
+- **Hosting (30/09/2026):** Vercel Pro. Es lo más directo, ya se conoce de v1 y el plan Hobby no permite uso comercial. Se descartó Cloudflare por el ajuste extra con workerd y con la generación de imágenes OG.
 
 ## Notas de diseño
 

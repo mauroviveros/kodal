@@ -47,6 +47,8 @@ La app corre en `http://localhost:4321`.
 ## Documentación
 
 - [Stack tecnológico](docs/stack.md)
+- [Base de datos](docs/database.md)
+- [Roadmap](docs/roadmap.md)
 
 ## Licencia
 
