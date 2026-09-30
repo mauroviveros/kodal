@@ -20,11 +20,11 @@ Astro (SSR, islas de React) · Tailwind v4 · shadcn (Base UI, preset Maia) · S
 - Fuentes con la Fonts API de Astro (`fonts` en `astro.config.mjs`, componente `<Font />` en el layout). Inter, autoalojada desde Fontsource. No importar paquetes `@fontsource-*` ni enlaces a Google Fonts.
 - Las rutas dinámicas (`m/[alias]`) usan `export const prerender = false`.
 - La `SUPABASE_SERVICE_ROLE_KEY` es solo del servidor.
-- Antes de dar algo por terminado: `pnpm check`, `pnpm test` y `pnpm build`.
+- Antes de dar algo por terminado: `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test` y `pnpm build`.
 
 ## Commits
 
-Conventional Commits con gitmoji en shortcode y en inglés: `feat(scope): :sparkles: add thing`. A nombre del usuario, sin firma de co-autor.
+Conventional Commits con gitmoji en shortcode y en inglés: `feat(scope): :sparkles: add thing`. A nombre del usuario.
 
 ## Astro
 
