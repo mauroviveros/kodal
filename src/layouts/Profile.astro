@@ -1,0 +1,48 @@
+---
+// Layout for a published pet profile. Builds on the base Layout and adds the
+// profile chrome: header, a one-column flow on phones and a two-column grid on
+// desktop (pet card on the side, contact and care details next to it), and footer.
+//
+// Slots: "hero" (side card), default (main column), "badge" and "actions" (header).
+import Layout from "./Layout.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description } = Astro.props;
+---
+
+<Layout title={title} description={description} noindex>
+  <div class="flex min-h-dvh flex-col">
+    <header class="w-full lg:border-b">
+      <div class="mx-auto flex h-14 w-full max-w-md items-center justify-between px-5 lg:h-20 lg:max-w-6xl lg:px-10">
+        <a href="/" class="flex items-center gap-2" aria-label="Kodal, ir al inicio">
+          <img src="/favicon.svg" alt="" width="34" height="32" class="h-8 w-auto lg:h-10" />
+          <span class="text-lg font-extrabold tracking-tight text-foreground lg:text-2xl">Kodal</span>
+        </a>
+        <div class="flex items-center gap-3">
+          <slot name="badge" />
+          <slot name="actions" />
+        </div>
+      </div>
+    </header>
+
+    <main
+      class="mx-auto grid w-full max-w-md flex-1 content-start gap-4 px-4 pt-3 pb-10 lg:max-w-6xl lg:grid-cols-[26rem_minmax(0,1fr)] lg:items-start lg:gap-8 lg:px-10 lg:pt-10"
+    >
+      <aside class="lg:sticky lg:top-6">
+        <slot name="hero" />
+      </aside>
+
+      <div class="flex min-w-0 flex-col gap-4 lg:gap-5">
+        <slot />
+      </div>
+    </main>
+
+    <footer class="border-t px-5 py-5 text-center text-xs text-muted-foreground text-pretty lg:py-6 lg:text-sm">
+      Kodal facilita el contacto entre quien encuentra a una mascota y su familia.
+    </footer>
+  </div>
+</Layout>
