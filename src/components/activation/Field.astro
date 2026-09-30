@@ -36,6 +36,10 @@ const {
       {error}
     </p>
   ) : (
-    hint && <p class="text-xs text-muted-foreground">{hint}</p>
+    hint && (
+      <p id={`${name}-hint`} class="text-xs text-muted-foreground">
+        {hint}
+      </p>
+    )
   )}
 </div>

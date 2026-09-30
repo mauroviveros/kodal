@@ -29,3 +29,7 @@ export const AVATAR_GRADIENTS: Record<Enums['pet_species'], string> = {
   cat: 'from-brand-yellow to-brand-orange',
   other: 'from-muted-foreground to-muted-foreground/70',
 };
+
+/** What the finder sends to the family (WhatsApp, prefilled). */
+export const foundMessage = (petName: string) =>
+  `Hola, encontré a ${petName}. Escaneé su medalla Kodal. ¿Podemos hablar?`;

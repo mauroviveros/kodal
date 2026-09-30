@@ -1,0 +1,55 @@
+---
+// Radio buttons drawn as chips. The native input stays (sr-only) so keyboard, focus and
+// form submission work without JavaScript.
+interface Props {
+  legend: string;
+  name: string;
+  options: { value: string; label: string }[];
+  selected: string;
+  required?: boolean;
+  hint?: string;
+  error?: string;
+}
+
+const { legend, name, options, selected, required, hint, error } = Astro.props;
+
+const chip =
+  'flex h-11 cursor-pointer items-center justify-center rounded-xl border border-input bg-card px-4 text-sm font-semibold transition-colors peer-checked:border-primary peer-checked:bg-secondary peer-checked:text-secondary-foreground peer-focus-visible:ring-[3px] peer-focus-visible:ring-ring/50 hover:bg-muted';
+---
+
+<fieldset
+  class="flex flex-col gap-1.5"
+  aria-describedby={`${name}-error ${name}-hint`}
+>
+  <legend class="mb-1.5 text-sm font-semibold">{legend}</legend>
+  <div class="grid grid-cols-3 gap-2">
+    {options.map((option) => (
+      <label>
+        <input
+          type="radio"
+          name={name}
+          value={option.value}
+          required={required}
+          class="peer sr-only"
+          checked={selected === option.value}
+        />
+        <span class={chip}>{option.label}</span>
+      </label>
+    ))}
+  </div>
+  {error ? (
+    <p
+      id={`${name}-error`}
+      class="text-sm font-medium text-destructive"
+      role="alert"
+    >
+      {error}
+    </p>
+  ) : (
+    hint && (
+      <p id={`${name}-hint`} class="text-xs text-muted-foreground">
+        {hint}
+      </p>
+    )
+  )}
+</fieldset>

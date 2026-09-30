@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   capitalize,
+  firstName,
   formatAge,
   initials,
   petGrammar,
@@ -47,6 +48,12 @@ describe('links', () => {
 });
 
 describe('text helpers', () => {
+  it('takes the first word of a full name', () => {
+    expect(firstName('Lucía Fernández')).toBe('Lucía');
+    expect(firstName('  Ana  ')).toBe('Ana');
+    expect(firstName('')).toBe('');
+  });
+
   it('builds initials from the first two words', () => {
     expect(initials('Lucía Fernández')).toBe('LF');
     expect(initials('  ana   maría   gómez ')).toBe('AM');

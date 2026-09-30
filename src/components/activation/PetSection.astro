@@ -1,0 +1,100 @@
+---
+import { Input } from '@/components/ui/input';
+import { GENDER_LABELS, SPECIES_LABELS } from '@/features/medal/pets';
+import { cn } from '@/lib/utils';
+
+import ChoiceGroup from './ChoiceGroup.astro';
+import Field from './Field.astro';
+import { CONTROL, fieldA11y, type FormState } from './form';
+import FormSection from './FormSection.astro';
+
+interface Props {
+  form: FormState;
+}
+
+const { form } = Astro.props;
+const { error, value } = form;
+
+const toOptions = (labels: Record<string, string>) =>
+  Object.entries(labels).map(([value, label]) => ({ value, label }));
+// In the form the unknown gender reads as an answer ("No sé"), not as a stored label.
+const genders = toOptions({ ...GENDER_LABELS, unknown: 'No sé' });
+---
+
+<FormSection title="Tu mascota">
+  <Field label="Nombre" name="name" error={error('name')}>
+    <Input
+      id="name"
+      name="name"
+      required
+      maxLength={60}
+      placeholder="Ej.: Brownie"
+      value={value('name')}
+      className={CONTROL}
+      {...fieldA11y('name', error('name'))}
+    />
+  </Field>
+
+  <ChoiceGroup
+    legend="Especie"
+    name="species"
+    options={toOptions(SPECIES_LABELS)}
+    selected={value('species', 'dog')}
+    required
+    error={error('species')}
+  />
+
+  <ChoiceGroup
+    legend="Sexo"
+    name="gender"
+    options={genders}
+    selected={value('gender', 'unknown')}
+    hint="Define los colores del perfil."
+  />
+
+  <Field label="Raza" name="breed" optional error={error('breed')}>
+    <Input
+      id="breed"
+      name="breed"
+      maxLength={80}
+      placeholder="Ej.: Labrador"
+      value={value('breed')}
+      className={CONTROL}
+      {...fieldA11y('breed', error('breed'))}
+    />
+  </Field>
+
+  <Field
+    label="Fecha de nacimiento"
+    name="birthDate"
+    optional
+    error={error('birthDate')}
+    hint="Si no la sabés, poné una aproximada."
+  >
+    <Input
+      id="birthDate"
+      name="birthDate"
+      type="date"
+      value={value('birthDate')}
+      className={CONTROL}
+      {...fieldA11y('birthDate', error('birthDate'))}
+    />
+  </Field>
+
+  <Field
+    label="Foto"
+    name="avatar"
+    optional
+    error={error('avatar')}
+    hint="JPG, PNG o WebP, hasta 5 MB. Una foto de frente ayuda a reconocerla."
+  >
+    <Input
+      id="avatar"
+      name="avatar"
+      type="file"
+      accept="image/jpeg,image/png,image/webp"
+      className={cn(CONTROL, 'h-auto py-2.5')}
+      {...fieldA11y('avatar', error('avatar'))}
+    />
+  </Field>
+</FormSection>

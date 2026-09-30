@@ -1,15 +1,11 @@
 ---
-import { CircleHelp, Mars, PawPrint, Venus } from 'lucide-react';
+import { CircleHelp, Mars, Venus } from 'lucide-react';
 
 import type { PublishedMedal } from '@/features/medal';
-import {
-  AVATAR_GRADIENTS,
-  GENDER_LABELS,
-  SPECIES_LABELS,
-} from '@/features/medal/pets';
+import { GENDER_LABELS, SPECIES_LABELS } from '@/features/medal/pets';
 import { capitalize, formatAge, petGrammar } from '@/lib/format';
-import { avatarUrl } from '@/lib/supabase';
 
+import PetAvatar from '../PetAvatar.astro';
 import PetBackground from '../PetBackground.astro';
 
 interface Props {
@@ -18,7 +14,6 @@ interface Props {
 }
 
 const { pet, lost } = Astro.props;
-const photo = avatarUrl(pet.avatar_path);
 const age = formatAge(pet.birth_date);
 const grammar = petGrammar(pet.gender);
 const GenderIcon =
@@ -50,42 +45,12 @@ const stats = [
   <div class="relative flex flex-col items-center px-5 pt-9 pb-7 text-center lg:px-6 lg:pt-12 lg:pb-9">
     <PetBackground species={pet.species} gender={pet.gender} />
 
-    <div class="relative size-36 lg:size-44">
-      {lost && (
-        <>
-          <span
-            class="absolute inset-0 rounded-full border-2 border-destructive motion-safe:animate-ping"
-            aria-hidden="true"
-          />
-          <span
-            class="absolute inset-0 rounded-full border-2 border-destructive motion-safe:animate-ping"
-            style="animation-delay: 1.5s"
-            aria-hidden="true"
-          />
-        </>
-      )}
-      <figure
-        class:list={[
-          'relative size-36 overflow-hidden rounded-full ring-4 ring-card shadow-xl lg:size-44 lg:ring-6',
-          !photo && [
-            'bg-linear-to-br text-white/95 flex items-center justify-center',
-            AVATAR_GRADIENTS[pet.species],
-          ],
-        ]}
-      >
-        {photo ? (
-          <img
-            src={photo}
-            alt={`Foto de ${pet.name}`}
-            class="size-full object-cover"
-            width="144"
-            height="144"
-          />
-        ) : (
-          <PawPrint className="size-16 lg:size-20" aria-hidden="true" />
-        )}
-      </figure>
-    </div>
+    <PetAvatar
+      pet={pet}
+      size="hero"
+      pulse={lost ? 'destructive' : undefined}
+      alt={`Foto de ${pet.name}`}
+    />
 
     <h1 class="relative mt-5 text-3xl font-extrabold tracking-tight text-balance text-foreground lg:mt-7 lg:text-4xl">
       {pet.name}
@@ -111,16 +76,14 @@ const stats = [
   </div>
 
   {stats.length > 0 && (
-    <dl
-      class="grid divide-x border-t"
-      style={`grid-template-columns: repeat(${stats.length}, minmax(0, 1fr))`}
-    >
+    <dl class="grid auto-cols-fr grid-flow-col divide-x border-t">
       {stats.map((stat) => (
-        <div class="px-4 py-4 text-center">
+        // <dt> comes first in the markup (valid <dl>); the value is shown above the label.
+        <div class="flex flex-col-reverse px-4 py-4 text-center">
+          <dt class="text-sm text-muted-foreground">{stat.label}</dt>
           <dd class="text-lg font-extrabold text-secondary-foreground">
             {stat.value}
           </dd>
-          <dt class="text-sm text-muted-foreground">{stat.label}</dt>
         </div>
       ))}
     </dl>

@@ -2,11 +2,13 @@
 import { actions } from 'astro:actions';
 import { Send } from 'lucide-react';
 
-import { buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { cn } from '@/lib/utils';
 
 import Field from './Field.astro';
+import { CONTROL, fieldA11y } from './form';
+import FormError from './FormError.astro';
+import StepHeader from './StepHeader.astro';
+import SubmitButton from './SubmitButton.astro';
 
 interface Props {
   slug: string;
@@ -22,18 +24,10 @@ const { slug, error, fieldError } = Astro.props;
   action={actions.activation.requestCode}
   class="flex flex-col gap-5"
 >
-  <div class="flex flex-col gap-2">
-    <p class="text-[11px] font-extrabold tracking-[0.14em] text-secondary-foreground uppercase">
-      Paso 1 de 3
-    </p>
-    <h1 class="text-3xl font-extrabold tracking-tight text-balance text-foreground">
-      Verificá tu correo
-    </h1>
-    <p class="text-muted-foreground text-pretty">
-      Te enviamos un código de 6 dígitos. Ese correo va a ser tu llave para
-      editar el perfil más adelante: sin cuenta ni contraseña.
-    </p>
-  </div>
+  <StepHeader step={1} title="Verificá tu correo">
+    Te enviamos un código de 6 dígitos. Ese correo va a ser tu llave para editar
+    el perfil más adelante: sin cuenta ni contraseña.
+  </StepHeader>
 
   <input type="hidden" name="slug" value={slug} />
 
@@ -52,29 +46,15 @@ const { slug, error, fieldError } = Astro.props;
       required
       autoFocus
       placeholder="tu@correo.com"
-      aria-invalid={fieldError ? 'true' : undefined}
-      aria-describedby={fieldError ? 'email-error' : undefined}
-      className="h-12 rounded-xl bg-card px-4 text-base"
+      className={CONTROL}
+      {...fieldA11y('email', fieldError)}
     />
   </Field>
 
-  {error && (
-    <p
-      class="rounded-xl bg-danger px-4 py-3 text-sm font-medium text-danger-foreground"
-      role="alert"
-    >
-      {error}
-    </p>
-  )}
+  <FormError message={error} />
 
-  <button
-    type="submit"
-    class={cn(
-      buttonVariants({ size: 'lg' }),
-      'h-13 w-full text-base font-semibold',
-    )}
-  >
+  <SubmitButton>
     <Send aria-hidden="true" />
     Enviarme el código
-  </button>
+  </SubmitButton>
 </form>

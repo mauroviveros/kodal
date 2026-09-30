@@ -1,11 +1,14 @@
 ---
-// Three-step progress: correo, código, datos.
+import {
+  ACTIVATION_STEPS as steps,
+  type ActivationStep,
+} from '@/features/activation/form';
+
 interface Props {
-  current: 1 | 2 | 3;
+  current: ActivationStep;
 }
 
 const { current } = Astro.props;
-const steps = ['Correo', 'Código', 'Datos'];
 ---
 
 <ol class="flex items-center gap-2" aria-label="Progreso de la activación">

@@ -30,6 +30,10 @@ export function toWhatsAppHref(phone: string, message: string): string {
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 
+export function firstName(fullName: string): string {
+  return fullName.trim().split(/\s+/)[0] ?? '';
+}
+
 export function initials(fullName: string): string {
   return fullName
     .split(/\s+/)

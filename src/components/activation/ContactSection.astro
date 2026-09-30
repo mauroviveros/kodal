@@ -1,0 +1,115 @@
+---
+import { Input } from '@/components/ui/input';
+import { RELATION_LABELS } from '@/features/medal/pets';
+import { cn } from '@/lib/utils';
+
+import Field from './Field.astro';
+import { CONTROL, fieldA11y, type FormState } from './form';
+import FormSection from './FormSection.astro';
+
+interface Props {
+  form: FormState;
+}
+
+const { form } = Astro.props;
+const { error, value, checked } = form;
+
+const visibility = [
+  { name: 'showPhone', label: 'Mi teléfono', fallback: true },
+  { name: 'showEmail', label: 'Mi correo', fallback: false },
+  { name: 'showZone', label: 'Mi zona', fallback: true },
+];
+---
+
+<FormSection title="Contacto de la familia">
+  <Field label="Tu nombre y apellido" name="fullName" error={error('fullName')}>
+    <Input
+      id="fullName"
+      name="fullName"
+      required
+      maxLength={80}
+      autoComplete="name"
+      value={value('fullName')}
+      className={CONTROL}
+      {...fieldA11y('fullName', error('fullName'))}
+    />
+  </Field>
+
+  <Field label="Relación con la mascota" name="relation">
+    <select
+      id="relation"
+      name="relation"
+      class={cn('w-full appearance-none border border-input', CONTROL)}
+    >
+      {Object.entries(RELATION_LABELS).map(([option, label]) => (
+        <option value={option} selected={value('relation', 'owner') === option}>
+          {label}
+        </option>
+      ))}
+    </select>
+  </Field>
+
+  <Field
+    label="Teléfono"
+    name="phone"
+    optional
+    error={error('phone')}
+    hint="Es el que va a ver quien encuentre a tu mascota."
+  >
+    <Input
+      id="phone"
+      name="phone"
+      type="tel"
+      inputMode="tel"
+      autoComplete="tel"
+      placeholder="+54 9 11 1234-5678"
+      value={value('phone')}
+      className={CONTROL}
+      {...fieldA11y('phone', error('phone'))}
+    />
+  </Field>
+
+  <Field
+    label="Zona"
+    name="zone"
+    optional
+    error={error('zone')}
+    hint="Solo el barrio, de forma aproximada."
+  >
+    <Input
+      id="zone"
+      name="zone"
+      maxLength={120}
+      placeholder="Ej.: Villa Crespo, Buenos Aires"
+      value={value('zone')}
+      className={CONTROL}
+      {...fieldA11y('zone', error('zone'))}
+    />
+  </Field>
+
+  <fieldset class="flex flex-col gap-3" aria-describedby="showEmail-error">
+    <legend class="mb-1 text-sm font-semibold">
+      Qué se muestra cuando escanean la medalla
+    </legend>
+    {visibility.map(({ name, label, fallback }) => (
+      <label class="flex items-center gap-3 text-[15px]">
+        <input
+          type="checkbox"
+          name={name}
+          class="size-5 accent-primary"
+          checked={checked(name, fallback)}
+        />
+        {label}
+      </label>
+    ))}
+    {error('showEmail') && (
+      <p
+        id="showEmail-error"
+        class="text-sm font-medium text-destructive"
+        role="alert"
+      >
+        {error('showEmail')}
+      </p>
+    )}
+  </fieldset>
+</FormSection>

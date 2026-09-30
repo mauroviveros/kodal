@@ -1,0 +1,85 @@
+---
+// Round pet photo, or a paw over the species gradient when there is none. With `pulse`
+// two rings ripple out of it (lost pets).
+import { PawPrint } from 'lucide-react';
+
+import type { PublishedMedal } from '@/features/medal';
+import { AVATAR_GRADIENTS } from '@/features/medal/pets';
+import { avatarUrl } from '@/lib/supabase';
+
+interface Props {
+  pet: Pick<PublishedMedal['pet'], 'avatar_path' | 'species'>;
+  size: 'hero' | 'dialog';
+  /** Color of the pulsing rings. Omit for no rings. */
+  pulse?: 'destructive' | 'white';
+  alt?: string;
+}
+
+const { pet, size, pulse, alt = '' } = Astro.props;
+const photo = avatarUrl(pet.avatar_path);
+
+const SIZES = {
+  hero: {
+    box: 'size-36 lg:size-44',
+    ring: 'ring-4 ring-card shadow-xl lg:ring-6',
+    paw: 'size-16 lg:size-20',
+    px: 144,
+  },
+  dialog: {
+    box: 'size-26',
+    ring: 'ring-4 ring-white',
+    paw: 'size-12',
+    px: 104,
+  },
+};
+const PULSE = {
+  destructive: 'border-destructive',
+  white: 'border-white',
+};
+const { box, ring, paw, px } = SIZES[size];
+---
+
+<div class:list={['relative', box]}>
+  {pulse && (
+    <>
+      <span
+        class:list={[
+          'absolute inset-0 rounded-full border-2 motion-safe:animate-ping',
+          PULSE[pulse],
+        ]}
+        aria-hidden="true"
+      />
+      <span
+        class:list={[
+          'absolute inset-0 rounded-full border-2 motion-safe:animate-ping',
+          PULSE[pulse],
+        ]}
+        style="animation-delay: 1.5s"
+        aria-hidden="true"
+      />
+    </>
+  )}
+  <figure
+    class:list={[
+      'relative overflow-hidden rounded-full',
+      box,
+      ring,
+      !photo && [
+        'flex items-center justify-center bg-linear-to-br text-white/95',
+        AVATAR_GRADIENTS[pet.species],
+      ],
+    ]}
+  >
+    {photo ? (
+      <img
+        src={photo}
+        alt={alt}
+        class="size-full object-cover"
+        width={px}
+        height={px}
+      />
+    ) : (
+      <PawPrint className={paw} aria-hidden="true" />
+    )}
+  </figure>
+</div>

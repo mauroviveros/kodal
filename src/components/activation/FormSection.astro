@@ -1,0 +1,13 @@
+---
+// Card with a heading that groups related fields of the profile form.
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<section class="flex flex-col gap-5 rounded-3xl border bg-card p-5 shadow-sm">
+  <h2 class="text-lg font-bold">{title}</h2>
+  <slot />
+</section>

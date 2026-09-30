@@ -1,5 +1,8 @@
 import type { EditContext } from './access';
 
+/** Labels of the activation steps, in order. */
+export const ACTIVATION_STEPS = ['Correo', 'Código', 'Datos'] as const;
+
 export type ActivationStep = 1 | 2 | 3;
 
 interface StepInput {

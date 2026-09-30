@@ -2,7 +2,8 @@
 import { ChevronRight, Mail, MessageCircle, Phone } from 'lucide-react';
 
 import type { PublishedMedal } from '@/features/medal';
-import { toTelHref, toWhatsAppHref } from '@/lib/format';
+import { foundMessage } from '@/features/medal/pets';
+import { firstName, toTelHref, toWhatsAppHref } from '@/lib/format';
 
 interface Props {
   petName: string;
@@ -12,12 +13,11 @@ interface Props {
 
 const { petName, contact, lost } = Astro.props;
 const { phone, email } = contact;
-const firstName = contact.full_name.split(' ')[0];
+const name = firstName(contact.full_name);
 
 const title = lost
   ? `Ayudá a ${petName} a volver`
   : `¿Encontraste a ${petName}?`;
-const message = `Hola, encontré a ${petName}. Escaneé su medalla Kodal. ¿Podemos hablar?`;
 
 const secondary: {
   href: string;
@@ -27,7 +27,7 @@ const secondary: {
 }[] = [];
 if (phone)
   secondary.push({
-    href: toWhatsAppHref(phone, message),
+    href: toWhatsAppHref(phone, foundMessage(petName)),
     label: 'WhatsApp',
     Icon: MessageCircle,
     external: true,
@@ -55,7 +55,7 @@ if (email) {
           {title}
         </span>
         <span class="block text-sm text-danger-foreground">
-          Tocá para llamar a {firstName} ahora
+          Tocá para llamar a {name} ahora
         </span>
       </span>
       <ChevronRight
@@ -73,7 +73,7 @@ if (email) {
           {title}
         </span>
         <span class="block text-sm text-danger-foreground">
-          Escribile a {firstName} por correo
+          Escribile a {name} por correo
         </span>
       </span>
     </div>
