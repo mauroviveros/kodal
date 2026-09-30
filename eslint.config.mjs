@@ -1,5 +1,5 @@
+import eslintConfigPrettier from 'eslint-config-prettier';
 import eslintPluginAstro from 'eslint-plugin-astro';
-import eslintPluginPrettier from 'eslint-plugin-prettier';
 import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
 import tseslint from 'typescript-eslint';
@@ -54,16 +54,6 @@ export default [
     },
   },
 
-  // Prettier: formatting differences are reported as ESLint errors
-  {
-    plugins: {
-      prettier: eslintPluginPrettier,
-    },
-    rules: {
-      'prettier/prettier': 'error',
-    },
-  },
-
   // Imports: order + unused imports and variables
   {
     plugins: {
@@ -86,9 +76,6 @@ export default [
     },
   },
 
-  // Virtual files for <script> inside .astro: prettier-plugin-astro already formats the whole file
-  {
-    files: ['**/*.astro/*', '*.astro/*'],
-    rules: { 'prettier/prettier': 'off' },
-  },
+  // Turns off every rule that conflicts with Prettier, which runs on its own (pnpm format).
+  eslintConfigPrettier,
 ];
