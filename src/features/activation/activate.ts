@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 import type { Database } from '@/lib/database.types';
-import { InvalidImageError } from '@/lib/image';
+import { InvalidImageError } from '@/utils/image';
 
 import type { EditAccessRepository } from './access';
 import { DomainError } from './errors';

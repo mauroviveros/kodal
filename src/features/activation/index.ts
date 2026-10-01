@@ -8,10 +8,10 @@ import {
   SMTP_PORT,
 } from 'astro:env/server';
 
-import { randomCode, randomToken, sha256Hex } from '@/lib/crypto';
-import { processAvatar } from '@/lib/image';
 import { createMailer } from '@/lib/mail';
 import { supabaseAdmin } from '@/lib/supabase';
+import { randomCode, randomToken, sha256Hex } from '@/utils/crypto';
+import { processAvatar } from '@/utils/image';
 
 import { createEditAccessRepository, createEditAccessService } from './access';
 import { createActivationService, createAvatarStorage } from './activate';

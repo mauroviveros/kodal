@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { InvalidImageError } from '@/lib/image';
+import { InvalidImageError } from '@/utils/image';
 
 import { createActivationService } from './activate';
 import { type ProfileInput, profileSchema } from './schema';
