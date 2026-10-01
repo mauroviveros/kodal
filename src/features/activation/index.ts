@@ -8,6 +8,7 @@ import {
   SMTP_PORT,
 } from 'astro:env/server';
 
+import { renderCodeEmail } from '@/emails/CodeEmail';
 import { createMailer } from '@/lib/mail';
 import { supabaseAdmin } from '@/lib/supabase';
 import { randomCode, randomToken, sha256Hex } from '@/utils/crypto';
@@ -15,7 +16,6 @@ import { processAvatar } from '@/utils/image';
 
 import { createEditAccessRepository, createEditAccessService } from './access';
 import { createActivationService, createAvatarStorage } from './activate';
-import { activationCodeEmail } from './email';
 
 export { DomainError, type DomainErrorCode } from './errors';
 export { readSubmittedValues, resolveStep } from './form';
@@ -34,7 +34,7 @@ export const editAccess = createEditAccessService({
     smtpPort: SMTP_PORT,
     resendApiKey: RESEND_API_KEY,
   }),
-  codeEmail: activationCodeEmail,
+  codeEmail: (params) => renderCodeEmail({ ...params, purpose: 'activate' }),
   hash: sha256Hex,
   generateCode: () => randomCode(6),
   generateToken: randomToken,

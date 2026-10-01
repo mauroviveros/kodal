@@ -9,7 +9,7 @@ function setup(repoOverrides = {}, mailer = fakeMailer()) {
   const service = createEditAccessService({
     repo,
     mailer,
-    codeEmail: ({ code, expiresInMinutes }) => ({
+    codeEmail: async ({ code, expiresInMinutes }) => ({
       subject: `code ${code}`,
       html: `<b>${code}</b>`,
       text: `${code} (${expiresInMinutes} min)`,

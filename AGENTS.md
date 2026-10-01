@@ -9,11 +9,12 @@ Astro (SSR, islas de React) · Tailwind v4 · shadcn (Base UI, preset Maia) · S
 ## Convenciones
 
 - Alias `@/*` apunta a `src/*`.
-- Organización por función en `src/features/` (`medal/`: lo que ve quien escanea; `activation/`: el dueño demuestra su correo y activa). Cada feature guarda juntos su schema Zod, su lógica, sus plantillas y sus pruebas. `pages/` y `actions/` son adaptadores finos que importan del `index.ts` de la feature.
+- Organización por función en `src/features/` (`medal/`: lo que ve quien escanea; `activation/`: el dueño demuestra su correo y activa). Cada feature guarda juntos su schema Zod, su lógica y sus pruebas. `pages/` y `actions/` son adaptadores finos que importan del `index.ts` de la feature.
 - La lógica que se prueba recibe sus dependencias por parámetro (`createEditAccessService({ repo, mailer, ... })`); no hay capa de puertos ni de repositorios aparte: la interfaz vive en el mismo archivo que la usa. El `index.ts` de la feature es el único lugar que lee el entorno y elige implementaciones. No agregues una capa nueva para una sola llamada a Supabase.
 - `lib/` es la infraestructura compartida entre features: lo que lee el entorno, habla con un servicio o depende del framework. Clientes de Supabase (`supabase.ts`, con el de service role), `mail.ts`, `ip-hash.ts`, `action-errors.ts` y los tipos generados. `lib/utils.ts` es solo el `cn` de shadcn.
 - `utils/` son funciones puras compartidas: sin entorno, sin red y probadas directo con Vitest. Un archivo por tema (`phone.ts`, `crypto.ts`, `image.ts`), sin `index.ts` que las reexporte.
 - `constants/` son datos estáticos que usa más de una feature, sin lógica ni entorno: `enums.ts` (valores y tipos de los enums de Postgres, desde `Constants` de los tipos generados; no escribir listas literales), `pets.ts` (etiquetas y textos de mascota) y `site.ts` (nombre, lema y metadatos por defecto). Lo que usa una sola feature se queda en la feature.
+- `emails/` son las plantillas de correo con React Email, compartidas entre features; el layout común (marca, tarjeta, pie y paleta) en `emails/_components/`. Cada plantilla exporta por defecto el componente con sus `PreviewProps` y una función `render…` que devuelve asunto, HTML y texto plano (`MailContent`) desde el mismo componente. Los colores van en hex inline: los clientes de correo no leen variables CSS.
 - Los errores de negocio son `DomainError` con un código; el texto para el usuario vive solo en `features/activation/messages.ts`.
 - Pruebas: `pnpm test` (Vitest, lógica pura y casos de uso con dobles de `features/activation/test-doubles.ts`) y `pnpm db:test` (pgTAP).
 - Tipos de la base en `src/lib/database.types.ts`; se generan con `pnpm db:types` y no se editan a mano.

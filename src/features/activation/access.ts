@@ -7,7 +7,7 @@ import {
   type TokenKind,
 } from '@/constants/enums';
 import type { Database } from '@/lib/database.types';
-import type { Mailer } from '@/lib/mail';
+import type { MailContent, Mailer } from '@/lib/mail';
 
 import { DomainError } from './errors';
 
@@ -132,12 +132,6 @@ export function createEditAccessRepository(
   };
 }
 
-export interface CodeEmail {
-  subject: string;
-  html: string;
-  text: string;
-}
-
 interface Deps {
   repo: Pick<
     EditAccessRepository,
@@ -145,7 +139,10 @@ interface Deps {
   >;
   mailer: Mailer;
   /** Builds the email that carries a one-time code. */
-  codeEmail: (params: { code: string; expiresInMinutes: number }) => CodeEmail;
+  codeEmail: (params: {
+    code: string;
+    expiresInMinutes: number;
+  }) => Promise<MailContent>;
   hash: (value: string) => Promise<string>;
   generateCode: () => string;
   generateToken: () => string;
@@ -188,7 +185,7 @@ export function createEditAccessService({
       try {
         await mailer.send({
           to: result.email,
-          ...codeEmail({ code, expiresInMinutes: CODE_TTL_MINUTES }),
+          ...(await codeEmail({ code, expiresInMinutes: CODE_TTL_MINUTES })),
         });
       } catch (error) {
         console.error('Could not send the code email:', error);

@@ -8,6 +8,9 @@ export interface MailMessage {
   text: string;
 }
 
+/** What a template produces: everything but the recipient. */
+export type MailContent = Omit<MailMessage, 'to'>;
+
 export interface Mailer {
   send(message: MailMessage): Promise<void>;
 }
