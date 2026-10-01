@@ -1,3 +1,5 @@
+import type { PetGender } from '@/constants/enums';
+
 /** "4 años", "8 meses", "1 mes". Returns null when there is no (valid) birth date. */
 export function formatAge(
   birthDate: string | null | undefined,
@@ -44,7 +46,7 @@ export function initials(fullName: string): string {
 }
 
 /** Spanish agreement for status words and the object pronoun, from the pet's gender. */
-export function petGrammar(gender: 'male' | 'female' | 'unknown'): {
+export function petGrammar(gender: PetGender): {
   lost: string;
   active: string;
   lo: string;

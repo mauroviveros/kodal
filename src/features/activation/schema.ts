@@ -1,5 +1,7 @@
 import { z } from 'zod';
 
+import { CONTACT_RELATIONS, PET_GENDERS, PET_SPECIES } from '@/constants/enums';
+
 /** FormData gives null for a missing field and "" for an empty one: both mean "not provided". */
 const emptyToUndefined = (value: unknown) =>
   value === null || (typeof value === 'string' && value.trim() === '')
@@ -58,10 +60,10 @@ export const activationSchema = z
       .trim()
       .min(1, 'Poné el nombre de tu mascota.')
       .max(60, 'El nombre es demasiado largo.'),
-    species: z.enum(['dog', 'cat', 'other'], 'Elegí una especie.'),
+    species: z.enum(PET_SPECIES, 'Elegí una especie.'),
     gender: z.preprocess(
       emptyToUndefined,
-      z.enum(['male', 'female', 'unknown']).default('unknown'),
+      z.enum(PET_GENDERS).default('unknown'),
     ),
     breed: optionalText(80, 'Raza'),
     birthDate: z.preprocess(
@@ -81,16 +83,7 @@ export const activationSchema = z
       .max(80, 'El nombre es demasiado largo.'),
     relation: z.preprocess(
       emptyToUndefined,
-      z
-        .enum([
-          'owner',
-          'father',
-          'mother',
-          'guardian',
-          'veterinarian',
-          'emergency',
-        ])
-        .default('owner'),
+      z.enum(CONTACT_RELATIONS).default('owner'),
     ),
     phone: z.preprocess(
       emptyToUndefined,

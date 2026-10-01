@@ -1,9 +1,11 @@
 import { z } from 'zod';
 
+import { CONTACT_RELATIONS, PET_GENDERS, PET_SPECIES } from '@/constants/enums';
+
 const pet = z.object({
   name: z.string(),
-  species: z.enum(['dog', 'cat', 'other']),
-  gender: z.enum(['male', 'female', 'unknown']),
+  species: z.enum(PET_SPECIES),
+  gender: z.enum(PET_GENDERS),
   breed: z.string().nullish(),
   birth_date: z.string().nullish(),
   avatar_path: z.string().nullish(),
@@ -15,14 +17,7 @@ const pet = z.object({
 const contact = z
   .object({
     full_name: z.string(),
-    relation: z.enum([
-      'owner',
-      'father',
-      'mother',
-      'guardian',
-      'veterinarian',
-      'emergency',
-    ]),
+    relation: z.enum(CONTACT_RELATIONS),
     phone: z.string().optional(),
     email: z.string().optional(),
     zone: z.string().optional(),

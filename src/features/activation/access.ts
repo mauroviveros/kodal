@@ -1,12 +1,15 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import { z } from 'zod';
 
+import {
+  MEDAL_STATUSES,
+  type MedalStatus,
+  type TokenKind,
+} from '@/constants/enums';
 import type { Database } from '@/lib/database.types';
 import type { Mailer } from '@/lib/mail';
 
 import { DomainError } from './errors';
-
-export type TokenKind = 'link' | 'code';
 
 export type IssueTokenResult =
   | { ok: true; email: string }
@@ -17,7 +20,7 @@ export type VerifyCodeResult =
 
 export interface EditContext {
   slug: string;
-  status: 'created' | 'manufactured' | 'active' | 'lost' | 'disabled';
+  status: MedalStatus;
   sessionExpiresAt: string;
   email: string;
 }
@@ -60,7 +63,7 @@ const verifyCodeResult = z.discriminatedUnion('ok', [
 const editContext = z
   .object({
     slug: z.string(),
-    status: z.enum(['created', 'manufactured', 'active', 'lost', 'disabled']),
+    status: z.enum(MEDAL_STATUSES),
     session_expires_at: z.string(),
     email: z.string(),
   })

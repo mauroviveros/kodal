@@ -1,8 +1,10 @@
 ---
 // Decorative backdrop by species (pattern) and gender (tint), like v1's Background.
+import type { PetGender, PetSpecies } from '@/constants/enums';
+
 interface Props {
-  species: 'dog' | 'cat' | 'other';
-  gender: 'male' | 'female' | 'unknown';
+  species: PetSpecies;
+  gender: PetGender;
 }
 
 const { species, gender } = Astro.props;
