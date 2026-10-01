@@ -3,11 +3,11 @@ import { describe, expect, it, vi } from 'vitest';
 import { InvalidImageError } from '@/lib/image';
 
 import { createActivationService } from './activate';
-import { type ActivationInput, activationSchema } from './schema';
+import { type ProfileInput, profileSchema } from './schema';
 import { fakeHash, fakeRepo, fakeStorage } from './test-doubles';
 
-const baseInput = (extra: Record<string, unknown> = {}): ActivationInput =>
-  activationSchema.parse({
+const baseInput = (extra: Record<string, unknown> = {}): ProfileInput =>
+  profileSchema.parse({
     name: 'Brownie',
     species: 'dog',
     fullName: 'Ana',

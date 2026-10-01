@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  activationSchema,
+  profileSchema,
   requestCodeSchema,
   toContactPayload,
   toPetPayload,
@@ -48,9 +48,9 @@ describe('verifyCodeSchema', () => {
   });
 });
 
-describe('activationSchema', () => {
+describe('profileSchema', () => {
   it('accepts the minimum data and applies defaults', () => {
-    const result = activationSchema.parse(valid);
+    const result = profileSchema.parse(valid);
     expect(result.gender).toBe('unknown');
     expect(result.relation).toBe('owner');
     expect(result.showPhone).toBe(true);
@@ -59,7 +59,7 @@ describe('activationSchema', () => {
   });
 
   it('turns empty optional fields into undefined', () => {
-    const result = activationSchema.parse({
+    const result = profileSchema.parse({
       ...valid,
       breed: '',
       birthDate: '',
@@ -73,7 +73,7 @@ describe('activationSchema', () => {
   });
 
   it('treats fields missing from the form data (null) as not provided', () => {
-    const result = activationSchema.parse({
+    const result = profileSchema.parse({
       ...valid,
       gender: null,
       relation: null,
@@ -90,39 +90,39 @@ describe('activationSchema', () => {
   });
 
   it("requires the pet's name, a species and the contact's name", () => {
-    expect(activationSchema.safeParse({ ...valid, name: ' ' }).success).toBe(
+    expect(profileSchema.safeParse({ ...valid, name: ' ' }).success).toBe(
       false,
     );
-    expect(
-      activationSchema.safeParse({ ...valid, species: 'fish' }).success,
-    ).toBe(false);
-    expect(activationSchema.safeParse({ ...valid, fullName: '' }).success).toBe(
+    expect(profileSchema.safeParse({ ...valid, species: 'fish' }).success).toBe(
+      false,
+    );
+    expect(profileSchema.safeParse({ ...valid, fullName: '' }).success).toBe(
       false,
     );
   });
 
   it('rejects a future birth date', () => {
     expect(
-      activationSchema.safeParse({ ...valid, birthDate: '2999-01-01' }).success,
+      profileSchema.safeParse({ ...valid, birthDate: '2999-01-01' }).success,
     ).toBe(false);
     expect(
-      activationSchema.safeParse({ ...valid, birthDate: '2022-03-12' }).success,
+      profileSchema.safeParse({ ...valid, birthDate: '2022-03-12' }).success,
     ).toBe(true);
   });
 
   it('needs a phone number when it is shown', () => {
-    const result = activationSchema.safeParse({ ...valid, phone: '' });
+    const result = profileSchema.safeParse({ ...valid, phone: '' });
     expect(result.success).toBe(false);
   });
 
   it('needs at least one visible channel', () => {
-    const hidden = activationSchema.safeParse({
+    const hidden = profileSchema.safeParse({
       name: 'Brownie',
       species: 'dog',
       fullName: 'Lucía',
     });
     expect(hidden.success).toBe(false);
-    const emailOnly = activationSchema.safeParse({
+    const emailOnly = profileSchema.safeParse({
       name: 'Brownie',
       species: 'dog',
       fullName: 'Lucía',
@@ -134,7 +134,7 @@ describe('activationSchema', () => {
 
 describe('payload builders', () => {
   it('builds snake_case payloads for the RPC, without the contact email', () => {
-    const input = activationSchema.parse({
+    const input = profileSchema.parse({
       ...valid,
       breed: 'Mestizo',
       birthDate: '2022-03-12',

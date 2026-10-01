@@ -5,7 +5,7 @@ import { InvalidImageError } from '@/lib/image';
 
 import type { EditAccessRepository } from './access';
 import { DomainError } from './errors';
-import { type ActivationInput, toContactPayload, toPetPayload } from './schema';
+import { type ProfileInput, toContactPayload, toPetPayload } from './schema';
 
 const BUCKET = 'pet-avatars';
 
@@ -56,7 +56,7 @@ export function createActivationService({
   return {
     async activate(
       sessionToken: string,
-      input: ActivationInput,
+      input: ProfileInput,
     ): Promise<{ slug: string }> {
       const sessionHash = await hash(sessionToken);
 

@@ -2,12 +2,12 @@ import { ActionError, defineAction } from 'astro:actions';
 
 import {
   activation,
-  activationSchema,
   DomainError,
   type DomainErrorCode,
   editAccess,
   ERROR_MESSAGES,
   getSessionToken,
+  profileSchema,
   requestCodeSchema,
   setSessionCookie,
   verifyCodeSchema,
@@ -73,7 +73,7 @@ export const server = {
 
     activate: defineAction({
       accept: 'form',
-      input: activationSchema,
+      input: profileSchema,
       handler: (input, { cookies }) =>
         run(async () => {
           const sessionToken = getSessionToken(cookies);

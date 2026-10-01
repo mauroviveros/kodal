@@ -53,7 +53,8 @@ const isPastDate = (value: string) => {
   return !Number.isNaN(date.getTime()) && date <= new Date();
 };
 
-export const activationSchema = z
+/** Pet and primary contact, as typed in the profile form. Activation and edit validate the same fields. */
+export const profileSchema = z
   .object({
     name: z
       .string()
@@ -120,10 +121,10 @@ export const activationSchema = z
     }
   });
 
-export type ActivationInput = z.infer<typeof activationSchema>;
+export type ProfileInput = z.infer<typeof profileSchema>;
 
 /** Payload for the `p_pet` argument of public.activate_medal. */
-export function toPetPayload(input: ActivationInput, avatarPath?: string) {
+export function toPetPayload(input: ProfileInput, avatarPath?: string) {
   return {
     name: input.name,
     species: input.species,
@@ -136,7 +137,7 @@ export function toPetPayload(input: ActivationInput, avatarPath?: string) {
 }
 
 /** Payload for the `p_contact` argument. The email is not sent: the database uses the verified one. */
-export function toContactPayload(input: ActivationInput) {
+export function toContactPayload(input: ProfileInput) {
   return {
     full_name: input.fullName,
     relation: input.relation,

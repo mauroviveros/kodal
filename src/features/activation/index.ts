@@ -20,11 +20,7 @@ import { activationCodeEmail } from './email';
 export { DomainError, type DomainErrorCode } from './errors';
 export { readSubmittedValues, resolveStep } from './form';
 export { ERROR_MESSAGES } from './messages';
-export {
-  activationSchema,
-  requestCodeSchema,
-  verifyCodeSchema,
-} from './schema';
+export { profileSchema, requestCodeSchema, verifyCodeSchema } from './schema';
 export { getSessionToken, setSessionCookie } from './session-cookie';
 
 const repo = createEditAccessRepository(supabaseAdmin);

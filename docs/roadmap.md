@@ -17,8 +17,8 @@ Deuda del código actual que conviene resolver antes de construir encima.
 - [ ] **Fotos de celular en Vercel:** las funciones rechazan cuerpos de más de 4,5 MB y el formulario acepta 5 MB, así que una foto común falla con un 413 genérico. Achicar la imagen en el navegador antes de enviarla (canvas a ~1600 px) y bajar el límite del servidor a 4 MB.
 - [ ] **Teléfono en formato internacional:** `toWhatsAppHref` solo quita lo que no es dígito, así que "11 1234-5678" genera un `wa.me` inválido. Normalizar al cargar con `libphonenumber-js` (Argentina por defecto) y guardarlo así.
 - [ ] **Anti-abuso del código (adelantado de la fase 2):** el límite es de 5 códigos por hora por medalla y cada código invalida el anterior, así que cualquiera que escanee puede dejar al dueño sin poder editar. Sumar límite por IP (`ip_hash` ya se guarda) y Turnstile.
-- [ ] **Enums desde la base:** especie, sexo, relación y estado están como listas literales en `features/activation/schema.ts`, `features/medal/schema.ts`, `EditContext` (`access.ts`) y `pets.ts`. Usar `Constants.public.Enums` de `database.types.ts`.
-- [ ] **`activationSchema` → `profileSchema`:** la edición valida los mismos campos; renombrarlo para reutilizarlo en vez de copiarlo.
+- [x] **Enums desde la base:** especie, sexo, relación y estado están como listas literales en `features/activation/schema.ts`, `features/medal/schema.ts`, `EditContext` (`access.ts`) y `pets.ts`. Usar `Constants.public.Enums` de `database.types.ts`.
+- [x] **`activationSchema` → `profileSchema`:** la edición valida los mismos campos; renombrarlo para reutilizarlo en vez de copiarlo.
 - [ ] **`site` en `astro.config.mjs`:** sin él, la URL canónica y la de la imagen OG usan el dominio del pedido (en las vistas previas de Vercel apuntan a `*.vercel.app`). Definir `site: 'https://kodal.pet'`.
 
 ## Fase 1 — Cerrar el circuito del dueño
@@ -27,7 +27,7 @@ Sin esto, quien activa una medalla no puede volver a tocarla.
 
 - [ ] **Edición (`/m/[slug]/editar`):** código al correo del contacto principal, verificación y formulario que guarda con `update_profile`. Reutilizar `PetSection` y `ContactSection`. Hoy el botón "Editar perfil" lleva a un 404.
 - [ ] **Modo perdido:** activar y desactivar con mensaje (`set_lost_mode`).
-- [ ] **Reemplazar la foto** en la edición y borrar la anterior del bucket.
+- [ ] **Reemplazar la foto** en la edición y borrar la anterior del bucket. Ojo: `toPetPayload` siempre manda `avatar_path` (null si no hay foto nueva) y `update_profile` pisa toda clave presente; en la edición hay que omitirla si la foto no cambia.
 - [ ] **Cerrar la sesión** después de activar o editar (`clearSessionCookie` no se usa).
 - [ ] **Enlace mágico** (`consume_edit_link`). Opcional: el código ya alcanza.
 
