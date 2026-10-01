@@ -7,6 +7,7 @@ import ProfileForm from '@/components/activation/ProfileForm.astro';
 import Steps from '@/components/activation/Steps.astro';
 import {
   editAccess,
+  ERROR_MESSAGES,
   getSessionToken,
   readSubmittedValues,
   resolveStep,
@@ -54,7 +55,9 @@ const step = resolveStep({
 
 const emailError = describeActionError(requestResult?.error);
 const codeError = describeActionError(verifyResult?.error);
-const formError = describeActionError(activateResult?.error);
+const formError = describeActionError(activateResult?.error, {
+  CONTENT_TOO_LARGE: ERROR_MESSAGES.photo_too_large,
+});
 
 // Keep what was typed when the activation form is rejected (the file input cannot be restored).
 const submitted = activateResult?.error

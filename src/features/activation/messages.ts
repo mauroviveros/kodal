@@ -11,7 +11,8 @@ export const ERROR_MESSAGES: Record<DomainErrorCode, string> = {
   code_locked: 'Superaste los intentos permitidos. Pedí un código nuevo.',
   invalid_session: 'Tu sesión venció. Verificá tu correo de nuevo para seguir.',
   not_activatable: 'Esta medalla ya no se puede activar.',
-  invalid_image:
-    'No pudimos leer la foto. Probá con un JPG, PNG o WebP de hasta 5 MB.',
+  invalid_image: 'No pudimos leer la foto. Probá con un JPG, PNG o WebP.',
+  photo_too_large:
+    'La foto es muy pesada: puede tener hasta 4 MB. Probá con otra.',
   mail_failed: 'No pudimos enviar el correo. Intentá de nuevo en unos minutos.',
 };

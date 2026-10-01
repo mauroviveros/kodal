@@ -1,11 +1,12 @@
 import sharp from 'sharp';
 
-export const AVATAR_MAX_BYTES = 5 * 1024 * 1024;
+/** Keep in sync with security.actionBodySizeLimit in astro.config.mjs. */
+export const AVATAR_MAX_BYTES = 4 * 1024 * 1024;
 export const AVATAR_SIZE = 512;
 
 export class InvalidImageError extends Error {
-  constructor(message: string) {
-    super(message);
+  constructor(readonly reason: 'empty' | 'too_large' | 'unreadable') {
+    super(reason);
     this.name = 'InvalidImageError';
   }
 }
@@ -15,9 +16,9 @@ export class InvalidImageError extends Error {
  * resizes to 512 px and re-encodes as WebP. Re-encoding drops all metadata (GPS included).
  */
 export async function processAvatar(input: Uint8Array): Promise<Uint8Array> {
-  if (input.byteLength === 0) throw new InvalidImageError('empty file');
+  if (input.byteLength === 0) throw new InvalidImageError('empty');
   if (input.byteLength > AVATAR_MAX_BYTES)
-    throw new InvalidImageError('file too large');
+    throw new InvalidImageError('too_large');
 
   try {
     const output = await sharp(input, {
@@ -30,6 +31,6 @@ export async function processAvatar(input: Uint8Array): Promise<Uint8Array> {
       .toBuffer();
     return new Uint8Array(output);
   } catch {
-    throw new InvalidImageError('not a valid image');
+    throw new InvalidImageError('unreadable');
   }
 }

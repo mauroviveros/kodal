@@ -102,11 +102,21 @@ describe('activate', () => {
 
   it('reports an unreadable photo without uploading anything', async () => {
     const { service, storage } = setup({}, async () => {
-      throw new InvalidImageError('nope');
+      throw new InvalidImageError('unreadable');
     });
     await expect(
       service.activate('token', baseInput({ avatar: photo() })),
     ).rejects.toMatchObject({ code: 'invalid_image' });
+    expect(storage.uploads).toEqual([]);
+  });
+
+  it('reports a photo that is too large', async () => {
+    const { service, storage } = setup({}, async () => {
+      throw new InvalidImageError('too_large');
+    });
+    await expect(
+      service.activate('token', baseInput({ avatar: photo() })),
+    ).rejects.toMatchObject({ code: 'photo_too_large' });
     expect(storage.uploads).toEqual([]);
   });
 

@@ -1,12 +1,7 @@
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
 
-import {
-  AVATAR_MAX_BYTES,
-  AVATAR_SIZE,
-  InvalidImageError,
-  processAvatar,
-} from './image';
+import { AVATAR_MAX_BYTES, AVATAR_SIZE, processAvatar } from './image';
 
 async function photo(width: number, height: number) {
   const buffer = await sharp({
@@ -37,15 +32,15 @@ describe('processAvatar', () => {
   it('rejects files that are not images', async () => {
     await expect(
       processAvatar(new TextEncoder().encode('not an image')),
-    ).rejects.toBeInstanceOf(InvalidImageError);
+    ).rejects.toMatchObject({ reason: 'unreadable' });
   });
 
   it('rejects empty and oversized files', async () => {
-    await expect(processAvatar(new Uint8Array(0))).rejects.toBeInstanceOf(
-      InvalidImageError,
-    );
+    await expect(processAvatar(new Uint8Array(0))).rejects.toMatchObject({
+      reason: 'empty',
+    });
     await expect(
       processAvatar(new Uint8Array(AVATAR_MAX_BYTES + 1)),
-    ).rejects.toBeInstanceOf(InvalidImageError);
+    ).rejects.toMatchObject({ reason: 'too_large' });
   });
 });

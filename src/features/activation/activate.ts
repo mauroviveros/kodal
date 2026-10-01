@@ -74,7 +74,11 @@ export function createActivationService({
           avatarPath = await storage.upload(context.slug, bytes);
         } catch (error) {
           if (error instanceof InvalidImageError)
-            throw new DomainError('invalid_image');
+            throw new DomainError(
+              error.reason === 'too_large'
+                ? 'photo_too_large'
+                : 'invalid_image',
+            );
           throw error;
         }
       }

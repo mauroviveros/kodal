@@ -8,6 +8,7 @@ export type DomainErrorCode =
   | 'invalid_session'
   | 'not_activatable'
   | 'invalid_image'
+  | 'photo_too_large'
   | 'mail_failed';
 
 export class DomainError extends Error {

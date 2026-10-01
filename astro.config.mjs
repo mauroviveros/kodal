@@ -69,5 +69,11 @@ export default defineConfig({
     },
   },
 
+  security: {
+    // Room for a 4 MB photo (AVATAR_MAX_BYTES) plus the other fields, and still under
+    // the 4.5 MB request limit of Vercel Functions. The default is 1 MB.
+    actionBodySizeLimit: 4 * 1024 * 1024 + 64 * 1024,
+  },
+
   adapter: vercel(),
 });

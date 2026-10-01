@@ -38,6 +38,8 @@ function httpCode(code: DomainErrorCode) {
       return 'UNAUTHORIZED' as const;
     case 'mail_failed':
       return 'INTERNAL_SERVER_ERROR' as const;
+    case 'photo_too_large':
+      return 'CONTENT_TOO_LARGE' as const;
     default:
       return 'BAD_REQUEST' as const;
   }
