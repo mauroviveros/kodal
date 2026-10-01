@@ -4,6 +4,7 @@ import '@/styles/global.css';
 import type { HTMLAttributes } from 'astro/types';
 import { Font } from 'astro:assets';
 
+import { DEFAULT_DESCRIPTION, DEFAULT_TITLE } from '@/constants/site';
 import Favicon from '@/layouts/components/Favicon.astro';
 import OpenGraph from '@/layouts/components/OpenGraph.astro';
 
@@ -15,8 +16,8 @@ interface Props extends Pick<HTMLAttributes<'body'>, 'class'> {
 }
 
 const {
-  title = 'Kodal · Siempre vuelven a casa',
-  description = 'Medallas con QR para que tu mascota vuelva a casa. Sin app, sin batería y con tus datos siempre al día.',
+  title = DEFAULT_TITLE,
+  description = DEFAULT_DESCRIPTION,
   image = '/og-image.png',
   robots,
   class: className,

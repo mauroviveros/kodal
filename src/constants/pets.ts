@@ -1,20 +1,18 @@
-import type { Database } from '@/lib/database.types';
+import type { ContactRelation, PetGender, PetSpecies } from '@/constants/enums';
 
-type Enums = Database['public']['Enums'];
-
-export const SPECIES_LABELS: Record<Enums['pet_species'], string> = {
+export const SPECIES_LABELS: Record<PetSpecies, string> = {
   dog: 'Perro',
   cat: 'Gato',
   other: 'Otro',
 };
 
-export const GENDER_LABELS: Record<Enums['pet_gender'], string> = {
+export const GENDER_LABELS: Record<PetGender, string> = {
   male: 'Macho',
   female: 'Hembra',
   unknown: 'Sin especificar',
 };
 
-export const RELATION_LABELS: Record<Enums['contact_relation'], string> = {
+export const RELATION_LABELS: Record<ContactRelation, string> = {
   owner: 'Dueño/a',
   father: 'Padre',
   mother: 'Madre',
@@ -24,7 +22,7 @@ export const RELATION_LABELS: Record<Enums['contact_relation'], string> = {
 };
 
 /** Avatar placeholder colors by species (isotipo palette). */
-export const AVATAR_GRADIENTS: Record<Enums['pet_species'], string> = {
+export const AVATAR_GRADIENTS: Record<PetSpecies, string> = {
   dog: 'from-brand-blue to-brand-blue/70',
   cat: 'from-brand-yellow to-brand-orange',
   other: 'from-muted-foreground to-muted-foreground/70',

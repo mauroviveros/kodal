@@ -1,4 +1,5 @@
 ---
+import { SITE_NAME, SITE_TAGLINE } from '@/constants/site';
 import Layout from '@/layouts/Layout.astro';
 
 export const prerender = true;
@@ -6,9 +7,9 @@ export const prerender = true;
 
 <Layout>
   <main class="mx-auto flex min-h-dvh max-w-2xl flex-col items-center justify-center gap-4 p-6 text-center">
-    <h1 class="text-5xl font-extrabold tracking-tight text-balance">Kodal</h1>
-    <p class="text-lg text-muted-foreground text-balance">
-      Siempre vuelven a casa.
-    </p>
+    <h1 class="text-5xl font-extrabold tracking-tight text-balance">
+      {SITE_NAME}
+    </h1>
+    <p class="text-lg text-muted-foreground text-balance">{SITE_TAGLINE}.</p>
   </main>
 </Layout>

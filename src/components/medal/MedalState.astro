@@ -4,6 +4,7 @@
 import { Ban, Hourglass, QrCode, SearchX } from 'lucide-react';
 
 import { buttonVariants } from '@/components/ui/button';
+import { SITE_NAME } from '@/constants/site';
 import type { PublicMedal } from '@/features/medal';
 import { cn } from '@/lib/utils';
 
@@ -81,7 +82,7 @@ const { Icon, badge, title, text, action, note } = CONTENT[medal.state];
         class="h-8 w-auto"
       />
       <span class="text-lg font-extrabold tracking-tight text-foreground">
-        Kodal
+        {SITE_NAME}
       </span>
     </a>
   </header>

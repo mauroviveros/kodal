@@ -2,6 +2,8 @@
 import type { HTMLAttributes } from 'astro/types';
 import { cva, type VariantProps } from 'class-variance-authority';
 
+import { SITE_NAME, SITE_TAGLINE } from '@/constants/site';
+
 const brand = cva('inline-flex items-center gap-0.5', {
   variants: {
     size: {
@@ -34,11 +36,11 @@ const {
   <img src="/favicon.svg" alt="" width="34" height="32" class="w-auto" />
   <span class="flex flex-col leading-none">
     <span class="word font-extrabold tracking-tight text-foreground">
-      Kodal
+      {SITE_NAME}
     </span>
     {tagline && (
       <span class="tagline font-bold tracking-tight text-primary">
-        Siempre vuelven a casa
+        {SITE_TAGLINE}
       </span>
     )}
   </span>

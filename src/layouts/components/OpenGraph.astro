@@ -1,4 +1,6 @@
 ---
+import { SITE_NAME } from '@/constants/site';
+
 interface Props {
   title: string;
   description: string;
@@ -11,7 +13,7 @@ const imageUrl = new URL(image, Astro.site ?? Astro.url).toString();
 ---
 
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Kodal" />
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content="es_AR" />
 <meta property="og:url" content={url} />
 <meta property="og:title" content={title} />
