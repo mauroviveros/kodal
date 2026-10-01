@@ -221,6 +221,22 @@ isOneToOne: false
         isOneToOne: true
         isSetofReturn: false
       } },
+"require_owner_session":
+{ Args: { "p_session_hash": string }; Returns: {
+              "created_at": string,
+"email": string,
+"expires_at": string,
+"id": string,
+"medal_id": string,
+"revoked_at": string | null,
+"session_hash": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "edit_sessions"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "reset_medal":
 { Args: { "p_medal_id": string,"p_reason"?: string }; Returns: undefined
                            },

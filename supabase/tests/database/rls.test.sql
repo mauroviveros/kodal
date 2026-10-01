@@ -124,6 +124,15 @@ select lives_ok($$select public.set_lost_mode('s-edit', false)$$, 'lost mode off
 select is((select status::text from public.medals where slug = 'brownie1'), 'active', 'medal is active again');
 select is((select count(*)::int from public.medal_status_history h join public.medals m on m.id = h.medal_id where m.slug = 'brownie1' and h.actor = 'owner'), 2, 'owner transitions are logged');
 
+-- Defense in depth: a valid session whose email is not the primary contact's (it cannot
+-- be opened through the RPCs any more, so it is inserted directly) gets nothing.
+insert into public.edit_sessions (medal_id, session_hash, email, expires_at)
+select id, 's-other', 'other@example.com', now() + interval '15 minutes' from public.medals where slug = 'brownie1';
+select is(public.get_edit_context('s-other'), null, 'a session of another email sees no context');
+select throws_ok($$select public.update_profile('s-other', '{"name":"Hacked"}', '{}')$$, 'P0001', 'invalid_session', 'a session of another email cannot edit');
+select throws_ok($$select public.set_lost_mode('s-other', true, 'x')$$, 'P0001', 'invalid_session', 'a session of another email cannot toggle lost mode');
+select is(public.get_edit_context('s-edit') ->> 'email', 'lucia.fernandez@example.com', 'the owner session still sees its context');
+
 ------------------------------------------------------------------------------
 -- Admin reclaim
 ------------------------------------------------------------------------------
