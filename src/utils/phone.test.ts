@@ -48,6 +48,13 @@ describe('links', () => {
     expect(toTelHref('+54 9 11 5555-0142')).toBe('tel:+5491155550142');
   });
 
+  it('normalizes numbers saved without country code or 9', () => {
+    expect(toTelHref('11 1234-5678')).toBe('tel:+5491112345678');
+    expect(toWhatsAppHref('11 1234-5678', 'Hola')).toBe(
+      'https://wa.me/5491112345678?text=Hola',
+    );
+  });
+
   it('builds a wa.me link with digits and an encoded message', () => {
     expect(toWhatsAppHref('+54 9 11 5555-0142', 'Hola, ¿qué tal?')).toBe(
       'https://wa.me/5491155550142?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F',

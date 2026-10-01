@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 
 import { RELATION_LABELS } from '@/constants/pets';
 import type { PublishedMedal } from '@/features/medal';
-import { toTelHref } from '@/utils/phone';
+import { formatPhone, toTelHref } from '@/utils/phone';
 import { initials } from '@/utils/text';
 
 interface Props {
@@ -16,7 +16,7 @@ const rows: { Icon: typeof Phone; text: string; href?: string }[] = [];
 if (contact.phone)
   rows.push({
     Icon: Phone,
-    text: contact.phone,
+    text: formatPhone(contact.phone),
     href: toTelHref(contact.phone),
   });
 if (contact.email)

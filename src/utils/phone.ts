@@ -31,14 +31,17 @@ export function formatPhone(phone: string): string {
   );
 }
 
+// Links normalize again: numbers saved before normalization (or migrated from v1)
+// may lack the country code or the 9 that WhatsApp needs.
+
 /** Keeps a leading "+" and digits, for tel: links. */
 export function toTelHref(phone: string): string {
-  const cleaned = phone.replace(/[^\d+]/g, '');
+  const cleaned = (normalizePhone(phone) ?? phone).replace(/[^\d+]/g, '');
   return `tel:${cleaned}`;
 }
 
 /** wa.me wants digits only, with the country code. */
 export function toWhatsAppHref(phone: string, message: string): string {
-  const digits = phone.replace(/\D/g, '');
+  const digits = (normalizePhone(phone) ?? phone).replace(/\D/g, '');
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
