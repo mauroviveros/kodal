@@ -35,14 +35,15 @@ La app corre en `http://localhost:4321`.
 
 ## Comandos
 
-| Comando         | Acción                                                    |
-| :-------------- | :-------------------------------------------------------- |
-| `pnpm dev`      | Servidor de desarrollo                                    |
-| `pnpm build`    | Build de producción                                       |
-| `pnpm preview`  | Previsualizar el build                                    |
-| `pnpm check`    | Chequeo de tipos de Astro y TypeScript                    |
-| `pnpm test`     | Pruebas unitarias (Vitest)                                |
-| `pnpm db:types` | Regenerar `src/lib/database.types.ts` desde la base local |
+| Comando          | Acción                                                    |
+| :--------------- | :-------------------------------------------------------- |
+| `pnpm dev`       | Servidor de desarrollo                                    |
+| `pnpm build`     | Build de producción                                       |
+| `pnpm preview`   | Previsualizar el build                                    |
+| `pnpm check`     | Chequeo de tipos de Astro y TypeScript                    |
+| `pnpm test`      | Pruebas unitarias (Vitest)                                |
+| `pnpm email:dev` | Vista previa de los correos en `http://localhost:3000`    |
+| `pnpm db:types`  | Regenerar `src/lib/database.types.ts` desde la base local |
 
 ## Documentación
 
