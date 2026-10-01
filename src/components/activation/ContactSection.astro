@@ -15,7 +15,7 @@ const { form } = Astro.props;
 const { error, value, checked } = form;
 
 const visibility = [
-  { name: 'showPhone', label: 'Mi teléfono', fallback: true },
+  { name: 'showPhone', label: 'Mi celular', fallback: true },
   { name: 'showEmail', label: 'Mi correo', fallback: false },
   { name: 'showZone', label: 'Mi zona', fallback: true },
 ];
@@ -50,11 +50,11 @@ const visibility = [
   </Field>
 
   <Field
-    label="Teléfono"
+    label="Celular"
     name="phone"
     optional
     error={error('phone')}
-    hint="Es el que va a ver quien encuentre a tu mascota."
+    hint="Con código de área. Quien encuentre a tu mascota te va a poder llamar o escribir por WhatsApp."
   >
     <Input
       id="phone"
@@ -62,7 +62,7 @@ const visibility = [
       type="tel"
       inputMode="tel"
       autoComplete="tel"
-      placeholder="+54 9 11 1234-5678"
+      placeholder="11 1234-5678"
       value={value('phone')}
       className={CONTROL}
       {...fieldA11y('phone', error('phone'))}

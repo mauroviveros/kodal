@@ -110,6 +110,19 @@ describe('profileSchema', () => {
     ).toBe(true);
   });
 
+  it('stores the phone in E.164, read as an Argentine mobile', () => {
+    expect(profileSchema.parse(valid).phone).toBe('+5491155550142');
+    expect(profileSchema.parse({ ...valid, phone: '11 1234-5678' }).phone).toBe(
+      '+5491112345678',
+    );
+  });
+
+  it('rejects a phone without area code', () => {
+    const result = profileSchema.safeParse({ ...valid, phone: '15 1234-5678' });
+    expect(result.success).toBe(false);
+    expect(result.error?.issues[0]?.path).toEqual(['phone']);
+  });
+
   it('needs a phone number when it is shown', () => {
     const result = profileSchema.safeParse({ ...valid, phone: '' });
     expect(result.success).toBe(false);

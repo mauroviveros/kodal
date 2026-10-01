@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import { CONTACT_RELATIONS, PET_GENDERS, PET_SPECIES } from '@/constants/enums';
+import { normalizePhone } from '@/utils/phone';
 
 /** FormData gives null for a missing field and "" for an empty one: both mean "not provided". */
 const emptyToUndefined = (value: unknown) =>
@@ -86,12 +87,18 @@ export const profileSchema = z
       emptyToUndefined,
       z.enum(CONTACT_RELATIONS).default('owner'),
     ),
+    // Stored in E.164 so the tel: and WhatsApp links work (see normalizePhone).
     phone: z.preprocess(
       emptyToUndefined,
       z
         .string()
         .trim()
-        .regex(/^\+?[\d\s().-]{6,30}$/, 'Ingresá un teléfono válido.')
+        .max(40, 'Ingresá un celular válido.')
+        .refine(
+          (value) => normalizePhone(value) !== null,
+          'Ingresá un celular válido, con código de área. Ej.: 11 1234-5678.',
+        )
+        .transform((value) => normalizePhone(value)!)
         .optional(),
     ),
     zone: optionalText(120, 'Zona'),
@@ -107,7 +114,7 @@ export const profileSchema = z
       ctx.addIssue({
         code: 'custom',
         path: ['phone'],
-        message: 'Ingresá un teléfono o desactivá mostrarlo.',
+        message: 'Ingresá un celular o desactivá mostrarlo.',
       });
     }
     // The verified email is always available, so an email channel is always possible.
