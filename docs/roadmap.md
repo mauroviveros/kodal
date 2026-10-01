@@ -20,7 +20,7 @@ Deuda del código actual que conviene resolver antes de construir encima.
 - [ ] **Anti-abuso del código (adelantado de la fase 2):** el límite es de 5 códigos por hora por medalla y cada código invalida el anterior, así que cualquiera que escanee puede dejar al dueño sin poder editar. Sumar límite por IP (`ip_hash` ya se guarda) y Turnstile.
 - [x] **Enums desde la base:** especie, sexo, relación y estado están como listas literales en `features/activation/schema.ts`, `features/medal/schema.ts`, `EditContext` (`access.ts`) y `pets.ts`. Usar `Constants.public.Enums` de `database.types.ts`.
 - [x] **`activationSchema` → `profileSchema`:** la edición valida los mismos campos; renombrarlo para reutilizarlo en vez de copiarlo.
-- [ ] **`site` en `astro.config.mjs`:** sin él, la URL canónica y la de la imagen OG usan el dominio del pedido (en las vistas previas de Vercel apuntan a `*.vercel.app`). Definir `site: 'https://kodal.pet'`.
+- [x] **`site` en `astro.config.mjs`:** sin él, la URL canónica y la de la imagen OG usan el dominio del pedido (en las vistas previas de Vercel apuntan a `*.vercel.app`). Definir `site: 'https://kodal.pet'`.
 
 ## Fase 1 — Cerrar el circuito del dueño
 

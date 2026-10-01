@@ -6,6 +6,8 @@ import { defineConfig, envField, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
+  // Canonical and Open Graph URLs always point here, also on Vercel preview deployments.
+  site: 'https://kodal.pet',
   output: 'server',
   integrations: [react()],
 
