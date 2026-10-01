@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatPhone, normalizePhone } from './phone';
+import {
+  formatPhone,
+  normalizePhone,
+  toTelHref,
+  toWhatsAppHref,
+} from './phone';
 
 describe('normalizePhone', () => {
   it('reads an Argentine number without the 15 as a mobile', () => {
@@ -35,5 +40,17 @@ describe('formatPhone', () => {
 
   it('shows text that does not parse as it is', () => {
     expect(formatPhone('llamar al portero')).toBe('llamar al portero');
+  });
+});
+
+describe('links', () => {
+  it('keeps only + and digits in tel links', () => {
+    expect(toTelHref('+54 9 11 5555-0142')).toBe('tel:+5491155550142');
+  });
+
+  it('builds a wa.me link with digits and an encoded message', () => {
+    expect(toWhatsAppHref('+54 9 11 5555-0142', 'Hola, ¿qué tal?')).toBe(
+      'https://wa.me/5491155550142?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F',
+    );
   });
 });

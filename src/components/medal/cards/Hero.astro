@@ -3,7 +3,8 @@ import { CircleHelp, Mars, Venus } from 'lucide-react';
 
 import { GENDER_LABELS, SPECIES_LABELS } from '@/constants/pets';
 import type { PublishedMedal } from '@/features/medal';
-import { capitalize, formatAge, petGrammar } from '@/lib/format';
+import { formatAge } from '@/utils/date';
+import { capitalize, petGrammar } from '@/utils/text';
 
 import PetAvatar from '../PetAvatar.astro';
 import PetBackground from '../PetBackground.astro';

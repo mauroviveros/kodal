@@ -3,7 +3,8 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 
 import { RELATION_LABELS } from '@/constants/pets';
 import type { PublishedMedal } from '@/features/medal';
-import { initials, toTelHref } from '@/lib/format';
+import { toTelHref } from '@/utils/phone';
+import { initials } from '@/utils/text';
 
 interface Props {
   contact: NonNullable<PublishedMedal['contact']>;

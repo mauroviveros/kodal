@@ -30,3 +30,15 @@ export function formatPhone(phone: string): string {
     phone
   );
 }
+
+/** Keeps a leading "+" and digits, for tel: links. */
+export function toTelHref(phone: string): string {
+  const cleaned = phone.replace(/[^\d+]/g, '');
+  return `tel:${cleaned}`;
+}
+
+/** wa.me wants digits only, with the country code. */
+export function toWhatsAppHref(phone: string, message: string): string {
+  const digits = phone.replace(/\D/g, '');
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}

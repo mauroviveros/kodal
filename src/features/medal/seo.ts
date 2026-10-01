@@ -1,5 +1,5 @@
 import { DEFAULT_TITLE, SITE_NAME } from '@/constants/site';
-import { petGrammar } from '@/lib/format';
+import { petGrammar } from '@/utils/text';
 
 import { isPublished, type PublicMedal } from './schema';
 

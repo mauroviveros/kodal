@@ -3,7 +3,8 @@ import { ChevronRight, Mail, MessageCircle, Phone } from 'lucide-react';
 
 import { foundMessage } from '@/constants/pets';
 import type { PublishedMedal } from '@/features/medal';
-import { firstName, toTelHref, toWhatsAppHref } from '@/lib/format';
+import { toTelHref, toWhatsAppHref } from '@/utils/phone';
+import { firstName } from '@/utils/text';
 
 interface Props {
   petName: string;
