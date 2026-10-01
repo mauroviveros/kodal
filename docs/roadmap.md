@@ -9,6 +9,18 @@ Estado al 30 de septiembre de 2026. La base de datos va adelante del frontend: e
 - **Activación:** correo → código → perfil, foto recortada a WebP y sin EXIF, sesión en cookie.
 - **Base técnica:** entorno tipado, correo por Mailpit (local) y Resend (producción), Vitest, ESLint, Prettier y arquitectura por feature.
 
+## Antes de la fase 1
+
+Deuda del código actual que conviene resolver antes de construir encima.
+
+- [ ] **Correos con React Email:** convertir el correo del código (`features/activation/email.ts`, hoy un string con estilos inline) en componentes, con `render()` para obtener `html` y `text` y mantener la interfaz `Mailer` (Resend y SMTP). Separar un `EmailLayout` común y hacer que el propósito (activar o editar) sea una prop, para que la edición no copie la plantilla. Opcional: script `email:dev` para la vista previa.
+- [ ] **Fotos de celular en Vercel:** las funciones rechazan cuerpos de más de 4,5 MB y el formulario acepta 5 MB, así que una foto común falla con un 413 genérico. Achicar la imagen en el navegador antes de enviarla (canvas a ~1600 px) y bajar el límite del servidor a 4 MB.
+- [ ] **Teléfono en formato internacional:** `toWhatsAppHref` solo quita lo que no es dígito, así que "11 1234-5678" genera un `wa.me` inválido. Normalizar al cargar con `libphonenumber-js` (Argentina por defecto) y guardarlo así.
+- [ ] **Anti-abuso del código (adelantado de la fase 2):** el límite es de 5 códigos por hora por medalla y cada código invalida el anterior, así que cualquiera que escanee puede dejar al dueño sin poder editar. Sumar límite por IP (`ip_hash` ya se guarda) y Turnstile.
+- [ ] **Enums desde la base:** especie, sexo, relación y estado están como listas literales en `features/activation/schema.ts`, `features/medal/schema.ts`, `EditContext` (`access.ts`) y `pets.ts`. Usar `Constants.public.Enums` de `database.types.ts`.
+- [ ] **`activationSchema` → `profileSchema`:** la edición valida los mismos campos; renombrarlo para reutilizarlo en vez de copiarlo.
+- [ ] **`site` en `astro.config.mjs`:** sin él, la URL canónica y la de la imagen OG usan el dominio del pedido (en las vistas previas de Vercel apuntan a `*.vercel.app`). Definir `site: 'https://kodal.pet'`.
+
 ## Fase 1 — Cerrar el circuito del dueño
 
 Sin esto, quien activa una medalla no puede volver a tocarla.
@@ -27,8 +39,7 @@ Lo mínimo para vender medallas.
 - [ ] **Soporte (`/soporte`):** aunque sea un `mailto:` o un enlace a WhatsApp. `MedalState` ya enlaza ahí.
 - [ ] **Landing:** hoy `index.astro` es un placeholder.
 - [ ] **Operación de lotes:** crear el lote (`create_batch`), generar los QR en SVG con corrección nivel H para fábrica y liberar las medallas a `manufactured`. Al principio alcanza con un script y Supabase Studio.
-- [ ] **Anti-abuso:** Turnstile al pedir el código. Las variables están en el README pero no implementadas; el límite de 5 por hora ya existe en la base.
-- [ ] **Producción:** Vercel Pro, proyecto Supabase Pro, migraciones aplicadas, dominio verificado en Resend (SPF y DKIM) y variables de entorno.
+- [ ] **Producción:** Vercel Pro, proyecto Supabase Pro, migraciones aplicadas, dominio verificado en Resend (SPF y DKIM) y variables de entorno. Las funciones de Vercel en la misma región que Supabase (por ejemplo `gru1` con `sa-east-1`): cada página hace al menos una llamada RPC.
 - [ ] **CI:** GitHub Actions con `check`, `lint`, `format:check`, `test`, `build` y `db:test`.
 - [ ] **E2E:** flujo de activación con Playwright.
 - [ ] **Observabilidad:** Sentry y analítica sin cookies (Plausible o PostHog).
@@ -41,6 +52,10 @@ Lo mínimo para vender medallas.
 - [ ] Ubicación compartida por quien escanea (`record_scan` ya la acepta) y aviso al dueño.
 - [ ] Pulidos de layouts y componentes: `Brand`, `Badge` de shadcn, `Cache-Control` en middleware, animación de entrada como clase, colores de `PetBackground` con tokens.
 - [ ] PIN físico dentro de la caja para probar posesión al activar.
+- [ ] Corregir el comentario de `storage_avatars.sql`: dice `{pet_id}/…` y la ruta real es `{slug}/…`.
+- [ ] `updated_at` del perfil público: sumar `contacts.updated_at` (importa para versionar las imágenes OG).
+- [ ] Limpieza de dependencias: quitar `@supabase/ssr`, `@eslint/js` y `globals` (no se usan), pasar `shadcn` a `devDependencies` y quitar `allowScripts` de `package.json` (lo cubre `allowBuilds` en `pnpm-workspace.yaml`).
+- [ ] Modo oscuro que siga los cambios del sistema con la página abierta (hoy el script de `Layout.astro` decide solo al cargar).
 - [ ] **Migración de v1:** hay medallas vendidas, así que hay que traerlas (`legacy_code`) para que sus QR sigan funcionando. Se evalúa más adelante: alcance, estrategia y si entra antes del lanzamiento.
 
 ## Fase 4 — Futuro
