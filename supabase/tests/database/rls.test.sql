@@ -85,6 +85,12 @@ select is(public.verify_edit_code('nuevo0001', 'h-code-2', 's-act2') ->> 'reason
 select is(public.get_edit_context('s-act') ->> 'email', 'ana@example.com', 'session carries the verified email');
 select is(public.get_edit_context('nope'), null, 'unknown session has no context');
 
+-- Someone else starts an activation of the same medal before the owner finishes:
+-- one code verified (an open session) and one still pending.
+select is((public.issue_edit_token('nuevo0001', 'code', 'h-code-i1', 'intruder@example.com') ->> 'ok')::boolean, true, 'a second person can request a code');
+select is((public.verify_edit_code('nuevo0001', 'h-code-i1', 's-intruder') ->> 'ok')::boolean, true, 'and open a session');
+select is((public.issue_edit_token('nuevo0001', 'code', 'h-code-i2', 'intruder@example.com') ->> 'ok')::boolean, true, 'and hold another pending code');
+
 select is(
   public.activate_medal('s-act', '{"name":"Nuevo","species":"dog","gender":"male"}', '{"full_name":"Ana Test","phone":"+54 9 11 0000-0000","email":"attacker@example.com"}') ->> 'slug',
   'nuevo0001',
@@ -93,6 +99,9 @@ select is(
 select is((select status::text from public.medals where slug = 'nuevo0001'), 'active', 'medal is active after activation');
 select is((select c.email::text from public.contacts c join public.medals m on m.pet_id = c.pet_id where m.slug = 'nuevo0001' and c.is_primary), 'ana@example.com', 'contact email is the verified one, not the payload');
 select throws_ok($$select public.activate_medal('s-act', '{"name":"Otra"}', '{"full_name":"X"}')$$, 'P0001', 'invalid_session', 'session is revoked after activation');
+select is(public.get_edit_context('s-intruder'), null, 'activation revokes every other open session');
+select is(public.verify_edit_code('nuevo0001', 'h-code-i2', 's-intruder2') ->> 'ok', 'false', 'activation invalidates pending codes');
+select is(public.get_edit_context('s-intruder2'), null, 'a code pending at activation opens no session');
 select throws_ok($$select public.activate_medal('s-nope', '{"name":"Otra"}', '{"full_name":"X"}')$$, 'P0001', 'invalid_session', 'unknown session cannot activate');
 
 ------------------------------------------------------------------------------
