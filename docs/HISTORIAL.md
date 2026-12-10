@@ -1,0 +1,71 @@
+# Kodal — Historial
+
+> Qué se hizo en cada rebanada y por qué. Lo nuevo va arriba. No se lee entero: se
+> busca cuando hace falta el porqué de algo. Lo que sigue está en [ROADMAP](./ROADMAP.md).
+
+## Formato de cada entrada
+
+```md
+## R<n> · <Nombre> — <AAAA-MM-DD>
+
+Branch `feat/<rebanada>` · PR <link>
+
+**Qué quedó:** <qué puede hacer alguien ahora, en una o dos líneas>.
+
+**Decisiones**
+- <Qué se decidió>, porque <por qué>. Descartado: <alternativa> (<por qué no>).
+
+**Diseño elegido:** <alternativa y por qué>. (Solo si hubo pantalla nueva.)
+
+**Atajos:** <límite> → <cuándo cambiarlo>. (También comentados como `// shortcut:`.)
+
+**Pendiente:** <lo que quedó afuera a propósito; si se va a hacer, está en el ROADMAP>.
+```
+
+---
+
+## F0 · Fundaciones — en curso (desde 2026-12-10)
+
+Branch `v3/kickoff`
+
+**Qué quedó:** PRODUCT, ARQUITECTURA, ROADMAP y este historial. El esqueleto, lint,
+typecheck, test y CI se completan al cerrar F0.
+
+**Decisiones**
+- Astro con islas de React y TypeScript, porque es lo que Mauro lee con soltura.
+  Descartado: Angular (sumaría un segundo framework).
+- Todo en Cloudflare (Workers, D1, R2), porque deja todo en TypeScript (esquema,
+  consultas, login y permisos) y Mauro quiere aprenderlo. Descartado: Supabase +
+  Workers (la lógica vivía en plpgsql y RLS, que Mauro lee con menos soltura) y Supabase
+  + Vercel (además, uso comercial solo con Vercel Pro).
+- Drizzle como ORM, porque en D1 es la forma habitual y Better Auth tiene adaptador.
+- Cuentas con Better Auth y código por correo, en vez de un código por medalla, porque
+  los tokens y sesiones propios de v2 fueron la fuente de sus bugs de seguridad.
+- Resend + React Email para el correo, porque Cloudflare Email Service sigue en beta y
+  exige el plan pago.
+- MVP = R1 a R3 (crear medallas, activar, perfil público).
+- Se acepta que quien tiene una medalla sin activar pueda reclamarla, con reasignación
+  manual del operador. Descartado por ahora: PIN en la caja (estacionado).
+- Revisión de `ecc:architect` incorporada a ARQUITECTURA: reclamo atómico sin
+  transacciones, límite de intentos en la base, validación de fotos en el servidor,
+  Worker de staging aparte y sin registro de escaneos en el MVP.
+
+## Reinicio v3 — 2026-12-10
+
+Tag `legacy-v2` (ae8022d) con el estado anterior.
+
+**Por qué:** v2 (Astro + Supabase en Vercel) tenía la base adelante del frontend con
+12 funciones plpgsql y un circuito de acceso propio (tokens, sesiones, dueño por correo)
+que acumuló huecos de seguridad. Se rehace con un stack que Mauro lee entero y con el
+método de rebanadas.
+
+**Cómo:** un commit borra todo el árbol de v2 y v3 se genera desde cero. Nada se
+conserva en el árbol; lo que sirva se trae del historial cuando una rebanada lo
+necesite (`git show legacy-v2:<ruta>` o `legacy-v1:<ruta>`).
+
+**Candidatos a traer de `legacy-v2`:** `src/utils/` (teléfono, fechas, texto, crypto,
+con sus pruebas), `src/emails/` (React Email), `src/constants/pets.ts` y `site.ts`, la
+config de ESLint y Prettier, y las ideas de seguridad (slug impredecible, IP como hash,
+foto sin EXIF, visibilidad de contacto por decisión del dueño). No sirven: el esquema,
+las RPC y las pruebas pgTAP de Supabase, ni `utils/image.ts` (usa `sharp`, que no corre
+en Workers).
