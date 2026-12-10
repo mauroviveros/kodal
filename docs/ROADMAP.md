@@ -9,7 +9,7 @@
 - **Rebanada** = una funcionalidad de punta a punta con datos reales. Una branch
   `feat/<rebanada>`.
 - **Bloques de una sola cosa** (una tabla, un endpoint, una pantalla), en orden: primero
-  los datos, después cada pantalla. Cada bloque cierra con un *Listo cuando* verificable
+  los datos, después cada pantalla. Cada bloque cierra con un _Listo cuando_ verificable
   y una parada donde Mauro lo prueba.
 - Al cerrar una rebanada se pasa al HISTORIAL y se borra de acá, en el mismo cambio.
 
@@ -45,14 +45,14 @@ recién hecha muestra que todavía no está activada.
 - El QR usa corrección nivel H y la URL de producción, aunque el lote se genere en local.
 
 1. **Tabla `medals`** (slug, estado, dueño opcional, lote) en Drizzle, con su migración.
-   *Listo cuando* la migración aplica en el D1 local y las pruebas del esquema pasan.
+   _Listo cuando_ la migración aplica en el D1 local y las pruebas del esquema pasan.
 2. **Generador de slugs** en `utils/`.
-   *Listo cuando* sus pruebas de largo, alfabeto y aleatoriedad pasan.
+   _Listo cuando_ sus pruebas de largo, alfabeto y aleatoriedad pasan.
 3. **Script `pnpm medals:create`**: N medallas de un lote → SQL para `wrangler d1
    execute` y un SVG de QR por medalla.
-   *Listo cuando* Mauro genera un lote local y escanea un QR impreso.
+   _Listo cuando_ Mauro genera un lote local y escanea un QR impreso.
 4. **Pantalla `/m/[slug]`** con los estados "no existe", "sin activar" y "deshabilitada".
-   *Listo cuando* el QR escaneado con el celular abre la pantalla correcta.
+   _Listo cuando_ el QR escaneado con el celular abre la pantalla correcta.
 
 ## R2 · Activación
 

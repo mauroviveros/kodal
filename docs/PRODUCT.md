@@ -4,11 +4,11 @@
 
 ## Para quién
 
-| Perfil | Qué quiere lograr | Dónde lo usa |
-|---|---|---|
-| Quien encuentra | Avisarle a la familia en segundos, sin instalar ni registrar nada | Celular en la calle, a veces sosteniendo a un perro asustado, con poca señal |
-| Dueño o dueña | Activar la medalla una vez, mantener los datos al día y marcar a la mascota como perdida | Celular, recién abierta la caja; después, de vez en cuando |
-| Operador (Mauro) | Crear medallas para fábrica y resolver reclamos | Escritorio |
+| Perfil           | Qué quiere lograr                                                                        | Dónde lo usa                                                                 |
+| ---------------- | ---------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Quien encuentra  | Avisarle a la familia en segundos, sin instalar ni registrar nada                        | Celular en la calle, a veces sosteniendo a un perro asustado, con poca señal |
+| Dueño o dueña    | Activar la medalla una vez, mantener los datos al día y marcar a la mascota como perdida | Celular, recién abierta la caja; después, de vez en cuando                   |
+| Operador (Mauro) | Crear medallas para fábrica y resolver reclamos                                          | Escritorio                                                                   |
 
 ## Propósito
 
@@ -33,12 +33,12 @@ perfil de la mascota y al contacto de la familia, sin app y sin batería.
 Español rioplatense (`es-AR`), voseo, cálido y directo. Frases cortas; en una urgencia
 nadie lee párrafos.
 
-| Sí | No |
-|---|---|
-| "Escaneá la medalla" | "Escanee la medalla" |
-| "Encontré a Toby" | "Se ha encontrado a la mascota" |
+| Sí                                  | No                                        |
+| ----------------------------------- | ----------------------------------------- |
+| "Escaneá la medalla"                | "Escanee la medalla"                      |
+| "Encontré a Toby"                   | "Se ha encontrado a la mascota"           |
 | "Te mandamos un código a tu correo" | "Se ha enviado un código de verificación" |
-| "Siempre vuelven a casa" | "Solución integral de identificación" |
+| "Siempre vuelven a casa"            | "Solución integral de identificación"     |
 
 ## Accesibilidad
 

@@ -13,6 +13,7 @@ Branch `feat/<rebanada>` · PR <link>
 **Qué quedó:** <qué puede hacer alguien ahora, en una o dos líneas>.
 
 **Decisiones**
+
 - <Qué se decidió>, porque <por qué>. Descartado: <alternativa> (<por qué no>).
 
 **Diseño elegido:** <alternativa y por qué>. (Solo si hubo pantalla nueva.)
@@ -32,6 +33,7 @@ Branch `v3/kickoff`
 typecheck, test y CI se completan al cerrar F0.
 
 **Decisiones**
+
 - Astro con TypeScript, porque es lo que Mauro lee con soltura. Descartado: Angular
   (sumaría un segundo framework).
 - Starwind UI sin React, porque Kodal es casi todo HTML estático y formularios: la
@@ -41,7 +43,12 @@ typecheck, test y CI se completan al cerrar F0.
 - Todo en Cloudflare (Workers, D1, R2), porque deja todo en TypeScript (esquema,
   consultas, login y permisos) y Mauro quiere aprenderlo. Descartado: Supabase +
   Workers (la lógica vivía en plpgsql y RLS, que Mauro lee con menos soltura) y Supabase
-  + Vercel (además, uso comercial solo con Vercel Pro).
+  con Vercel (además, uso comercial solo con Vercel Pro).
+- Biome para lint y formato (incluidos los templates `.astro`), porque es una sola
+  herramienta, rápida, y detecta casi todo lo de accesibilidad en templates. Descartado:
+  ESLint + Prettier (diez paquetes y lento en el editor) y oxlint (no revisa templates
+  de Astro). Lo que Biome no ve (labels de inputs, botones vacíos) lo cubren axe en
+  Playwright y la auditoría de impeccable.
 - Drizzle como ORM, porque en D1 es la forma habitual y Better Auth tiene adaptador.
 - Cuentas con Better Auth y código por correo, en vez de un código por medalla, porque
   los tokens y sesiones propios de v2 fueron la fuente de sus bugs de seguridad.
