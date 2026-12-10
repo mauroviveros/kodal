@@ -1,8 +1,0 @@
-dist
-.astro
-.vercel
-.agents
-pnpm-lock.yaml
-src/lib/database.types.ts
-supabase/migrations
-src/components/ui
