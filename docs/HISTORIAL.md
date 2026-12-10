@@ -32,8 +32,12 @@ Branch `v3/kickoff`
 typecheck, test y CI se completan al cerrar F0.
 
 **Decisiones**
-- Astro con islas de React y TypeScript, porque es lo que Mauro lee con soltura.
-  Descartado: Angular (sumaría un segundo framework).
+- Astro con TypeScript, porque es lo que Mauro lee con soltura. Descartado: Angular
+  (sumaría un segundo framework).
+- Starwind UI sin React, porque Kodal es casi todo HTML estático y formularios: la
+  página pública no manda JS y los formularios andan con Astro Actions aunque falle el
+  JS. Descartado: shadcn con islas de React (un diálogo ya obliga a bajar React entero).
+  Si una pantalla futura lo pide, se suma una isla de React en ese momento.
 - Todo en Cloudflare (Workers, D1, R2), porque deja todo en TypeScript (esquema,
   consultas, login y permisos) y Mauro quiere aprenderlo. Descartado: Supabase +
   Workers (la lógica vivía en plpgsql y RLS, que Mauro lee con menos soltura) y Supabase
@@ -41,8 +45,8 @@ typecheck, test y CI se completan al cerrar F0.
 - Drizzle como ORM, porque en D1 es la forma habitual y Better Auth tiene adaptador.
 - Cuentas con Better Auth y código por correo, en vez de un código por medalla, porque
   los tokens y sesiones propios de v2 fueron la fuente de sus bugs de seguridad.
-- Resend + React Email para el correo, porque Cloudflare Email Service sigue en beta y
-  exige el plan pago.
+- Resend para el correo, porque Cloudflare Email Service sigue en beta y exige el plan
+  pago. Cómo se arman las plantillas se decide en R2.
 - MVP = R1 a R3 (crear medallas, activar, perfil público).
 - Los comentarios del código van siempre en español, porque así los pidió Mauro. Los
   nombres del código, los commits y el título de los PR siguen en inglés.
@@ -66,8 +70,8 @@ conserva en el árbol; lo que sirva se trae del historial cuando una rebanada lo
 necesite (`git show legacy-v2:<ruta>` o `legacy-v1:<ruta>`).
 
 **Candidatos a traer de `legacy-v2`:** `src/utils/` (teléfono, fechas, texto, crypto,
-con sus pruebas), `src/emails/` (React Email), `src/constants/pets.ts` y `site.ts`, la
-config de ESLint y Prettier, y las ideas de seguridad (slug impredecible, IP como hash,
+con sus pruebas), `src/emails/` (React Email, si se elige en R2),
+`src/constants/pets.ts` y `site.ts`, la config de ESLint y Prettier, y las ideas de seguridad (slug impredecible, IP como hash,
 foto sin EXIF, visibilidad de contacto por decisión del dueño). No sirven: el esquema,
 las RPC y las pruebas pgTAP de Supabase, ni `utils/image.ts` (usa `sharp`, que no corre
 en Workers).

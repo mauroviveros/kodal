@@ -7,12 +7,12 @@
 
 | Pieza | Elección | Por qué |
 |---|---|---|
-| Framework | Astro (SSR) con islas de React, TypeScript | Es lo que Mauro lee con soltura. La página pública sale como HTML sin JS; React solo donde hay formularios |
-| UI | Tailwind v4 + shadcn (Base UI) | Ya probado en v2; los tokens de diseño viven en `global.css` |
+| Framework | Astro (SSR) con TypeScript, sin React | Es lo que Mauro lee con soltura. Las páginas salen como HTML; la interactividad es JS chico por página, no un framework de cliente |
+| UI | Tailwind v4 + Starwind UI (componentes `.astro` copiados al proyecto), iconos Tabler | Como shadcn pero nativo de Astro: sin hidratar React, con un runtime accesible chico. Tokens compatibles con shadcn en `src/styles/starwind.css` |
 | Datos | Cloudflare D1 (SQLite) + Drizzle ORM | Esquema, consultas y migraciones en TypeScript. El volumen de Kodal entra cómodo en SQLite |
 | Auth | Better Auth con código por correo (plugin `emailOTP`) y adaptador de Drizzle | Librería mantenida: sesiones, códigos y límites ya resueltos. En v2 eran tablas propias y fue la fuente de los bugs de seguridad |
 | Fotos | Cloudflare R2 | Mismo proveedor y binding nativo. Se recortan a 512 px WebP en el navegador (el re-encode quita el EXIF); `sharp` no corre en Workers |
-| Correo | Resend + React Email | Funciona por `fetch` en Workers y las plantillas de v2 se reutilizan. Cloudflare Email Service sigue en beta y exige el plan pago |
+| Correo | Resend | Funciona por `fetch` en Workers. Cloudflare Email Service sigue en beta y exige el plan pago. Cómo se arman las plantillas se decide en R2 |
 | QR | `uqr` (SVG, sin dependencias) | Solo para generar los lotes de fábrica, con corrección de errores nivel H |
 | Hosting | Cloudflare Workers (`@astrojs/cloudflare`) | Permite uso comercial sin plan pago, y D1, R2 y Workers comparten bindings |
 | Tests | Vitest (lógica pura y servicios contra un D1 local con `@cloudflare/vitest-pool-workers`), Playwright para el circuito de activación | Los permisos se prueban contra la base real, no con dobles |
@@ -21,7 +21,7 @@
 
 ```
 QR → /m/[slug] (página Astro, SSR) ──┐
-Formularios (isla React) → Astro Action ──┤→ src/features/<feature>/ → Drizzle → D1
+Formularios HTML → Astro Action ─────────┤→ src/features/<feature>/ → Drizzle → D1
 /api/auth/* → Better Auth ───────────────┘                         └→ R2, Resend
 ```
 
@@ -76,8 +76,8 @@ En cada PR (GitHub Actions): `check`, `lint`, `format:check`, `test` y `build`, 
 
 - **Plan de Workers:** el gratuito limita el CPU a 10 ms por pedido; si Better Auth o
   el render lo superan, se pasa al pago (USD 5/mes). Lo destraba medir en F0.
-- **React Email en Workers:** confirmar que `render()` corre en workerd al portar la
-  plantilla en R2.
+- **Plantillas de correo:** React Email (traería React solo del lado del servidor), la
+  Container API de Astro o HTML simple. Se decide en R2 con la primera plantilla.
 - **Anti-abuso del código por correo:** el límite de Better Auth en la base, con una
   prueba que lo alcance; Turnstile si aparece abuso.
 - **Medallas de v1:** sus QR se migran más adelante, no en el MVP.
