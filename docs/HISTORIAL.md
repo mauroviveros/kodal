@@ -44,6 +44,8 @@ typecheck, test y CI se completan al cerrar F0.
 - Resend + React Email para el correo, porque Cloudflare Email Service sigue en beta y
   exige el plan pago.
 - MVP = R1 a R3 (crear medallas, activar, perfil público).
+- Los comentarios del código van siempre en español, porque así los pidió Mauro. Los
+  nombres del código, los commits y el título de los PR siguen en inglés.
 - Se acepta que quien tiene una medalla sin activar pueda reclamarla, con reasignación
   manual del operador. Descartado por ahora: PIN en la caja (estacionado).
 - Revisión de `ecc:architect` incorporada a ARQUITECTURA: reclamo atómico sin
