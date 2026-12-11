@@ -1,4 +1,4 @@
-# EditorConfig for Astro projects
+# Formato básico para cualquier editor; Prettier se encarga del resto.
 root = true
 
 [*]
@@ -11,27 +11,3 @@ trim_trailing_whitespace = true
 
 [*.md]
 trim_trailing_whitespace = false
-
-[*.astro]
-indent_style = space
-indent_size = 2
-
-[*.js]
-indent_style = space
-indent_size = 2
-
-[*.ts]
-indent_style = space
-indent_size = 2
-
-[*.json]
-indent_style = space
-indent_size = 2
-
-[*.css]
-indent_style = space
-indent_size = 2
-
-[*.html]
-indent_style = space
-indent_size = 2

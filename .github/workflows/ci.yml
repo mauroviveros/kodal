@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 12
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+
+      - name: Tipos
+        run: pnpm check
+      - name: Lint
+        run: pnpm lint
+      - name: Formato
+        run: pnpm format:check
+      - name: Tokens de color
+        run: pnpm lint:tokens
+      - name: Pruebas
+        run: pnpm test
+      - name: Build
+        run: pnpm build
+      # Si schema.ts cambió sin su migración, drizzle-kit genera archivos nuevos y esto falla.
+      - name: Migraciones al día
+        run: |
+          pnpm db:generate
+          git status --porcelain drizzle
+          test -z "$(git status --porcelain drizzle)"

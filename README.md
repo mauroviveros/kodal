@@ -1,56 +1,104 @@
-# Kodal
+<div align="center">
 
-Siempre vuelven a casa. Medallas con QR para que quien encuentre a una mascota pueda ver su perfil y contactar a la familia en segundos, sin app.
+# [Kodal](https://kodal.pet/)
 
-## Requisitos
+**Siempre vuelven a casa.**
 
-- Node.js 22.12 o superior
-- pnpm
-- Docker (para Supabase en local)
+Medallas con QR para mascotas: quien la encuentra escanea, ve su perfil y contacta a la
+familia en segundos. Sin app y sin batería.
 
-## Puesta en marcha
+[![CI](https://github.com/mauroviveros/kodal/actions/workflows/ci.yml/badge.svg)](https://github.com/mauroviveros/kodal/actions/workflows/ci.yml)
+![GitHub last commit](https://img.shields.io/github/last-commit/mauroviveros/kodal?logo=git)
+![GitHub Repo stars](https://img.shields.io/github/stars/mauroviveros/kodal)
+
+[![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
+[![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
+[![Drizzle](https://img.shields.io/badge/drizzle-%23C5F74F.svg?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![Better Auth](https://img.shields.io/badge/Better%20Auth-%23000000.svg?style=for-the-badge&logo=betterauth&logoColor=white)](https://www.better-auth.com/)
+[![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
+
+</div>
+
+## ✨ Qué hace
+
+- 🔎 **Quien encuentra** a una mascota escanea su medalla y llama, le escribe por WhatsApp
+  o le manda un correo a la familia, sin registrarse.
+- 🐾 **El dueño** activa la medalla con un código que le llega por correo, carga a su
+  mascota y elige qué datos de contacto se muestran.
+- 🚨 **Modo perdido:** el perfil avisa que la mascota se perdió y dónde.
+
+> v3 está en construcción. v1 y v2 siguen en los tags `legacy-v1` y `legacy-v2`.
+
+## 📦 Requisitos
+
+- [Node.js](https://nodejs.org/) 22.23 o superior (la CI usa la 26 LTS)
+- [pnpm](https://pnpm.io/) 12
+
+No hace falta Docker ni una cuenta de Cloudflare para desarrollar: Wrangler emula D1 en tu
+máquina.
+
+## 🚀 Puesta en marcha
 
 ```bash
 pnpm install
-cp .env.example .env
-pnpm supabase start
+pnpm db:migrate:local
 pnpm dev
 ```
 
 La app corre en `http://localhost:4321`.
 
-## Variables de entorno
+## ⚙️ Variables de entorno
 
-| Variable                                             | Uso                                                                                             |
-| :--------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
-| `PUBLIC_SUPABASE_URL`                                | URL del proyecto Supabase                                                                       |
-| `PUBLIC_SUPABASE_ANON_KEY`                           | Clave pública del cliente                                                                       |
-| `SUPABASE_SERVICE_ROLE_KEY`                          | Clave de servidor. Nunca exponerla al cliente                                                   |
-| `IP_HASH_SECRET`                                     | Secreto para hashear (HMAC) las IP de los escaneos. Cualquier cadena larga y aleatoria          |
-| `MAIL_TRANSPORT`                                     | `smtp` (Mailpit en local, por defecto) o `resend` (producción)                                  |
-| `MAIL_FROM`                                          | Remitente de los correos                                                                        |
-| `SMTP_HOST` / `SMTP_PORT`                            | SMTP de desarrollo (Mailpit: `127.0.0.1:54325`). Los correos se ven en `http://localhost:54324` |
-| `RESEND_API_KEY`                                     | Obligatoria si `MAIL_TRANSPORT=resend`                                                          |
-| `TURNSTILE_SECRET_KEY` / `PUBLIC_TURNSTILE_SITE_KEY` | Anti-abuso en formularios                                                                       |
+Todavía no hay ninguna. Las claves (`BETTER_AUTH_SECRET`, `RESEND_API_KEY`,
+`IP_HASH_SECRET`) llegan con la activación: van en `.dev.vars` en local (fuera de git) y con
+`wrangler secret put` en producción.
 
-## Comandos
+## 🧞 Comandos
 
-| Comando          | Acción                                                    |
-| :--------------- | :-------------------------------------------------------- |
-| `pnpm dev`       | Servidor de desarrollo                                    |
-| `pnpm build`     | Build de producción                                       |
-| `pnpm preview`   | Previsualizar el build                                    |
-| `pnpm check`     | Chequeo de tipos de Astro y TypeScript                    |
-| `pnpm test`      | Pruebas unitarias (Vitest)                                |
-| `pnpm email:dev` | Vista previa de los correos en `http://localhost:3000`    |
-| `pnpm db:types`  | Regenerar `src/lib/database.types.ts` desde la base local |
+| Comando                 | Qué hace                                                                          |
+| :---------------------- | :-------------------------------------------------------------------------------- |
+| `pnpm dev`              | Servidor de desarrollo en `localhost:4321`, sobre workerd (el runtime de Workers) |
+| `pnpm build`            | Build de producción en `dist/`                                                    |
+| `pnpm preview`          | Sirve el build de `dist/` para revisarlo antes de desplegar                       |
+| `pnpm astro ...`        | CLI de Astro (`pnpm astro add ...`, `pnpm astro dev stop`)                        |
+| `pnpm generate-types`   | Genera los tipos de los bindings de `wrangler.jsonc`                              |
+| `pnpm check`            | Revisa los tipos de `.ts` y `.astro`                                              |
+| `pnpm lint`             | Lint con Biome, templates `.astro` incluidos                                      |
+| `pnpm lint:tokens`      | Falla si hay colores sueltos fuera de los tokens de diseño                        |
+| `pnpm format`           | Formatea todo con Biome                                                           |
+| `pnpm format:check`     | Revisa el formato sin cambiar archivos                                            |
+| `pnpm fix`              | Arregla de una vez lint, formato y orden de imports                               |
+| `pnpm test`             | Corre las pruebas de Vitest                                                       |
+| `pnpm test:watch`       | Corre las pruebas y las repite al guardar                                         |
+| `pnpm db:generate`      | Genera la migración SQL en `drizzle/` a partir de `src/db/schema.ts`              |
+| `pnpm db:migrate:local` | Aplica las migraciones pendientes al D1 local                                     |
 
-## Documentación
+## 🗂️ Documentación
 
-- [Stack tecnológico](docs/stack.md)
-- [Base de datos](docs/database.md)
-- [Roadmap](docs/roadmap.md)
+| Documento                            | Qué cuenta                                     |
+| :----------------------------------- | :--------------------------------------------- |
+| [Producto](docs/PRODUCT.md)          | Para quién es, principios, voz y accesibilidad |
+| [Arquitectura](docs/ARQUITECTURA.md) | El stack y el porqué de cada decisión          |
+| [Roadmap](docs/ROADMAP.md)           | Qué se hace ahora y qué sigue                  |
+| [Historial](docs/HISTORIAL.md)       | Qué se hizo y por qué                          |
+| [AGENTS.md](AGENTS.md)               | Reglas para trabajar en el repo                |
 
-## Licencia
+## 🛠️ Cómo se construye
 
-MIT
+Kodal se construye con [Claude Code](https://claude.com/claude-code), con un método que deja
+las decisiones en manos humanas:
+
+- **Rebanadas verticales:** cada funcionalidad va de punta a punta, de la base a la
+  pantalla, con datos reales. Nada de pantallas con datos inventados ni backend sin vista.
+- **Bloques chicos con parada:** una tabla, un endpoint o una pantalla por vez. Cada bloque
+  termina con los chequeos en verde y no se sigue hasta que lo pruebo.
+- **Las decisiones las tomo yo:** el stack, el diseño y cada cambio de rumbo se discuten y
+  quedan registrados con su porqué en el [historial](docs/HISTORIAL.md).
+- **Todo entra por PR:** `main` está protegida; cada cambio pasa por la CI y por mi
+  revisión antes del merge.
+
+## 📄 Licencia
+
+© 2026 Mauro Daniel Viveros. Todos los derechos reservados. El código es público para
+consulta, pero no se puede copiar, modificar ni distribuir sin permiso.

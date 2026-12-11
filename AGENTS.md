@@ -1,45 +1,101 @@
-# Kodal v2
+# AGENTS.md
 
-Medallas con QR para mascotas: quien la encuentra escanea, ve el perfil y contacta a la familia. Idioma de la interfaz: español rioplatense (voseo, `es-AR`). Código, commits y documentación técnica en inglés, salvo `docs/` que puede ir en español.
+Reglas para cualquier agente (y persona) que trabaje en Kodal. `CLAUDE.md` es un symlink a
+este archivo. Solo va lo que no se deduce del código ni lo chequea una herramienta.
 
-## Stack
+## Antes de empezar
 
-Astro (SSR, islas de React) · Tailwind v4 · shadcn (Base UI, preset Maia) · Supabase (Postgres, Auth, Storage, RLS) · Resend · Vercel. Detalle y decisiones abiertas en `docs/stack.md`.
+- Leé la rebanada en curso (▶) del [ROADMAP](./docs/ROADMAP.md). No leas el resto.
+- Si necesitás el porqué de algo ya hecho, buscalo en el [HISTORIAL](./docs/HISTORIAL.md)
+  (`grep`), no lo leas entero.
+- v1 y v2 están en los tags `legacy-v1` y `legacy-v2`: lo que sirva se trae con
+  `git show legacy-v2:<ruta>` cuando una rebanada lo necesite, no antes.
 
-## Convenciones
+## Cómo trabajamos
 
-- Alias `@/*` apunta a `src/*`.
-- Organización por función en `src/features/` (`medal/`: lo que ve quien escanea; `activation/`: el dueño demuestra su correo y activa). Cada feature guarda juntos su schema Zod, su lógica y sus pruebas. `pages/` y `actions/` son adaptadores finos que importan del `index.ts` de la feature.
-- La lógica que se prueba recibe sus dependencias por parámetro (`createEditAccessService({ repo, mailer, ... })`); no hay capa de puertos ni de repositorios aparte: la interfaz vive en el mismo archivo que la usa. El `index.ts` de la feature es el único lugar que lee el entorno y elige implementaciones. No agregues una capa nueva para una sola llamada a Supabase.
-- `lib/` es la infraestructura compartida entre features: lo que lee el entorno, habla con un servicio o depende del framework. Clientes de Supabase (`supabase.ts`, con el de service role), `mail.ts`, `ip-hash.ts`, `action-errors.ts` y los tipos generados. `lib/utils.ts` es solo el `cn` de shadcn.
-- `utils/` son funciones puras compartidas: sin entorno, sin red y probadas directo con Vitest. Un archivo por tema (`phone.ts`, `crypto.ts`, `image.ts`), sin `index.ts` que las reexporte.
-- `constants/` son datos estáticos que usa más de una feature, sin lógica ni entorno: `enums.ts` (valores y tipos de los enums de Postgres, desde `Constants` de los tipos generados; no escribir listas literales), `pets.ts` (etiquetas y textos de mascota) y `site.ts` (nombre, lema y metadatos por defecto). Lo que usa una sola feature se queda en la feature.
-- `emails/` son las plantillas de correo con React Email, compartidas entre features; el layout común (marca, tarjeta, pie y paleta) en `emails/_components/`. Cada plantilla exporta por defecto el componente con sus `PreviewProps` y una función `render…` que devuelve asunto, HTML y texto plano (`MailContent`) desde el mismo componente. Los colores van en hex inline: los clientes de correo no leen variables CSS.
-- Los errores de negocio son `DomainError` con un código; el texto para el usuario vive solo en `features/activation/messages.ts`.
-- Pruebas: `pnpm test` (Vitest, lógica pura y casos de uso con dobles de `features/activation/test-doubles.ts`) y `pnpm db:test` (pgTAP).
-- Tipos de la base en `src/lib/database.types.ts`; se generan con `pnpm db:types` y no se editan a mano.
-- Colores y radios siempre vía tokens de `src/styles/global.css` (`bg-primary`, `text-muted-foreground`); no hardcodear hex en componentes.
-- Estados con los tokens semánticos: `success`, `info`, `warning`, `danger`.
-- Iconos: `lucide-react`.
-- Fuentes con la Fonts API de Astro (`fonts` en `astro.config.mjs`, componente `<Font />` en el layout). Inter, autoalojada desde Fontsource. No importar paquetes `@fontsource-*` ni enlaces a Google Fonts.
-- Las rutas dinámicas (`m/[alias]`) usan `export const prerender = false`.
-- La `SUPABASE_SERVICE_ROLE_KEY` es solo del servidor.
-- Antes de dar algo por terminado: `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test` y `pnpm build`.
+El proceso (bloques, paradas, tests, seguridad, diseño de pantallas y cierre de rebanada)
+está en la skill **`mviveros:slice`**: usala para cualquier bloque del ROADMAP.
 
-## Forma de trabajo
+- Los comandos que instalan o inician herramientas los corre Mauro: el agente da el
+  comando exacto, qué hace y qué versión instala, y espera.
+- Dev server en segundo plano: `astro dev --background` (`astro dev stop|status|logs`).
 
-- Construir por bloques pequeños: una función, un componente, una action o una migración a la vez. Nunca la app completa ni una fase entera de una sola vez.
-- Un bloque es la unidad más chica que se puede verificar sola, y termina con `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm test` y `pnpm build` en verde.
-- Ante un pedido grande ("la fase 1", "la página de edición"), primero proponer la lista de bloques en orden de dependencia, sin escribir código.
-- Al terminar cada bloque, mostrar qué cambió y esperar el OK antes de seguir con el próximo.
-- Los cambios mecánicos (renombres, mover carpetas, actualizar imports) también van por partes: por ejemplo, una carpeta o una feature a la vez, cada una en verde.
-- Commits solo cuando el usuario los pide, y agrupados por cambio lógico, no por bloque: un commit puede cubrir varios bloques y un conjunto de cambios puede repartirse en más de un commit. Proponer el commit al cerrar algo coherente (por ejemplo, un ítem del roadmap), no después de cada bloque.
+## Una rebanada está lista cuando
+
+- [ ] Cumple los _Listo cuando_ del ROADMAP y cubre error, vacío y carga.
+- [ ] Pasan `pnpm check`, `pnpm lint`, `pnpm format:check`, `pnpm lint:tokens`, `pnpm test`
+      y `pnpm build`.
+- [ ] Tiene su entrada en el HISTORIAL y salió del ROADMAP, en el mismo cambio.
+- [ ] Mauro la revisó.
 
 ## Commits
 
-Conventional Commits con gitmoji en shortcode y en inglés: `feat(scope): :sparkles: add thing`. A nombre del usuario.
+- Una branch por rebanada; nada directo en `main`. El ruleset "main protegida" exige PR
+  con squash merge, CI `checks` en verde y las conversaciones resueltas.
+- Skill **`mviveros:commit`**: Conventional Commits con gitmoji en shortcode, en inglés.
+- **El agente commitea y pushea la branch de la rebanada y abre el PR.** Rutas exactas,
+  un commit por cambio lógico, nunca `--force` ni push a `main`. Mauro revisa el código en
+  el PR y hace el merge.
 
-## Astro
+## Documentos
 
-- Servidor de desarrollo en segundo plano: `astro dev --background`. Se gestiona con `astro dev stop`, `astro dev status` y `astro dev logs`.
-- Documentación: https://docs.astro.build
+| Documento                                        | Decide sobre           |
+| ------------------------------------------------ | ---------------------- |
+| [`docs/PRODUCT.md`](./docs/PRODUCT.md)           | Usuarios, voz y textos |
+| [`docs/ARQUITECTURA.md`](./docs/ARQUITECTURA.md) | Decisiones técnicas    |
+| [`docs/ROADMAP.md`](./docs/ROADMAP.md)           | Qué se hace ahora      |
+| [`docs/HISTORIAL.md`](./docs/HISTORIAL.md)       | Qué se hizo y por qué  |
+
+Si dos se contradicen, decide el de la tabla y el otro se corrige en el mismo cambio.
+
+## Convenciones
+
+- **Idioma:** la interfaz en español rioplatense (voseo, `es-AR`). Los **comentarios del
+  código, siempre en español**. Nombres en el código, commits y títulos de PR en inglés.
+- **Sin React:** páginas `.astro` y componentes de Starwind UI (`src/components/starwind/`).
+  La interactividad es un `<script>` chico por página. Una isla de React solo si una
+  pantalla lo justifica, y se decide antes.
+- **Estilo:** colores, radios y fuente solo por los tokens de `src/styles/starwind.css`
+  (dirección "F · Plaza cálida"). Iconos de Tabler. Fuentes con la Fonts API de Astro.
+- **Organización:** cada funcionalidad en `src/features/<feature>/` con su lógica y sus
+  pruebas; `pages/` y `actions/` solo importan de su `index.ts`. Lógica pura sin entorno
+  en `src/utils/`.
+- **Datos:** esquema en `src/db/schema.ts`; la migración se genera con `pnpm db:generate`
+  y nunca se escribe a mano. D1 no tiene transacciones interactivas: varias escrituras
+  van con `db.batch()`, y reclamar una medalla es un solo `UPDATE … WHERE owner_id IS NULL`
+  que vale solo si cambió una fila.
+- **Permisos (no hay RLS):** toda lectura o escritura de datos del dueño pasa por una
+  función de `features/` que recibe el `userId` de la sesión y filtra por él, con una
+  prueba de que otro usuario no puede leerla ni cambiarla. La página pública usa su propia
+  consulta, solo con los campos visibles.
+- **Better Auth en Workers:** instancia por pedido; el código se verifica solo por
+  `/api/auth/*` (no en una Action que redirige); límite de intentos guardado en la base.
+- **Claves:** en `.dev.vars` en local y con `wrangler secret put` en producción; nunca en
+  el código ni en `wrangler.jsonc`.
+- **Scripts:** un script nuevo en `package.json` suma su línea en la tabla de comandos del
+  README.
+
+Un atajo con límite conocido lleva:
+
+```ts
+// shortcut: <límite>, <cuándo cambiarlo>
+```
+
+## Skills y revisores de ECC para este stack
+
+- **Skills:** `astro`, `workers-best-practices`, `starwind-ui`, `better-auth-best-practices`,
+  `better-auth-security-best-practices`, `zod`, `accessibility`.
+- **Revisores:** `ecc:typescript-reviewer`, `ecc:code-reviewer`, `ecc:security-reviewer`
+  (auth, permisos, datos personales, subida de fotos) y `ecc:database-reviewer` (esquema y
+  consultas). No aplican los de React, Python u otros lenguajes.
+
+## Comandos
+
+| Comando                 | Qué hace                                   |
+| ----------------------- | ------------------------------------------ |
+| `pnpm dev`              | Servidor de desarrollo en `localhost:4321` |
+| `pnpm fix`              | Arregla lint, formato e imports de una vez |
+| `pnpm check`            | Tipos de `.ts` y `.astro`                  |
+| `pnpm test`             | Pruebas de Vitest                          |
+| `pnpm db:generate`      | Migración SQL desde `src/db/schema.ts`     |
+| `pnpm db:migrate:local` | Aplica las migraciones al D1 local         |

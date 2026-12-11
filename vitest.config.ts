@@ -8,6 +8,7 @@ export default defineConfig({
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
+    // La primera prueba llega en R1; hasta entonces `pnpm test` pasa sin pruebas.
     passWithNoTests: true,
   },
 });
