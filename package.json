@@ -19,7 +19,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "db:generate": "drizzle-kit generate",
-    "db:migrate:local": "wrangler d1 migrations apply kodal --local"
+    "db:migrate:local": "wrangler d1 migrations apply kodal --local",
+    "lint:tokens": "sh scripts/check-tokens.sh"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",
