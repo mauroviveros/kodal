@@ -49,6 +49,14 @@ typecheck, test y CI se completan al cerrar F0.
   ESLint + Prettier (diez paquetes y lento en el editor) y oxlint (no revisa templates
   de Astro). Lo que Biome no ve (labels de inputs, botones vacíos) lo cubren axe en
   Playwright y la auditoría de impeccable.
+- Estilo "F · Plaza cálida" (canvas: https://claude.ai/artifact/7SWCQSZ6KpX4umgkJZWbo3),
+  porque toma la identidad de v1 (terracota, crema, patrón de huellas, avatar con aro)
+  con la forma amable de "B · Plaza": Nunito, tarjetas muy redondeadas y botones
+  píldora, con el contacto como lo más grande de la pantalla. Mobile first con un
+  escritorio de dos columnas que se apilan. Descartadas: A, C, D (sin la identidad de
+  v1), E y G (v1 casi literal) y H (colores del isotipo, más infantil). El modo oscuro
+  estilo G queda como idea. Tokens en `src/styles/starwind.css`; Nunito por la Fonts
+  API.
 - Drizzle como ORM, porque en D1 es la forma habitual y Better Auth tiene adaptador.
 - Cuentas con Better Auth y código por correo, en vez de un código por medalla, porque
   los tokens y sesiones propios de v2 fueron la fuente de sus bugs de seguridad.
