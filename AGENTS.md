@@ -30,7 +30,8 @@ está en la skill **`mviveros:slice`**: usala para cualquier bloque del ROADMAP.
 
 ## Commits
 
-- Una branch por rebanada; nada directo en `main` (protegida: PR y CI `checks` en verde).
+- Una branch por rebanada; nada directo en `main`. El ruleset "main protegida" exige PR
+  con squash merge, CI `checks` en verde y las conversaciones resueltas.
 - Skill **`mviveros:commit`**: Conventional Commits con gitmoji en shortcode, en inglés.
 - **El agente commitea y pushea la branch de la rebanada y abre el PR.** Rutas exactas,
   un commit por cambio lógico, nunca `--force` ni push a `main`. Mauro revisa el código en

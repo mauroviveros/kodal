@@ -59,6 +59,12 @@ día), `main` protegida, PRODUCT, ARQUITECTURA, ROADMAP, AGENTS.md y README.
   v1), E y G (v1 casi literal) y H (colores del isotipo, más infantil). El modo oscuro
   estilo G queda como idea. Tokens en `src/styles/starwind.css`; Nunito por la Fonts
   API.
+- `main` protegida con el ruleset "main protegida", igual al de agenditas: PR solo con
+  squash, commits firmados, historial lineal, conversaciones resueltas, check `checks` en
+  verde y sin bypass. Reemplaza la protección clásica de ramas.
+- Sin licencia: el código es público para consulta, con todos los derechos reservados,
+  porque Kodal es un producto que se vende. Descartado: MIT (la de v1 y v2), que permitiría
+  reusarlo en un producto competidor.
 - Drizzle como ORM, porque en D1 es la forma habitual y Better Auth tiene adaptador.
 - Cuentas con Better Auth y código por correo, en vez de un código por medalla, porque
   los tokens y sesiones propios de v2 fueron la fuente de sus bugs de seguridad.

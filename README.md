@@ -1,7 +1,5 @@
 <div align="center">
 
-![Kodal](https://drive.google.com/thumbnail?id=1ZV9hWRPUsCZ_XPdUsrJckuGWlSVeEcvx&sz=w960)
-
 # [Kodal](https://kodal.pet/)
 
 **Siempre vuelven a casa.**
@@ -16,16 +14,9 @@ familia en segundos. Sin app y sin batería.
 [![Astro](https://img.shields.io/badge/astro-%232C2052.svg?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![TypeScript](https://img.shields.io/badge/typescript-%23007ACC.svg?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-F38020?style=for-the-badge&logo=cloudflareworkers&logoColor=white)](https://workers.cloudflare.com/)
-[![Cloudflare D1](https://img.shields.io/badge/Cloudflare%20D1-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/)
 [![Drizzle](https://img.shields.io/badge/drizzle-%23C5F74F.svg?style=for-the-badge&logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
 [![Better Auth](https://img.shields.io/badge/Better%20Auth-%23000000.svg?style=for-the-badge&logo=betterauth&logoColor=white)](https://www.better-auth.com/)
-
 [![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Starwind UI](https://img.shields.io/badge/Starwind%20UI-%230F172A.svg?style=for-the-badge)](https://starwind.dev/)
-[![Resend](https://img.shields.io/badge/resend-%23000000.svg?style=for-the-badge&logo=resend&logoColor=white)](https://resend.com/)
-[![Biome](https://img.shields.io/badge/biome-%2360A5FA.svg?style=for-the-badge&logo=biome&logoColor=white)](https://biomejs.dev/)
-[![Vitest](https://img.shields.io/badge/vitest-%236E9F18.svg?style=for-the-badge&logo=vitest&logoColor=white)](https://vitest.dev/)
-[![pnpm](https://img.shields.io/badge/pnpm-%234a4a4a.svg?style=for-the-badge&logo=pnpm&logoColor=f69220)](https://pnpm.io/)
 
 </div>
 
@@ -106,3 +97,8 @@ las decisiones en manos humanas:
   quedan registrados con su porqué en el [historial](docs/HISTORIAL.md).
 - **Todo entra por PR:** `main` está protegida; cada cambio pasa por la CI y por mi
   revisión antes del merge.
+
+## 📄 Licencia
+
+© 2026 Mauro Daniel Viveros. Todos los derechos reservados. El código es público para
+consulta, pero no se puede copiar, modificar ni distribuir sin permiso.
