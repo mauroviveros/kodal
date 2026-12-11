@@ -118,7 +118,7 @@
   /* Base 12 px: rounded-3xl da los 28 px de las tarjetas. */
   --radius: 0.75rem;
 
-  /* sidebar variables */
+  /* variables de la barra lateral */
   --sidebar-background: var(--color-neutral-50);
   --sidebar-foreground: var(--color-neutral-950);
   --sidebar-primary: var(--color-blue-700);
@@ -164,7 +164,7 @@
   --input: --alpha(var(--color-neutral-50) / 15%);
   --outline: var(--color-neutral-500);
 
-  /* sidebars variables */
+  /* variables de la barra lateral */
   --sidebar-background: var(--color-neutral-900);
   --sidebar-foreground: var(--color-neutral-50);
   --sidebar-primary: var(--color-blue-700);
