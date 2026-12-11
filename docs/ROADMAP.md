@@ -38,7 +38,7 @@ recién hecha muestra que todavía no está activada.
 - Una medalla deshabilitada no se puede activar y lo dice.
 - El QR usa corrección nivel H y la URL de producción, aunque el lote se genere en local.
 
-1. **Tabla `medals`** (slug, estado, dueño opcional, lote) en Drizzle, con su migración.
+1. **Tabla `medals`** (slug, estado, lote, fechas) en Drizzle, con su migración. El vínculo con la mascota (`pet_id`) llega en R2, con la tabla `pets`.
    _Listo cuando_ la migración aplica en el D1 local y las pruebas del esquema pasan.
 2. **Generador de slugs** en `utils/`.
    _Listo cuando_ sus pruebas de largo, alfabeto y aleatoriedad pasan.
@@ -51,7 +51,8 @@ recién hecha muestra que todavía no está activada.
 ## R2 · Activación
 
 El dueño escanea una medalla sin activar, entra con un código por correo, carga a su
-mascota y un contacto (foto opcional) y la medalla queda suya.
+mascota y un contacto (foto opcional). La medalla queda vinculada a la mascota
+(`medals.pet_id`) y el dueño, con cuenta, es el único que la administra.
 
 ## R3 · Perfil público
 
