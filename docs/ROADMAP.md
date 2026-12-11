@@ -25,13 +25,7 @@ R1 a R3 son el MVP: **activar y que lo encuentren**.
 
 ---
 
-## F0 · Fundaciones ▶
-
-Desde un repo vacío: app Astro nueva en Workers, D1 local con Drizzle, lint, typecheck,
-test, CI, estilo general elegido en un canvas y `main` protegida. Lo útil de v2 se trae
-de `legacy-v2` cuando hace falta, no antes.
-
-## R1 · Medallas
+## R1 · Medallas ▶
 
 El operador genera un lote de medallas con su QR listo para fábrica, y escanear una
 recién hecha muestra que todavía no está activada.

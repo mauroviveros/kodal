@@ -25,12 +25,14 @@ Branch `feat/<rebanada>` · PR <link>
 
 ---
 
-## F0 · Fundaciones — en curso (desde 2026-12-10)
+## F0 · Fundaciones — 2026-12-11
 
-Branch `v3/kickoff`
+Branch `v3/kickoff` · PR https://github.com/mauroviveros/kodal/pull/1
 
-**Qué quedó:** PRODUCT, ARQUITECTURA, ROADMAP y este historial. El esqueleto, lint,
-typecheck, test y CI se completan al cerrar F0.
+**Qué quedó:** app Astro 7 en Cloudflare Workers con D1 local y Drizzle (sin tablas),
+Tailwind v4 con Starwind UI y los tokens del estilo elegido, Biome, `astro check`, Vitest,
+CI en GitHub Actions (tipos, lint, formato, tokens de color, pruebas, build y migraciones al
+día), `main` protegida, PRODUCT, ARQUITECTURA, ROADMAP, AGENTS.md y README.
 
 **Decisiones**
 
@@ -70,6 +72,13 @@ typecheck, test y CI se completan al cerrar F0.
 - Revisión de `ecc:architect` incorporada a ARQUITECTURA: reclamo atómico sin
   transacciones, límite de intentos en la base, validación de fotos en el servidor,
   Worker de staging aparte y sin registro de escaneos en el MVP.
+
+**Atajos:** D1 sin `database_id` → Wrangler la crea en el primer deploy (R5). `Button` de
+Starwind con esquinas `rounded-md` → pasa a píldora con la primera pantalla (R1).
+
+**Pendiente:** modo oscuro (estilo G del canvas), `DESIGN.md` con `/impeccable init` en
+R1, `@cloudflare/vitest-pool-workers` con la primera prueba contra D1 (R1), TypeScript 7 y
+tailwind-variants 4 cuando los soporten `@astrojs/check` y Starwind.
 
 ## Reinicio v3 — 2026-12-10
 
