@@ -1,13 +1,10 @@
-import { generateSlug, SLUG_ALPHABET, SLUG_LENGTH } from '../../utils/slug';
+import { generateSlug, isWellFormedSlug } from '../../utils/slug';
 
 // Tope por lote: el mismo que usábamos en v2.
 export const MAX_BATCH_SIZE = 500;
 
 // Código de lote: mayúsculas, números y guiones, de 3 a 20 caracteres. Nada que rompa el SQL.
 const BATCH_CODE_PATTERN = /^[A-Z0-9-]{3,20}$/;
-
-// Un slug es exactamente lo que genera `generateSlug`: el largo y el alfabeto.
-const SLUG_PATTERN = new RegExp(`^[${SLUG_ALPHABET}]{${SLUG_LENGTH}}$`);
 
 // Tantos intentos por slug antes de rendirse: con 64 bits un choque es casi imposible,
 // así que llegar acá significa que el generador está roto.
@@ -24,10 +21,15 @@ export interface BatchInput {
   count: number;
 }
 
-export function parseBatchInput(batchCode: string, countText: string): BatchInput {
+// Una sola fuente para la regla del código de lote: la usan el parseo y el armado del SQL.
+function assertBatchCode(batchCode: string): void {
   if (!BATCH_CODE_PATTERN.test(batchCode)) {
     throw new Error('El código de lote usa mayúsculas, números y guiones (de 3 a 20 caracteres).');
   }
+}
+
+export function parseBatchInput(batchCode: string, countText: string): BatchInput {
+  assertBatchCode(batchCode);
   const count = Number(countText);
   if (!Number.isInteger(count) || count < 1 || count > MAX_BATCH_SIZE) {
     throw new Error(`La cantidad tiene que ser un número entero entre 1 y ${MAX_BATCH_SIZE}.`);
@@ -54,11 +56,9 @@ export function generateUniqueSlugs(
 
 // Un solo INSERT multi-fila. Los valores se validan antes de armar el texto.
 export function buildBatchSql(batch: string, slugs: readonly string[]): string {
-  if (!BATCH_CODE_PATTERN.test(batch)) {
-    throw new Error('El código de lote usa mayúsculas, números y guiones (de 3 a 20 caracteres).');
-  }
+  assertBatchCode(batch);
   const rows = slugs.map((slug) => {
-    if (!SLUG_PATTERN.test(slug)) {
+    if (!isWellFormedSlug(slug)) {
       throw new Error(`slug inválido: ${slug}`);
     }
     return `('${slug}', 'unclaimed', '${batch}')`;

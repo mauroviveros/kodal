@@ -9,6 +9,14 @@ export const SLUG_LENGTH = 13;
 // Los bytes desde ahí se descartan, así cada carácter sale con la misma probabilidad.
 const UNBIASED_LIMIT = Math.floor(256 / SLUG_ALPHABET.length) * SLUG_ALPHABET.length;
 
+const SLUG_PATTERN = new RegExp(`^[${SLUG_ALPHABET}]{${SLUG_LENGTH}}$`);
+
+// Dice si un texto tiene la forma de un slug, sin tocar la base: sirve para rechazar lo
+// que no puede existir antes de consultar.
+export function isWellFormedSlug(value: string): boolean {
+  return SLUG_PATTERN.test(value);
+}
+
 type ByteSource = (count: number) => Uint8Array;
 
 const cryptoBytes: ByteSource = (count) => crypto.getRandomValues(new Uint8Array(count));

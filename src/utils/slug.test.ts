@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { generateSlug, SLUG_ALPHABET, SLUG_LENGTH } from './slug';
+import { generateSlug, isWellFormedSlug, SLUG_ALPHABET, SLUG_LENGTH } from './slug';
 
 // Entrega los bytes en el orden dado, para probar el muestreo sin depender del azar.
 const sourceOf = (values: number[]) => {
@@ -42,5 +42,18 @@ describe('generateSlug', () => {
   test('gives different slugs on consecutive calls', () => {
     const slugs = new Set(Array.from({ length: 1000 }, () => generateSlug()));
     expect(slugs.size).toBe(1000);
+  });
+});
+
+describe('isWellFormedSlug', () => {
+  test('recognizes a slug of the right length and alphabet', () => {
+    expect(isWellFormedSlug('abcdefghjkmnp')).toBe(true);
+  });
+
+  test('rejects text with the wrong length, characters outside the alphabet, or traversal', () => {
+    expect(isWellFormedSlug('abcdefghjkmn')).toBe(false);
+    expect(isWellFormedSlug('abcdefghjkmnpq')).toBe(false);
+    expect(isWellFormedSlug('abcdefghjkmli')).toBe(false);
+    expect(isWellFormedSlug('../../etc/pass')).toBe(false);
   });
 });
