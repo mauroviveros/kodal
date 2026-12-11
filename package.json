@@ -11,13 +11,15 @@
     "preview": "astro preview",
     "astro": "astro",
     "generate-types": "wrangler types",
-    "check": "astro check",
+    "check": "wrangler types && astro check",
     "lint": "biome lint .",
     "format": "biome format --write .",
     "format:check": "biome format .",
     "fix": "biome check --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate:local": "wrangler d1 migrations apply kodal --local"
   },
   "dependencies": {
     "@astrojs/cloudflare": "^14.4.11",
@@ -26,6 +28,7 @@
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.0",
+    "drizzle-orm": "^0.45.4",
     "tailwind-merge": "^3.7.3",
     "tailwind-variants": "^3.3.1",
     "tailwindcss": "^4.3.5",
@@ -35,6 +38,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@biomejs/biome": "^2.6.10",
+    "drizzle-kit": "^0.31.11",
     "typescript": "~6.0.3",
     "vitest": "^5.1.2"
   }
