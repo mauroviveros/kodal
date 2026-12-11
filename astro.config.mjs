@@ -2,7 +2,7 @@
 
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
+import { defineConfig, fontProviders } from 'astro/config';
 
 // Configuración: https://astro.build/config
 export default defineConfig({
@@ -14,6 +14,19 @@ export default defineConfig({
 
   // Las fotos se recortan en el navegador: no hace falta el binding de Cloudflare Images.
   adapter: cloudflare({ imageService: 'passthrough' }),
+
+  // Nunito autoalojada desde Fontsource; el layout la carga con <Font />.
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Nunito',
+      cssVariable: '--font-nunito',
+      weights: ['400 800'],
+      styles: ['normal'],
+      subsets: ['latin', 'latin-ext'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
+  ],
 
   vite: {
     plugins: [tailwindcss()],
