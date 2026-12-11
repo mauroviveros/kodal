@@ -186,7 +186,8 @@
     @apply border-border outline-outline/50;
   }
   body {
-    @apply bg-background text-foreground scheme-light dark:scheme-dark;
+    /* Nunito en 400 se ve fina en el celular a pleno sol: el texto base va en 500. */
+    @apply bg-background text-foreground font-medium scheme-light dark:scheme-dark;
   }
   button {
     @apply cursor-pointer;
