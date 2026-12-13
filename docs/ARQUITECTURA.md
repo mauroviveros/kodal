@@ -5,17 +5,17 @@
 
 ## Stack
 
-| Pieza     | Elección                                                                                                                             | Por qué                                                                                                                                          |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Framework | Astro (SSR) con TypeScript, sin React                                                                                                | Es lo que Mauro lee con soltura. Las páginas salen como HTML; la interactividad es JS chico por página, no un framework de cliente               |
-| UI        | Tailwind v4 + Starwind UI (componentes `.astro` copiados al proyecto), iconos Tabler                                                 | Como shadcn pero nativo de Astro: sin hidratar React, con un runtime accesible chico. Tokens compatibles con shadcn en `src/styles/starwind.css` |
-| Datos     | Cloudflare D1 (SQLite) + Drizzle ORM                                                                                                 | Esquema, consultas y migraciones en TypeScript. El volumen de Kodal entra cómodo en SQLite                                                       |
-| Auth      | Better Auth con código por correo (plugin `emailOTP`) y adaptador de Drizzle                                                         | Librería mantenida: sesiones, códigos y límites ya resueltos. En v2 eran tablas propias y fue la fuente de los bugs de seguridad                 |
-| Fotos     | Cloudflare R2                                                                                                                        | Mismo proveedor y binding nativo. Se recortan a 512 px WebP en el navegador (el re-encode quita el EXIF); `sharp` no corre en Workers            |
-| Correo    | Resend                                                                                                                               | Funciona por `fetch` en Workers. Cloudflare Email Service sigue en beta y exige el plan pago. Cómo se arman las plantillas se decide en R2       |
-| QR        | `uqr` (SVG, sin dependencias)                                                                                                        | Solo para generar los lotes de fábrica, con corrección de errores nivel H                                                                        |
-| Hosting   | Cloudflare Workers (`@astrojs/cloudflare`)                                                                                           | Permite uso comercial sin plan pago, y D1, R2 y Workers comparten bindings                                                                       |
-| Tests     | Vitest (lógica pura y servicios contra un D1 local con `@cloudflare/vitest-pool-workers`), Playwright para el circuito de activación | Los permisos se prueban contra la base real, no con dobles                                                                                       |
+| Pieza     | Elección                                                                                                                             | Por qué                                                                                                                                                                         |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Framework | Astro (SSR) con TypeScript, sin React                                                                                                | Es lo que Mauro lee con soltura. Las páginas salen como HTML; la interactividad es JS chico por página, no un framework de cliente                                              |
+| UI        | Tailwind v4 + Starwind UI (componentes `.astro` copiados al proyecto), iconos Tabler                                                 | Como shadcn pero nativo de Astro: sin hidratar React, con un runtime accesible chico. Tokens compatibles con shadcn en `src/styles/starwind.css`                                |
+| Datos     | Cloudflare D1 (SQLite) + Drizzle ORM                                                                                                 | Esquema, consultas y migraciones en TypeScript. El volumen de Kodal entra cómodo en SQLite                                                                                      |
+| Auth      | Better Auth con código por correo (plugin `emailOTP`) y adaptador de Drizzle                                                         | Librería mantenida: sesiones, códigos y límites ya resueltos. En v2 eran tablas propias y fue la fuente de los bugs de seguridad                                                |
+| Fotos     | Cloudflare R2                                                                                                                        | Mismo proveedor y binding nativo. Se recortan a 512 px WebP en el navegador (el re-encode quita el EXIF); `sharp` no corre en Workers                                           |
+| Correo    | Resend                                                                                                                               | Funciona por `fetch` en Workers. Cloudflare Email Service sigue en beta y exige el plan pago. Cómo se arman las plantillas se decide en R2                                      |
+| QR        | `uqr` (SVG, sin dependencias)                                                                                                        | Solo para generar los lotes de fábrica, con corrección de errores nivel H                                                                                                       |
+| Hosting   | Cloudflare Workers (`@astrojs/cloudflare`)                                                                                           | Permite uso comercial sin plan pago, y D1, R2 y Workers comparten bindings                                                                                                      |
+| Tests     | Vitest (lógica pura y servicios contra un D1 local con `@cloudflare/vitest-pool-workers`), Playwright para el circuito de activación | Los permisos se prueban contra la base real, no con dobles. Hasta R2 la lectura pública usa una base falsa: `vitest-pool-workers` 0.23 pide Vitest 4 y el proyecto usa Vitest 5 |
 
 ## Capas
 
@@ -34,8 +34,10 @@ Formularios HTML → Astro Action ─────────┤→ src/features
   consulta propia; nunca reutiliza la del panel.
 - Lógica pura (teléfono, fechas, texto) en `src/utils/`, sin entorno ni red.
 - **D1 no tiene transacciones interactivas** (`db.transaction()` no anda): reclamar una
-  medalla es un solo `UPDATE … WHERE owner_id IS NULL` que se da por bueno solo si
-  cambió una fila; varias escrituras juntas van con `db.batch()`. La réplica de lectura
+  medalla es un solo
+  `UPDATE medals SET status = 'active', pet_id = ? WHERE slug = ? AND status = 'unclaimed'`
+  que se da por bueno solo si cambió una fila. La medalla llega al dueño por su mascota,
+  no por una columna de dueño propia; varias escrituras juntas van con `db.batch()`. La réplica de lectura
   queda apagada.
 - **Better Auth en Workers:** la instancia se arma por pedido (el binding de D1 solo
   existe ahí); el código se verifica solo por `/api/auth/*`, nunca en una Action que

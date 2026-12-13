@@ -44,9 +44,11 @@ recién hecha muestra que todavía no está activada.
    _Listo cuando_ sus pruebas de largo, alfabeto y aleatoriedad pasan.
 3. **Script `pnpm medals:create`**: N medallas de un lote → SQL para `wrangler d1
    execute` y un SVG de QR por medalla.
-   _Listo cuando_ Mauro genera un lote local y escanea un QR impreso.
+   _Listo cuando_ Mauro genera un lote local y el celular lee en un QR impreso la URL
+   `https://kodal.pet/m/<slug>`.
 4. **Pantalla `/m/[slug]`** con los estados "no existe", "sin activar" y "deshabilitada".
-   _Listo cuando_ el QR escaneado con el celular abre la pantalla correcta.
+   _Listo cuando_ la pantalla abre en el celular por la red local con cada estado. Que el
+   QR escaneado abra la pantalla en `kodal.pet` se verifica en R5, con el dominio arriba.
 
 ## R2 · Activación
 
@@ -67,7 +69,8 @@ un mensaje.
 ## R5 · Lanzamiento
 
 Legal (Ley 25.326), soporte, landing, staging y producción en `kodal.pet`, e2e del
-circuito de activación.
+circuito de activación. Un QR impreso de un lote abre `/m/[slug]` en producción, y la
+regla de rate limit de Cloudflare sobre `/m/*` está creada.
 
 ## ⏸ Estacionado
 

@@ -52,6 +52,9 @@ Si dos se contradicen, decide el de la tabla y el otro se corrige en el mismo ca
 
 - **Idioma:** la interfaz en español rioplatense (voseo, `es-AR`). Los **comentarios del
   código, siempre en español**. Nombres en el código, commits y títulos de PR en inglés.
+- **Nombres:** `snake_case` en la base, con tablas en plural (`medals`, `pet_id`,
+  `created_at`); `camelCase` en TypeScript, y Drizzle traduce (`petId: text('pet_id')`);
+  `kebab-case` en URLs y archivos (`public-medal.ts`); `PascalCase` en componentes `.astro`.
 - **Sin React:** páginas `.astro` y componentes de Starwind UI (`src/components/starwind/`).
   La interactividad es un `<script>` chico por página. Una isla de React solo si una
   pantalla lo justifica, y se decide antes.
@@ -62,7 +65,8 @@ Si dos se contradicen, decide el de la tabla y el otro se corrige en el mismo ca
   en `src/utils/`.
 - **Datos:** esquema en `src/db/schema.ts`; la migración se genera con `pnpm db:generate`
   y nunca se escribe a mano. D1 no tiene transacciones interactivas: varias escrituras
-  van con `db.batch()`, y reclamar una medalla es un solo `UPDATE … WHERE owner_id IS NULL`
+  van con `db.batch()`, y reclamar una medalla es un solo
+  `UPDATE medals SET status = 'active', pet_id = ? WHERE slug = ? AND status = 'unclaimed'`
   que vale solo si cambió una fila.
 - **Permisos (no hay RLS):** toda lectura o escritura de datos del dueño pasa por una
   función de `features/` que recibe el `userId` de la sesión y filtra por él, con una
