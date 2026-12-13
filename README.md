@@ -73,6 +73,7 @@ Todavía no hay ninguna. Las claves (`BETTER_AUTH_SECRET`, `RESEND_API_KEY`,
 | `pnpm test:watch`       | Corre las pruebas y las repite al guardar                                         |
 | `pnpm db:generate`      | Genera la migración SQL en `drizzle/` a partir de `src/db/schema.ts`              |
 | `pnpm db:migrate:local` | Aplica las migraciones pendientes al D1 local                                     |
+| `pnpm medals:create`    | Genera un lote: SQL para D1 y un QR por medalla en `.medals/<lote>/`              |
 
 ## 🗂️ Documentación
 
