@@ -1,7 +1,7 @@
 ---
 import { Font } from 'astro:assets';
 import '@/styles/starwind.css';
-import { getPublicMedal } from '@/features/medal';
+import { describeReadError, getPublicMedal } from '@/features/medal';
 
 // Se renderiza en cada pedido, dentro del Worker: los slugs no existen en el build.
 export const prerender = false;
@@ -23,7 +23,7 @@ try {
   state = await getPublicMedal(Astro.params.slug ?? '');
 } catch (error: unknown) {
   // El slug no se registra: con él se llega a la página de la medalla.
-  console.error('Falló la consulta de una medalla:', error);
+  console.error('Falló la consulta de una medalla:', describeReadError(error));
   state = 'error';
 }
 

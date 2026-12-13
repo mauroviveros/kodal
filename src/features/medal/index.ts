@@ -6,3 +6,4 @@ import { readPublicMedal } from './public-medal';
 export const getPublicMedal = (slug: string) => readPublicMedal(slug, db);
 
 export type { MedalStatus, PublicMedalState } from './public-medal';
+export { describeReadError } from './public-medal';

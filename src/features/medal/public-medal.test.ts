@@ -1,6 +1,6 @@
 import { describe, expect, test, vi } from 'vitest';
 import type { MedalDatabase } from './public-medal';
-import { publicStateOf, readPublicMedal } from './public-medal';
+import { describeReadError, publicStateOf, readPublicMedal } from './public-medal';
 
 // Imita la cadena select → from → where → limit de Drizzle y anota qué se pidió.
 function fakeDatabase(rows: Array<{ status: string }> = []) {
@@ -21,6 +21,23 @@ describe('publicStateOf', () => {
     expect(publicStateOf('unclaimed')).toBe('unclaimed');
     expect(publicStateOf('active')).toBe('active');
     expect(publicStateOf('disabled')).toBe('disabled');
+  });
+});
+
+describe('describeReadError', () => {
+  test('reports the cause of the failure without the query text that carries the slug', () => {
+    const cause = new Error('D1_ERROR: database is locked');
+    const error = new Error('Failed query: select "status" from "medals"\nparams: abcdefghjkmnp', {
+      cause,
+    });
+    const text = describeReadError(error);
+    expect(text).toBe('D1_ERROR: database is locked');
+    expect(text).not.toContain('abcdefghjkmnp');
+  });
+
+  test('answers a generic text when the failure has no cause', () => {
+    expect(describeReadError(new Error('params: abcdefghjkmnp'))).toBe('error desconocido');
+    expect(describeReadError('raro')).toBe('error desconocido');
   });
 });
 

@@ -4,6 +4,7 @@ import {
   buildBatchSql,
   generateUniqueSlugs,
   MAX_BATCH_SIZE,
+  medalQrSvg,
   medalUrl,
   parseBatchInput,
   QR_OPTIONS,
@@ -78,6 +79,12 @@ describe('medalUrl and QR_OPTIONS', () => {
   });
 
   test('encodes the QR with error correction level H', () => {
-    expect(QR_OPTIONS.errorCorrectionLevel).toBe('H');
+    expect(QR_OPTIONS.ecc).toBe('H');
+  });
+
+  test('draws the QR of a medal as an SVG', () => {
+    const svg = medalQrSvg('abcdefghjkmnp');
+    expect(svg.startsWith('<svg')).toBe(true);
+    expect(svg).toContain('</svg>');
   });
 });

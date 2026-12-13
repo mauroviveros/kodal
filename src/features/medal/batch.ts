@@ -1,3 +1,4 @@
+import { renderSVG } from 'uqr';
 import { generateSlug, isWellFormedSlug } from '../../utils/slug';
 
 // Tope por lote: el mismo que usábamos en v2.
@@ -14,7 +15,8 @@ const MAX_ATTEMPTS_PER_SLUG = 10;
 const PUBLIC_ORIGIN = 'https://kodal.pet';
 
 // Corrección H: el QR se sigue leyendo con hasta un 30 % dañado (rayón, polvo, sticker despegado).
-export const QR_OPTIONS = { errorCorrectionLevel: 'H', margin: 2 } as const;
+// `uqr` usa L por defecto, así que va explícita.
+export const QR_OPTIONS = { ecc: 'H', border: 2 } as const;
 
 export interface BatchInput {
   batch: string;
@@ -68,4 +70,8 @@ export function buildBatchSql(batch: string, slugs: readonly string[]): string {
 
 export function medalUrl(slug: string): string {
   return `${PUBLIC_ORIGIN}/m/${slug}`;
+}
+
+export function medalQrSvg(slug: string): string {
+  return renderSVG(medalUrl(slug), QR_OPTIONS);
 }
