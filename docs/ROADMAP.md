@@ -42,8 +42,7 @@ en el HISTORIAL).
   status = 'unclaimed'` cambia una fila y la otra recibe "ya tiene dueño".
 - Otro usuario no puede leer ni cambiar la mascota, el contacto ni la medalla ajena.
 - El código por correo vence, tiene límite de intentos y no revela si el correo existe.
-- Cada canal de contacto arranca oculto, y la activación no termina sin al menos un
-  canal visible.
+- Cada canal de contacto arranca oculto.
 - La foto se valida en el servidor: WebP por sus primeros bytes y tamaño máximo.
 
 1. **Tablas de Better Auth**, generadas con `better-auth generate` y migradas por Drizzle.
