@@ -27,7 +27,7 @@ Branch `feat/<rebanada>` · PR <link>
 
 ## R1 · Medallas — 2026-12-13
 
-Branch `feat/medallas` · PR (se completa al abrirlo)
+Branch `feat/medallas` · PR https://github.com/mauroviveros/kodal/pull/2
 
 **Qué quedó:** el operador genera un lote con `pnpm medals:create <LOTE> <N>`: un `INSERT`
 para D1 y un QR en SVG por medalla, con corrección H y la URL de producción. Abrir
