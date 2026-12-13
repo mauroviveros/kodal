@@ -25,6 +25,68 @@ Branch `feat/<rebanada>` · PR <link>
 
 ---
 
+## R1 · Medallas — 2026-12-13
+
+Branch `feat/medallas` · PR (se completa al abrirlo)
+
+**Qué quedó:** el operador genera un lote con `pnpm medals:create <LOTE> <N>`: un `INSERT`
+para D1 y un QR en SVG por medalla, con corrección H y la URL de producción. Abrir
+`/m/<slug>` muestra si la medalla no existe, está sin activar, está deshabilitada o ya
+tiene dueño.
+
+**Decisiones**
+
+- La medalla es solo el objeto físico (slug, estado, lote, fechas) y llega a su dueño por
+  la mascota (`medals.pet_id`, R2), porque una medalla perdida se reemplaza y la mascota
+  conserva su identidad. Descartado: `pets.medal_id` (al reemplazar hay que tocar dos
+  lugares y se pierde el vínculo anterior) y una tabla intermedia (historial que el MVP no
+  necesita).
+- Familiares y encargados son contactos sin cuenta; solo el dueño que activa administra,
+  porque es lo más simple para el MVP. Co-administradores con `pet_owners`, en R4.
+  Descartado: familiares con cuenta (más permisos que controlar).
+- `legacy_code` y `alias` de v2 quedan afuera: el código impreso vuelve con la migración de
+  medallas de v1 (Estacionado) y el alias no está en el producto.
+- `created_at` en todas las tablas y `updated_at` donde el dato se edita, para auditar y
+  ordenar. D1 no tiene triggers que los muevan: los setea el código.
+- Slug de 13 caracteres de un alfabeto de 31 sin ambiguos (~64,4 bits), con
+  `crypto.getRandomValues` y descarte de bytes ≥ 248 para que no haya sesgo. v2 usaba 8
+  caracteres (~40 bits) con módulo directo, que sesgaba. Dentro de un lote los choques se
+  reintentan; con un lote anterior, la clave primaria hace fallar el `INSERT` entero y el
+  lote se regenera.
+- `/m/[slug]` responde igual (404, mismo texto) a un slug inexistente y a uno mal formado,
+  valida el formato antes de la base y lee solo `status`, para no dar pistas de slugs
+  reales. Con `noindex` y `no-store`, porque el estado cambia al activar o deshabilitar.
+- Una medalla activa muestra "ya tiene dueño" hasta R3. Descartado: mostrar la mascota
+  (todavía no hay control de visibilidad) y un 404 (parecería una medalla falsa).
+- El log de errores de la página registra solo la causa de D1, porque el error de Drizzle
+  trae la consulta con el slug.
+- QR con `uqr`, como decide ARQUITECTURA. Descartado: `qrcode` (lo usé primero sin revisar
+  ARQUITECTURA; suma dependencia y tipos).
+- Rate limit de `/m/*` con una regla en el dashboard de Cloudflare, sin código. Descartado:
+  binding en `wrangler.jsonc` (código nuevo para lo mismo).
+- Convención de nombres en AGENTS.md: `snake_case` en la base, `camelCase` en TypeScript,
+  `kebab-case` en URLs y archivos.
+
+**Diseño elegido:** la página usa los tokens de "Plaza cálida" con el armado mínimo de la
+home: título y un mensaje por estado. `DESIGN.md` y la auditoría de diseño, después.
+
+**Atajos:**
+
+- La lectura pública se prueba con una base falsa → pasar a D1 local con
+  `vitest-pool-workers` antes de las pruebas de permisos de R2 (hoy pide Vitest 4).
+- El estado de la medalla lo valida el tipo, sin `CHECK` en D1 → agregarlo si una escritura
+  externa puede romperlo.
+- `updated_at` lo setea el código que cambia la fila → revisar en cada escritura nueva.
+
+**Pendiente:**
+
+- Regla de rate limit en Cloudflare y un QR impreso que abra la página en `kodal.pet`: R5.
+- `DESIGN.md` y la auditoría de diseño de `/m/[slug]` (`/impeccable critique` y `audit`).
+- Probar desde el celular, por la red local, los cuatro estados de la página.
+- Layout compartido cuando haya una segunda página real.
+
+---
+
 ## F0 · Fundaciones — 2026-12-11
 
 Branch `v3/kickoff` · PR https://github.com/mauroviveros/kodal/pull/1

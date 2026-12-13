@@ -25,36 +25,42 @@ R1 a R3 son el MVP: **activar y que lo encuentren**.
 
 ---
 
-## R1 · Medallas ▶
-
-El operador genera un lote de medallas con su QR listo para fábrica, y escanear una
-recién hecha muestra que todavía no está activada.
-
-**Casos borde** (se vuelven tests antes del código):
-
-- El slug es aleatorio, de al menos 64 bits, y dos medallas nunca comparten slug
-  (choque → se reintenta).
-- Un slug que no existe da 404, sin decir si se parece a uno real.
-- Una medalla deshabilitada no se puede activar y lo dice.
-- El QR usa corrección nivel H y la URL de producción, aunque el lote se genere en local.
-
-1. **Tabla `medals`** (slug, estado, lote, fechas) en Drizzle, con su migración. El vínculo con la mascota (`pet_id`) llega en R2, con la tabla `pets`.
-   _Listo cuando_ la migración aplica en el D1 local y las pruebas del esquema pasan.
-2. **Generador de slugs** en `utils/`.
-   _Listo cuando_ sus pruebas de largo, alfabeto y aleatoriedad pasan.
-3. **Script `pnpm medals:create`**: N medallas de un lote → SQL para `wrangler d1
-   execute` y un SVG de QR por medalla.
-   _Listo cuando_ Mauro genera un lote local y el celular lee en un QR impreso la URL
-   `https://kodal.pet/m/<slug>`.
-4. **Pantalla `/m/[slug]`** con los estados "no existe", "sin activar" y "deshabilitada".
-   _Listo cuando_ la pantalla abre en el celular por la red local con cada estado. Que el
-   QR escaneado abra la pantalla en `kodal.pet` se verifica en R5, con el dominio arriba.
-
 ## R2 · Activación
 
 El dueño escanea una medalla sin activar, entra con un código por correo, carga a su
 mascota y un contacto (foto opcional). La medalla queda vinculada a la mascota
 (`medals.pet_id`) y el dueño, con cuenta, es el único que la administra.
+
+**Antes del primer bloque:** decidir si se baja a Vitest 4 para usar
+`vitest-pool-workers`, porque las pruebas de permisos van contra un D1 local (atajo de R1
+en el HISTORIAL).
+
+**Casos borde** (se vuelven tests antes del código):
+
+- Una medalla deshabilitada o ya activa no se puede reclamar, y la pantalla lo dice.
+- Si dos personas reclaman la misma medalla a la vez, gana una sola: el `UPDATE … WHERE
+  status = 'unclaimed'` cambia una fila y la otra recibe "ya tiene dueño".
+- Otro usuario no puede leer ni cambiar la mascota, el contacto ni la medalla ajena.
+- El código por correo vence, tiene límite de intentos y no revela si el correo existe.
+- Cada canal de contacto arranca oculto, y la activación no termina sin al menos un
+  canal visible.
+- La foto se valida en el servidor: WebP por sus primeros bytes y tamaño máximo.
+
+1. **Tablas de Better Auth**, generadas con `better-auth generate` y migradas por Drizzle.
+   Parada de seguridad antes. _Listo cuando_ la migración aplica en el D1 local.
+2. **Entrada con código por correo** en `/api/auth/*`, enviado con Resend. Parada de
+   seguridad antes (claves en `.dev.vars` y `wrangler secret`). _Listo cuando_ Mauro
+   recibe el código y entra en local.
+3. **Tablas `pets` y `contacts`**, y `medals.pet_id`, con sus funciones de permisos.
+   _Listo cuando_ las pruebas de permisos pasan contra el D1 local.
+4. **Reclamar la medalla**: mascota, contacto y vínculo en un `db.batch()`. _Listo
+   cuando_ pasan las pruebas de estados y de dos reclamos a la vez.
+5. **Pantalla de entrada** (correo y código), desde `/m/[slug]` sin activar. _Listo
+   cuando_ el recorrido abre desde el celular por la red local.
+6. **Pantalla de activación** (mascota y contacto). _Listo cuando_ Mauro activa una
+   medalla de un lote local y `/m/[slug]` pasa a decir "ya tiene dueño".
+7. **Foto opcional** en R2. _Listo cuando_ una foto recortada en el navegador queda en R2
+   y un archivo que no es WebP se rechaza.
 
 ## R3 · Perfil público
 
